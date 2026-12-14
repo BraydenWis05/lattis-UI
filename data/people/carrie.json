@@ -1,0 +1,19 @@
+{
+  "id": "carrie",
+  "name": "Carrie",
+  "fullName": "Carrie Mae",
+  "role": "rancher",
+  "surface": "web",
+  "accountLine": "Kessler Ranch · records",
+  "nav": "rancher",
+  "main": [
+    { "type": "Greeting" },
+    { "type": "AttentionList", "title": "Needs you" },
+    { "type": "ReadingCards", "cow": "214" },
+    { "type": "HerdTable" }
+  ],
+  "rail": [
+    { "type": "DronePanel" },
+    { "type": "CaseList", "title": "Coming up" }
+  ]
+}
