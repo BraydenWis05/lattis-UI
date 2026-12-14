@@ -43,7 +43,7 @@ Every save re-runs the learner (`npm run learn` prints it), which writes `review
 Before anything ships, `npm run check` renders every role × surface × scenario in Chromium and fails on things a reviewer would catch: sideways overflow, Greeting not first, a rail on phone, duplicates, nothing telling the person what needs them, console errors. Screenshots go to `reviews/shots/`.
 
 ## Team design audit (shared link)
-`audit/` is a Figma-style audit page for the real Lattis rancher app (`BraydenWis05/lattis`), published as a Claude artifact so the whole team audits in one place. Every screen sits on a pan/zoom canvas. Reviewers pick a verdict (Right / Changes / Wrong), pin comments (C), draw (P) and attach screenshots. Everything saves to the artifact's shared database and uploads, never to someone's laptop, so Claude can read all of it.
+`audit/` is a review board for the real Lattis rancher app (`BraydenWis05/lattis`), one screen at a time, published as a Claude artifact. Around each screen, teammates stick notes (N), pin comments on the design (C), draw (P), stamp reactions (S), drop or paste images, and give it 1-5 stars. Everything saves to the artifact's shared database (`items`, `ratings`). Claude reads it and writes its takeaways per screen to `learned/<screen>`, which shows in the side panel.
 
 Refresh the screens after the app changes: run the Lattis app (`npm run dev` in that repo), then
 `node scripts/capture-lattis.cjs ../lattis`, and republish `audit/`.
