@@ -93,6 +93,19 @@ h3{font-size:12px;font-weight:600;color:var(--sub);margin:0 0 8px}
 .ev .m{color:var(--sub);font-size:12px}
 .counts{display:flex;flex-wrap:wrap;gap:8px}
 .counts span{background:var(--warm);border-radius:999px;padding:4px 10px;font-size:12px}
+#whoBtn{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 4px;border-radius:999px;background:var(--warm);font-weight:500}
+#whoBtn .av{width:28px;height:28px}
+#who{position:fixed;inset:0;background:#17111266;display:none;place-items:center;z-index:30}
+#who.show{display:grid}
+#who .card{background:var(--panel);border-radius:20px;padding:28px;width:min(420px,92vw);box-shadow:0 20px 60px #0004;display:flex;flex-direction:column;gap:16px}
+#who h2{font-size:28px}
+#who .ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+#who .ppl button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border-radius:14px;background:var(--warm);font-weight:500;min-height:44px}
+#who .ppl button:hover{box-shadow:inset 0 0 0 2px var(--orange)}
+#who .ppl .av{width:44px;height:44px;font-size:18px}
+#who form{display:flex;gap:8px}
+#who input{flex:1;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:none}
+#who form button{height:44px;padding:0 16px;border-radius:10px;background:var(--brown);color:var(--onbrown);font-weight:500}
 #toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--brown);color:var(--onbrown);padding:8px 14px;border-radius:10px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.show{opacity:1}
 @media(max-width:860px){#app{grid-template:auto minmax(0,1fr) 38%/minmax(0,1fr)}header{flex-wrap:wrap;padding:8px 12px}aside{border-left:0;border-top:1px solid var(--line)}.word{display:none}}
@@ -113,6 +126,7 @@ h3{font-size:12px;font-weight:600;color:var(--sub);margin:0 0 8px}
     <div id="stars" role="radiogroup" aria-label="Your stars for this screen"></div>
     <span id="avg"></span>
     <span id="status">Connecting…</span>
+    <button id="whoBtn" aria-label="Change who you are"></button>
   </header>
   <div id="board">
     <div id="stage">
@@ -142,6 +156,14 @@ h3{font-size:12px;font-weight:600;color:var(--sub);margin:0 0 8px}
   </aside>
 </div>
 <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+<div id="who" role="dialog" aria-modal="true" aria-labelledby="whoTitle">
+  <div class="card">
+    <h2 id="whoTitle">Who's reviewing?</h2>
+    <div class="muted">Everything you add is signed with your name, so we know whose feedback it is.</div>
+    <div class="ppl" id="ppl"></div>
+    <form id="whoForm"><input id="whoName" placeholder="Someone else? Type your name" aria-label="Your name" maxlength="40"><button>Go</button></form>
+  </div>
+</div>
 <div id="toast" role="status"></div>
 <script>
 {
@@ -160,15 +182,17 @@ const STAMPS = {
   heart: ["Feels right", '<path d="M27 46S7 33.5 7 20a10 10 0 0120-3 10 10 0 0120 3c0 13.5-20 26-20 26z" fill="#e05a7a"/>'],
 };
 const HINTS = { select: "Drag anything to move it. Click to select, Delete to remove. ← → for other screens.", note: "Click anywhere on the board to stick a note.", pin: "Click on the screen to leave a comment right there.", pen: "Draw on the screen or the board.", stamp: "Pick a stamp, then click to place it." };
+const TEAM = ["Brayden", "Chris", "Finley"];
 const PAL = ["#b35e37", "#4d6b85", "#5a7a3a", "#7348b3", "#b8862b", "#a3352b", "#463437"];
 
-const S = { routes: [], i: 0, tool: "select", color: COLORS[0], stamp: "star", sel: null, focus: null, items: [], ratings: [], learned: {}, me: null, names: {} };
+const S = { routes: [], i: 0, tool: "select", color: COLORS[0], stamp: "star", sel: null, focus: null, items: [], ratings: [], learned: {}, me: null, names: {}, who: "" };
+try { S.who = localStorage.getItem("lattis-who") || ""; } catch {}
 let db = null, user = null, assets = null;
 const slug = () => S.routes[S.i]?.slug;
 const here = () => S.items.filter((x) => x.screen === slug());
-const colorOf = (id) => PAL[[...String(id || "x")].reduce((a, c) => a + c.charCodeAt(0), 0) % PAL.length];
-const nameOf = (id) => (id === S.me ? "You" : S.names[id] || "Teammate");
-const ini = (id) => (S.names[id] || (id === S.me ? "You" : "T"))[0].toUpperCase();
+const colorOf = (id, it) => it?.who ? PAL[[...it.who].reduce((a, c) => a + c.charCodeAt(0), 0) % PAL.length] : PAL[[...String(id || "x")].reduce((a, c) => a + c.charCodeAt(0), 0) % PAL.length];
+const nameOf = (id, it) => it?.who || (id === S.me ? S.who || "You" : S.names[id] || "Teammate");
+const ini = (id, it) => (nameOf(id, it) || "T")[0].toUpperCase();
 const ago = (t) => { const s = (Date.now() - t) / 1000; return s < 60 ? "just now" : s < 3600 ? `${Math.floor(s / 60)} min ago` : s < 86400 ? `${Math.floor(s / 3600)} h ago` : new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric" }); };
 const rot = (id) => ([...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0) % 7) - 3;
 function toast(t) { const n = $("#toast"); n.textContent = t; n.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => n.classList.remove("show"), 2600); }
@@ -210,18 +234,18 @@ function renderItems() {
       const ta = el("textarea", { "aria-label": "Note", placeholder: "Write…" }); ta.value = it.text || "";
       ta.addEventListener("pointerdown", (e) => e.stopPropagation());
       ta.onblur = () => { if (ta.value !== (it.text || "")) save({ ...it, text: ta.value }, it.id); setTimeout(render, 0); };
-      n = el("div", { class: "it note" + sel, style: `left:${it.x}px;top:${it.y}px;background:${it.color};--r:${rot(it.id)}deg` }, ta, el("span", { class: "by", text: nameOf(it.by) }), x);
+      n = el("div", { class: "it note" + sel, style: `left:${it.x}px;top:${it.y}px;background:${it.color};--r:${rot(it.id)}deg` }, ta, el("span", { class: "by", text: nameOf(it.by, it) }), x);
       if (it.id === S.focus) { S.focus = null; setTimeout(() => ta.focus(), 0); }
     } else if (it.kind === "pin") {
       pinN++;
-      const body = it.text ? el("div", {}, el("b", { text: nameOf(it.by) }), el("span", { class: "muted", text: ` · ${ago(it.at)}` }), el("div", { class: "t", text: it.text })) : (it.by === S.me ? composer(it) : el("span", { class: "muted", text: "Writing…" }));
+      const body = it.text ? el("div", {}, el("b", { text: nameOf(it.by, it) }), el("span", { class: "muted", text: ` · ${ago(it.at)}` }), el("div", { class: "t", text: it.text })) : (it.by === S.me ? composer(it) : el("span", { class: "muted", text: "Writing…" }));
       n = el("div", { class: "it pin" + sel + (it.text ? "" : " open"), style: `left:${it.x}px;top:${it.y}px` },
-        el("div", { class: "b", style: `background:${colorOf(it.by)}`, text: String(pinN) }), el("div", { class: "bub", onpointerdown: (e) => e.stopPropagation() }, body), x);
+        el("div", { class: "b", style: `background:${colorOf(it.by, it)}`, text: String(pinN) }), el("div", { class: "bub", onpointerdown: (e) => e.stopPropagation() }, body), x);
     } else if (it.kind === "stamp") {
       const s = sv("svg", { viewBox: "0 0 54 54", role: "img", "aria-label": STAMPS[it.glyph]?.[0] || "Stamp" }); s.innerHTML = STAMPS[it.glyph]?.[1] || "";
-      n = el("div", { class: "it stamp" + sel, style: `left:${it.x}px;top:${it.y}px`, title: `${STAMPS[it.glyph]?.[0]} · ${nameOf(it.by)}` }, s, x);
+      n = el("div", { class: "it stamp" + sel, style: `left:${it.x}px;top:${it.y}px`, title: `${STAMPS[it.glyph]?.[0]} · ${nameOf(it.by, it)}` }, s, x);
     } else if (it.kind === "image") {
-      n = el("div", { class: "it img" + sel, style: `left:${it.x}px;top:${it.y}px;--r:${rot(it.id) / 2}deg` }, el("img", { src: `/_blob/${it.asset}`, alt: "Image added by " + nameOf(it.by) }), x);
+      n = el("div", { class: "it img" + sel, style: `left:${it.x}px;top:${it.y}px;--r:${rot(it.id) / 2}deg` }, el("img", { src: `/_blob/${it.asset}`, alt: "Image added by " + nameOf(it.by, it) }), x);
     }
     if (!n) continue;
     n.dataset.id = it.id;
@@ -263,8 +287,8 @@ function renderSide() {
   for (const x of ev) {
     const what = x.kind === "note" ? (x.text || "Empty note") : x.kind === "pin" ? x.text : x.kind === "stamp" ? `Stamped “${STAMPS[x.glyph]?.[0]}”` : x.kind === "image" ? "Added an image" : `Gave it ${x.stars} star${x.stars > 1 ? "s" : ""}`;
     feed.append(el("div", { class: "ev", onclick: () => { if (x.kind !== "rate") { S.sel = x.id; renderItems(); } } },
-      el("div", { class: "av", style: `background:${colorOf(x.by)}`, text: ini(x.by) }),
-      el("div", {}, el("div", { class: "t", text: what }), el("div", { class: "m", text: `${nameOf(x.by)} · ${ago(x.at)}` }))));
+      el("div", { class: "av", style: `background:${colorOf(x.by, x)}`, text: ini(x.by, x) }),
+      el("div", {}, el("div", { class: "t", text: what }), el("div", { class: "m", text: `${nameOf(x.by, x)} · ${ago(x.at)}` }))));
   }
 }
 
@@ -359,13 +383,14 @@ async function upload(f, at) {
 
 /* Shared data */
 async function add(data, focus) {
+  if (!S.who) { askWho(); return; }
   if (!db) return toast("Not connected: this wasn't saved");
-  try { const ref = await db.collection("items").add({ ...data, screen: slug(), by: S.me, at: Date.now() }); if (focus) S.focus = ref.id; if (data.kind !== "ink") S.sel = ref.id; render(); }
+  try { const ref = await db.collection("items").add({ ...data, screen: slug(), by: S.me, who: S.who, at: Date.now() }); if (focus) S.focus = ref.id; if (data.kind !== "ink") S.sel = ref.id; render(); }
   catch (e) { noWrite(e); }
 }
 async function save(data, id) { if (!db) return; const d = { ...data }; delete d.id; try { await db.doc(`items/${id}`).set(d); } catch (e) { noWrite(e); } }
 async function remove(id) { if (!db) return; S.sel = null; try { await db.doc(`items/${id}`).delete(); } catch (e) { noWrite(e); } }
-async function rate(n) { if (!db) return toast("Not connected: this wasn't saved"); try { await db.doc(`ratings/${slug()}__${S.me}`).set({ screen: slug(), stars: n, by: S.me, at: Date.now() }); } catch (e) { noWrite(e); } }
+async function rate(n) { if (!S.who) return askWho(); if (!db) return toast("Not connected: this wasn't saved"); try { await db.doc(`ratings/${slug()}__${S.me}`).set({ screen: slug(), stars: n, by: S.me, who: S.who, at: Date.now() }); } catch (e) { noWrite(e); } }
 function noWrite(e) { toast(/ermission|denied|forbidden/i.test(e?.message || "") ? "You can look but not add. Ask for edit access to this page." : "Couldn't save: " + (e?.message || "error")); }
 
 async function connect() {
@@ -388,6 +413,16 @@ async function names() {
   for (const id of ids) S.names[id] = ps?.[id]?.name || "";
   render();
 }
+
+function paintWho() { const b = $("#whoBtn"); b.replaceChildren(el("span", { class: "av", style: `background:${colorOf(null, { who: S.who || "?" })}`, text: (S.who || "?")[0].toUpperCase() }), S.who || "Who are you?"); }
+function setWho(n) { S.who = n.trim().slice(0, 40); try { localStorage.setItem("lattis-who", S.who); } catch {} $("#who").classList.remove("show"); paintWho(); render(); }
+function askWho() {
+  $("#ppl").replaceChildren(...TEAM.map((n) => el("button", { onclick: () => setWho(n) }, el("span", { class: "av", style: `background:${colorOf(null, { who: n })}`, text: n[0] }), n)));
+  $("#who").classList.add("show"); setTimeout(() => $("#ppl button")?.focus(), 0);
+}
+$("#whoBtn").onclick = askWho;
+$("#whoForm").onsubmit = (e) => { e.preventDefault(); const v = $("#whoName").value.trim(); if (v) setWho(v); };
+paintWho(); if (!S.who) askWho();
 
 fetch("screens.json").then((r) => r.json()).then((j) => {
   S.routes = j.routes;
