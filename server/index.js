@@ -132,6 +132,12 @@ const server = http.createServer(async (req, res) => {
     broadcast();
     return json(res, 200, { ok: true });
   }
+  if (p === "/api/herd/replace" && req.method === "POST") {
+    const next = await body(req);
+    if (!Array.isArray(next.cows)) return json(res, 400, { error: "send a whole herd" });
+    herd = next; broadcast();
+    return json(res, 200, { ok: true });
+  }
   if (p === "/api/herd/patch" && req.method === "POST") {
     const { cowId, ...changes } = await body(req);
     const cow = herd.cows.find((c) => c.id === cowId);

@@ -1,5 +1,5 @@
 // Phone app, matched to Figma "Final Flows" (KpTAmlBTHm3FlJIzwbTiuX), frames 25:4366, 25:4570, 25:5284, 25:6574.
-import { createContext, useContext, useState, type ComponentType, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ComponentType, type ReactNode } from "react";
 import type { Cow, FeedItem, Herd, Layout, WidgetSpec } from "./types";
 import { Icon, LEVEL_RANK } from "./components";
 import { observe } from "./useLive";
@@ -25,7 +25,7 @@ function PhoneHeader({ herd, layout, spec, go }: P) {
   const pastures = herd.pastures.map((p) => `${p.name} ${p.count}`).join(" · ");
   const map: Record<string, [string, string, string | undefined, string]> = {
     today: [herd.asOf.date, `Morning, ${layout.name}.`, look, herd.asOf.update],
-    herd: ["Herd", `${herd.herdSize.toLocaleString("en-US")} head.`, n ? `${n} needs a look.` : undefined, `${pastures} · ${herd.asOf.update}`],
+    herd: ["Herd", `${herd.herdSize.toLocaleString("en-US")} head.`, n ? `${n} ${n === 1 ? "needs" : "need"} a look.` : undefined, `${pastures} · ${herd.asOf.update}`],
     vet: ["Care", "Cases.", n ? `${n} needs you right now.` : undefined, herd.phoneCases.summary],
     map: ["Map", `All ${herd.herdSize.toLocaleString("en-US")} in ${herd.pastures.length === 1 ? "one pasture" : `${["", "one", "two", "three", "four", "five"][herd.pastures.length] ?? herd.pastures.length} pastures`}.`, undefined, `Vista 1 at 5:50 AM · ${pastures}`],
   };
@@ -84,7 +84,7 @@ function FeatureCow({ herd, go }: P) {
 function Row({ f, onClick }: { f: FeedItem; onClick?: () => void }) {
   const go = useContext(Go);
   return (
-    <button className="ph-row" onClick={onClick ?? (() => go({ item: f }))}>
+    <button className="ph-row" onClick={onClick ?? (() => go(f.id.startsWith("v-") ? { cow: f.id.split("-").pop()! } : { item: f }))}>
       {f.thumb ? <img className="ph-thumb" src={f.thumb} alt="" /> : <span className="ph-icon-tile"><Icon name={f.icon ?? "info"} size={18} /></span>}
       <span className="ph-row-text">
         <span className="ph-row-meta"><span className="mono">{f.tag}</span><span style={{ color: TAG_COLOR[f.statusColor] ?? "var(--grey-4)" }}>{f.status}</span></span>
@@ -436,7 +436,7 @@ function ComingPage({ herd, go }: { herd: Herd; go: (d: Dest) => void }) {
   );
 }
 
-export function PhoneApp({ herd, layout }: { herd: Herd; layout: Layout }) {
+export function PhoneApp({ herd, layout, onScreen }: { herd: Herd; layout: Layout; onScreen?: (s: string) => void }) {
   const [tab, setTab] = useState<Tab>("today");
   const [stack, setStack] = useState<Exclude<Dest, Tab>[]>([]);
   const go = (d: Dest) => {
@@ -447,6 +447,7 @@ export function PhoneApp({ herd, layout }: { herd: Herd; layout: Layout }) {
   const top = stack[stack.length - 1];
   const specs = layout.tabs?.[tab] ?? layout.main;
   const screen = !top ? tab : "cow" in top ? `cow-${top.cow}` : "item" in top ? `item-${top.item.id}` : top.page;
+  useEffect(() => { onScreen?.(screen); }, [screen]);
   return (
     <Go.Provider value={go}><BackCtx.Provider value={back}>
     <div className="phone2" data-screen={screen}>

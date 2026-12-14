@@ -11,6 +11,7 @@ export default function App() {
   const [people, setPeople] = useState<{ id: string; name: string; role: string; surface: string }[]>([]);
   const [note, setNote] = useState("");
   const [barOpen, setBarOpen] = useState(false);
+  const [screen, setScreen] = useState("today");
   const q0 = new URLSearchParams(location.search);
   const [mock, setMockRaw] = useState(() => (localStorage.getItem("lattis-mock") ?? (q0.has("mock") || q0.has("data") || innerWidth > 1200 ? "open" : "closed")) === "open");
   const setMock = (open: boolean) => { localStorage.setItem("lattis-mock", open ? "open" : "closed"); setMockRaw(open); };
@@ -53,7 +54,7 @@ export default function App() {
   );
 
   const panel = herd && layout && (mock
-    ? <MockPanel herd={herd} layout={layout} person={person} onClose={() => setMock(false)} />
+    ? <MockPanel herd={herd} layout={layout} person={person} page={layout.surface === "phone" ? screen : `web-${layout.role}`} onClose={() => setMock(false)} />
     : <button className="mock-tab" onClick={() => setMock(true)} aria-label="Open prototype data"><span className="icon">keyboard_double_arrow_left</span><span className="mock-tab-label">Prototype data</span></button>);
 
   if (!herd || !layout) return <div className="main t-body">Connecting to Lattis data… (is <code>npm run server</code> running?){devbar}</div>;
@@ -61,7 +62,7 @@ export default function App() {
   if (layout.surface === "phone") {
     return (
       <div className="phone-stage">
-        <div className="phone-fit" style={{ ["--fit" as string]: fit }}><PhoneApp herd={herd} layout={layout} /></div>
+        <div className="phone-fit" style={{ ["--fit" as string]: fit }}><PhoneApp herd={herd} layout={layout} onScreen={setScreen} /></div>
         {devbar}{panel}
       </div>
     );

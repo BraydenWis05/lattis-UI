@@ -24,6 +24,7 @@ const wanted = new URLSearchParams(location.search).get("data");
 const stress = wanted ? Object.entries(stressFiles).find(([k]) => k.endsWith(`/${wanted}.json`))?.[1] : undefined;
 if (stress) offlineHerd = structuredClone(stress);
 let offline = !!stress;
+let lastHerd: Herd | null = null;
 
 /** Subscribes to the data server. Falls back to the bundled data if there is no server. */
 export function useLive(person: string) {
@@ -51,6 +52,7 @@ export function useLive(person: string) {
     const layout = bundledPeople.find((p) => p.id === person) ?? bundledPeople[0];
     return { herd: offlineHerd, layout: applyRules(layout, offlineHerd, rulesFile) as Layout, connected: false, offline: true };
   }
+  if (state?.herd) lastHerd = state.herd;
   return { ...state, connected, offline: false };
 }
 
@@ -98,5 +100,15 @@ export function sendVision(run: { source?: string; time?: string; detections: un
 export function patchCow(id: string, changes: Partial<Herd["cows"][number]>) {
   if (!offline) return fetch("/api/herd/patch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cowId: id, ...changes }) });
   offlineHerd = { ...offlineHerd, cows: offlineHerd.cows.map((c) => (c.id === id ? { ...c, ...changes } : c)) }; changed();
+  return Promise.resolve();
+}
+
+/** Prototype data: change anything in the fake herd. Offline it changes in the page; with a server it replaces the server's herd. */
+export function updateHerd(fn: (h: Herd) => void) {
+  const base = offline ? offlineHerd : lastHerd;
+  if (!base) return Promise.resolve();
+  const h = structuredClone(base); fn(h);
+  if (!offline) return fetch("/api/herd/replace", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(h) });
+  offlineHerd = h; changed();
   return Promise.resolve();
 }

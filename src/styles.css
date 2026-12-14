@@ -402,3 +402,14 @@ button.ph-nav-on { border: 0; cursor: pointer; }
 body.has-mock .phone-stage, body.has-mock .proto-stage { padding-right: 372px; }
 @media (max-width: 900px) { .mock { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; height: 55dvh; } body.has-mock .phone-stage, body.has-mock .proto-stage { padding-right: 0; } }
 body.has-mock .devbar { left: calc(50% - 186px); max-width: calc(100vw - 420px); overflow-x: auto; }
+.pc-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--grey-4); }
+.pc-field input:not([type=range]), .pc-field select { color: var(--ink); }
+.pc-field input[type=range] { width: 100%; }
+.pc-label { margin: 6px 0 0; font-size: 12px; font-weight: 600; color: var(--grey-4); }
+.pc-rows { display: flex; flex-direction: column; gap: 6px; }
+.pc-row { display: flex; gap: 6px; align-items: center; }
+.pc-row > input, .pc-row > select { flex: 1; min-width: 0; }
+.pc-row > input[type=range] { flex: 0 0 60px; }
+.pc-row > button { background: none !important; padding: 2px !important; }
+.pc-check { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+.mock input[type=number] { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 7px 10px; width: 100%; }

@@ -2,13 +2,14 @@
 import { useEffect, useRef, useState } from "react";
 import { fakeRun, nextClock } from "../shared/simulate.js";
 import type { Herd, Layout, Level } from "./types";
+import { PageControls, pageName } from "./PageControls";
 import { datasetNames, patchCow, sendVision, visionLabels } from "./useLive";
 import visionRuns from "../data/vision-samples/runs.json";
 
 type Det = { cow: string; label: string; confidence: number };
 const LEVELS: [Level, string][] = [["Normal", "Fine"], ["Watch", "Watching"], ["Elevated", "Needs a look"], ["Severe", "Urgent"]];
 
-export function MockPanel({ herd, layout, person, onClose }: { herd: Herd; layout: Layout; person: string; onClose: () => void }) {
+export function MockPanel({ herd, layout, person, page, onClose }: { herd: Herd; layout: Layout; person: string; page: string; onClose: () => void }) {
   const current = new URLSearchParams(location.search).get("data") ?? "";
   const [source, setSource] = useState("Vista 1");
   const [time, setTime] = useState("6:40 AM");
@@ -64,6 +65,11 @@ export function MockPanel({ herd, layout, person, onClose }: { herd: Herd; layou
           {datasetNames.map((n) => <option key={n} value={n}>{n.replace(/^\d+-/, "").replace(/-/g, " ")}</option>)}
         </select>
         <p className="mock-sub">{herd.herdSize.toLocaleString("en-US")} head · {herd.cows.length} cows on file</p>
+      </section>
+
+      <section className="pc">
+        <h4>This page · {pageName(page)}</h4>
+        <PageControls herd={herd} page={page} />
       </section>
 
       <div className="mock-mode" role="tablist">
