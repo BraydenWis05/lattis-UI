@@ -1,3 +1,11 @@
+/* Orbikular files live in public/fonts (kept out of git while the repo is public). Fraunces is the fallback. */
+@font-face { font-family: "Orbikular"; src: url("../fonts/Orbikular-ExtraLight.otf") format("opentype"); font-weight: 200; font-style: normal; font-display: swap; }
+@font-face { font-family: "Orbikular"; src: url("../fonts/Orbikular-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Orbikular"; src: url("../fonts/Orbikular-SemiBold.otf") format("opentype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Orbikular"; src: url("../fonts/Orbikular-Bold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Orbikular"; src: url("../fonts/Orbikular-BoldItalic.otf") format("opentype"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Orbikular"; src: url("../fonts/Orbikular-ExtraBold.otf") format("opentype"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Orbikular"; src: url("../fonts/Orbikular-ExtraBoldItalic.otf") format("opentype"); font-weight: 800; font-style: italic; font-display: swap; }
 /* Tokens from Figma: Lattis · Application design system (web) */
 :root {
   --ink: #171112;          /* main text, titles, values */
@@ -19,7 +27,7 @@
 
   --font-flex: "Roboto Flex", system-ui, sans-serif;
   --font-mono: "Roboto Mono", ui-monospace, monospace;
-  /* Orbikular TRIAL is the design font for title + wordmark; Fraunces stands in until we have a licence. */
+  /* Orbikular is the title + wordmark font; Fraunces shows if the font files are missing. */
   --font-display: "Orbikular", "Fraunces", Georgia, serif;
 }
 * { box-sizing: border-box; }
