@@ -20,15 +20,21 @@ const clients = new Set(); // { res, person }
 function readJson(rel) {
   return JSON.parse(fs.readFileSync(path.join(root, rel), "utf8"));
 }
+/** A person file only names who they are and which screen set they use; screens are shared templates. */
+function compose(person) {
+  const screen = readJson(`screens/${person.screens}.json`);
+  const { overrides = {}, ...who } = person;
+  return { ...screen, ...who, ...overrides, screenSet: screen.id };
+}
 function readPerson(id) {
   if (!/^[a-z0-9-]+$/.test(id)) return null;
-  try { return readJson(`people/${id}.json`); } catch { return null; }
+  try { return compose(readJson(`people/${id}.json`)); } catch { return null; }
 }
 function listPeople() {
   return fs.readdirSync(path.join(root, "people"))
     .filter((f) => f.endsWith(".json"))
     .map((f) => {
-      const p = readJson(`people/${f}`);
+      const p = compose(readJson(`people/${f}`));
       return { id: p.id, name: p.name, role: p.role, surface: p.surface };
     });
 }

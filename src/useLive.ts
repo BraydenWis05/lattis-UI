@@ -3,8 +3,11 @@ import type { Herd, Layout } from "./types";
 import herdSnapshot from "../data/herd.json";
 
 // Bundled copies of every person's layout, used when no data server is running (e.g. a hosted preview).
-const peopleFiles = import.meta.glob("../data/people/*.json", { eager: true, import: "default" }) as Record<string, Layout>;
-export const bundledPeople = Object.values(peopleFiles);
+const peopleFiles = import.meta.glob("../data/people/*.json", { eager: true, import: "default" }) as Record<string, PersonFile>;
+const screenFiles = import.meta.glob("../data/screens/*.json", { eager: true, import: "default" }) as Record<string, Layout>;
+type PersonFile = { id: string; name: string; fullName: string; accountLine: string; screens: string; overrides?: Partial<Layout> };
+const screens = Object.fromEntries(Object.values(screenFiles).map((s) => [s.id, s]));
+export const bundledPeople: Layout[] = Object.values(peopleFiles).map(({ overrides = {}, ...who }) => ({ ...screens[who.screens], ...who, ...overrides } as Layout));
 
 type State = { herd: Herd; layout: Layout };
 let offlineHerd: Herd = structuredClone(herdSnapshot) as unknown as Herd;

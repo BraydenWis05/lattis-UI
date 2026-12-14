@@ -57,6 +57,6 @@ Read `GRID.md` before laying anything out: phone uses one 354px column with 24px
 ## Building UI in this repo
 - Tokens: `src/styles.css`. Components: `src/components.tsx`. Widgets: `src/widgets.tsx` (`registry`).
 - Phone screens: `src/phone.tsx` (`phoneRegistry`), one widget list per tab in the person's `tabs`.
-- Each person's UI is a JSON file in `data/people/<id>.json` listing widgets for `main` and `rail`, plus `surface` (web or phone) and `role` (rancher or vet).
-- To give someone a new screen, edit their JSON. To add a new kind of block, add a component to `registry` and reference it by name.
+- Screens are shared, never written for one person: `data/screens/<set>.json` holds the blocks per role and device; `data/people/<id>.json` only names the person and picks a set, with optional `overrides`.
+- Pages must scale: on desktop, phone screens render in a phone frame and web screens in a browser frame, scaled to fit; on small devices they fill the screen and reflow. To add a new kind of block, add a component to `registry` and reference it by name.
 - Data is live: `server/index.js` streams changes over `/api/stream`, so any edit to `data/` or POST to `/api/observe` updates every open screen.

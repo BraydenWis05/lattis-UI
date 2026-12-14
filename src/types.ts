@@ -45,8 +45,9 @@ export interface Herd {
 export interface WidgetSpec { type: string; [prop: string]: unknown }
 
 /** Everything that makes one person's UI theirs. Lives in data/people/<id>.json. */
+/** A screen set (data/screens) merged with a person (data/people). */
 export interface Layout {
-  id: string; name: string; fullName: string;
+  id: string; screenSet?: string; name: string; fullName: string;
   role: "rancher" | "vet";
   surface: "web" | "phone";
   accountLine: string;

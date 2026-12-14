@@ -4,7 +4,8 @@ One set of components from the Lattis Figma design system, arranged differently 
 
 ```
 data/herd.json            the shared dataset (cows, entries, cases)
-data/people/<id>.json     one layout per person: role, surface (web/phone), widgets
+data/screens/<set>.json   shared screen sets: rancher-phone, rancher-web, vet-web
+data/people/<id>.json     a person: name, account line, which screen set, optional overrides
 server/index.js           live data server (SSE), no dependencies
 src/widgets.tsx           widget registry: name -> component
 ```
@@ -22,8 +23,13 @@ Open `http://localhost:5173/?person=dale` (rancher phone, matches the Final Flow
 ## Design rules
 `DESIGN_RULES.md` lists the rules (R1–R22) every screen follows; `npm run check:rules` checks the ones that can be tested automatically.
 
-## Make someone's UI
-Copy a file in `data/people/`, change `role`, `surface` and the `main`/`rail` widget lists. Saving it updates open screens immediately. A rules engine or AI can write these files too; it can only use widgets that exist in the registry, so the result stays on-brand.
+## Screens and people
+Screens are not tied to a person. Each set in `data/screens/` defines the blocks for one role and device; a person file just picks a set (`"screens": "rancher-phone"`) and fills in their name. To change everyone's rancher phone, edit `data/screens/rancher-phone.json`. To change one person only, add an `overrides` object to their file (e.g. a different `tabs` or `main` list).
+
+## Sizes
+On a computer, the phone app shows in a phone frame and the websites in a browser-window frame, both scaled to fit the window. On a real phone the app fills the screen, and the websites reflow (the side panel drops below, the sidebar becomes a scrolling top bar).
+
+## Change the layout Saving any file in `data/` updates open screens immediately. A rules engine or AI can write these files too; it can only use widgets that exist in the registry, so the result stays on-brand.
 
 ## Feed in real data
 Replace `data/herd.json`, or POST to `/api/herd/patch` and `/api/observe` from the drone, phone app or a database job.

@@ -1,0 +1,31 @@
+{
+  "id": "rancher-web",
+  "role": "rancher",
+  "surface": "web",
+  "nav": "rancher",
+  "main": [
+    {
+      "type": "Greeting"
+    },
+    {
+      "type": "AttentionList",
+      "title": "Needs you"
+    },
+    {
+      "type": "ReadingCards",
+      "cow": "214"
+    },
+    {
+      "type": "HerdTable"
+    }
+  ],
+  "rail": [
+    {
+      "type": "DronePanel"
+    },
+    {
+      "type": "CaseList",
+      "title": "Coming up"
+    }
+  ]
+}

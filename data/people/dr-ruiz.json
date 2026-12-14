@@ -2,16 +2,6 @@
   "id": "dr-ruiz",
   "name": "Dr. Ruiz",
   "fullName": "Dr. Ruiz",
-  "role": "vet",
-  "surface": "web",
-  "accountLine": "Ruiz Large Animal · vet",
-  "nav": "vet",
-  "main": [
-    { "type": "Greeting" },
-    { "type": "CaseList", "title": "Open cases across your ranchers" },
-    { "type": "AttentionList", "title": "Live from the herds" }
-  ],
-  "rail": [
-    { "type": "ReadingCards", "cow": "214" }
-  ]
+  "accountLine": "Ruiz Large Animal \u00b7 vet",
+  "screens": "vet-web"
 }

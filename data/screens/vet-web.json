@@ -1,0 +1,25 @@
+{
+  "id": "vet-web",
+  "role": "vet",
+  "surface": "web",
+  "nav": "vet",
+  "main": [
+    {
+      "type": "Greeting"
+    },
+    {
+      "type": "CaseList",
+      "title": "Open cases across your ranchers"
+    },
+    {
+      "type": "AttentionList",
+      "title": "Live from the herds"
+    }
+  ],
+  "rail": [
+    {
+      "type": "ReadingCards",
+      "cow": "214"
+    }
+  ]
+}

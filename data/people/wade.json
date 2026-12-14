@@ -2,16 +2,6 @@
   "id": "wade",
   "name": "Wade",
   "fullName": "Wade",
-  "role": "rancher",
-  "surface": "phone",
-  "accountLine": "Kessler Ranch · hand",
-  "nav": "phone",
-  "main": [],
-  "rail": [],
-  "tabs": {
-    "today": [{ "type": "PhoneHeader", "screen": "today" }, { "type": "FilterTabs" }, { "type": "FeatureCow" }, { "type": "FeedList" }],
-    "herd":  [{ "type": "PhoneHeader", "screen": "herd" }, { "type": "ActivityBar" }, { "type": "CalvingWatch" }, { "type": "WorthKnowing", "show": ["214", "112", "088"] }],
-    "vet":   [{ "type": "PhoneHeader", "screen": "vet" }, { "type": "CaseTabs" }, { "type": "MightNeedCase" }, { "type": "OpenCases" }, { "type": "ClosedLine" }],
-    "map":   [{ "type": "PhoneHeader", "screen": "map" }, { "type": "PastureMap" }, { "type": "WorthKnowing", "show": ["214"], "brief": true }, { "type": "Layers" }, { "type": "VistaLink" }]
-  }
+  "accountLine": "Kessler Ranch \u00b7 hand",
+  "screens": "rancher-phone"
 }
