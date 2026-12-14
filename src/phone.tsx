@@ -230,7 +230,7 @@ function PastureMap({ herd }: P) {
   // All-fine state: the herd is drawn without a highlighted cow, path or orange legend.
   const a = (src: string, l: number, t: number, w: number, h: number, inset?: string) => (
     <div style={{ position: "absolute", left: l, top: t, width: w, height: h }}>
-      <img src={`/assets/map/${src}.svg`} alt="" style={{ position: "absolute", inset: inset ?? 0, width: inset ? undefined : "100%", height: inset ? undefined : "100%", display: "block" }} />
+      <img src={`./assets/map/${src}.svg`} alt="" style={{ position: "absolute", inset: inset ?? 0, width: inset ? undefined : "100%", height: inset ? undefined : "100%", display: "block" }} />
     </div>
   );
   return (
@@ -246,16 +246,16 @@ function PastureMap({ herd }: P) {
         <span className="lbl" style={{ left: 14.88, top: 280.24 }}>SOUTH PASTURE</span>
         <span className="lbl" style={{ left: 396.8, top: 230.64 }}>BARN</span>
         <div className="barn" />
-        {[...NORTH, ...EAST].map(([l, t], i) => <img key={i} src="/assets/map/cow-dot.svg" alt="" style={{ position: "absolute", left: l, top: t, width: 4.34, height: 4.34 }} />)}
+        {[...NORTH, ...EAST].map(([l, t], i) => <img key={i} src="./assets/map/cow-dot.svg" alt="" style={{ position: "absolute", left: l, top: t, width: 4.34, height: 4.34 }} />)}
         {apart && <>
           {a("path-214", 111.6, 68.2, 50.84, 50.84, "-1.22%")}
-          <img src="/assets/map/halo-214.svg" alt="" style={{ position: "absolute", left: 145.08, top: 102.92, width: 39.68, height: 39.68 }} />
-          <img src="/assets/map/cow214-dot.svg" alt="" style={{ position: "absolute", left: 159.96, top: 117.8, width: 9.92, height: 9.92 }} />
+          <img src="./assets/map/halo-214.svg" alt="" style={{ position: "absolute", left: 145.08, top: 102.92, width: 39.68, height: 39.68 }} />
+          <img src="./assets/map/cow214-dot.svg" alt="" style={{ position: "absolute", left: 159.96, top: 117.8, width: 9.92, height: 9.92 }} />
           <div className="tip">{apart.id} · apart</div>
         </>}
-        {apart && <><img src="/assets/map/legend-214.svg" alt="" className="lg" style={{ left: 286.44 }} /><span className="lbl" style={{ left: 295.12, top: 280.24 }}>Cow {apart.id}</span></>}
-        <img src="/assets/map/legend-herd.svg" alt="" className="lg" style={{ left: 337.9 }} /><span className="lbl" style={{ left: 346.58, top: 280.24 }}>Rest of the herd</span>
-        <img src="/assets/map/legend-creek.svg" alt="" className="lg" style={{ left: 429.66 }} /><span className="lbl" style={{ left: 438.34, top: 280.24 }}>Creek</span>
+        {apart && <><img src="./assets/map/legend-214.svg" alt="" className="lg" style={{ left: 286.44 }} /><span className="lbl" style={{ left: 295.12, top: 280.24 }}>Cow {apart.id}</span></>}
+        <img src="./assets/map/legend-herd.svg" alt="" className="lg" style={{ left: 337.9 }} /><span className="lbl" style={{ left: 346.58, top: 280.24 }}>Rest of the herd</span>
+        <img src="./assets/map/legend-creek.svg" alt="" className="lg" style={{ left: 429.66 }} /><span className="lbl" style={{ left: 438.34, top: 280.24 }}>Creek</span>
       </div>
     </div>
   );
@@ -269,7 +269,7 @@ function Layers({ herd }: P) {
         <div key={l.label} className="ph-layer">
           <img src={l.dot} alt="" width={8} height={8} /><span>{l.label}</span>
           <button onClick={() => setOn(on.map((v, j) => (j === i ? !v : v)))} aria-pressed={on[i]} className={`ph-toggle ${on[i] ? "" : "off"}`}>
-            <img src="/assets/toggle-on.svg" alt="" width={32} height={18} />
+            <img src="./assets/toggle-on.svg" alt="" width={32} height={18} />
           </button>
         </div>
       ))}
@@ -293,7 +293,7 @@ export function PhoneApp({ herd, layout }: { herd: Herd; layout: Layout }) {
   const specs = layout.tabs?.[tab] ?? layout.main;
   return (
     <div className="phone2" data-screen={tab}>
-      <div className="ph-status"><span>9:10</span><span className="lv"><img src="/assets/wifi.svg" width={19.333} height={14.333} alt="" /><img src="/assets/battery.svg" width={29.333} height={13.667} alt="" /></span></div>
+      <div className="ph-status"><span>9:10</span><span className="lv"><img src="./assets/wifi.svg" width={19.333} height={14.333} alt="" /><img src="./assets/battery.svg" width={29.333} height={13.667} alt="" /></span></div>
       <div className="ph-scroll">
         <div className="ph-content">
           {specs.map((s, i) => {
@@ -305,9 +305,9 @@ export function PhoneApp({ herd, layout }: { herd: Herd; layout: Layout }) {
       <div className="ph-backdrop" />
       <nav className="ph-nav">
         {NAV.map(([t, label]) => t === tab ? (
-          <span key={t} className="ph-nav-on"><img src={`/assets/nav-${t}-active.svg`} width={24} height={24} alt="" />{label}</span>
+          <span key={t} className="ph-nav-on"><img src={`./assets/nav-${t}-active.svg`} width={24} height={24} alt="" />{label}</span>
         ) : (
-          <button key={t} className="ph-nav-btn" onClick={() => setTab(t)} aria-label={label}><img src={`/assets/nav-${t}.svg`} width={24} height={24} alt="" /></button>
+          <button key={t} className="ph-nav-btn" onClick={() => setTab(t)} aria-label={label}><img src={`./assets/nav-${t}.svg`} width={24} height={24} alt="" /></button>
         ))}
       </nav>
       <button className="ph-mic" aria-label="Say what you saw" onClick={() => { const t = prompt("What did you see?"); if (t) observe(t, layout.name); }}>

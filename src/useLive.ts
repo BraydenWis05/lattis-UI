@@ -1,24 +1,74 @@
 import { useEffect, useState } from "react";
 import type { Herd, Layout } from "./types";
+import herdSnapshot from "../data/herd.json";
 
-/** Subscribes to the data server. Re-renders whenever the herd or this person's layout changes. */
+// Bundled copies of every person's layout, used when no data server is running (e.g. a hosted preview).
+const peopleFiles = import.meta.glob("../data/people/*.json", { eager: true, import: "default" }) as Record<string, Layout>;
+export const bundledPeople = Object.values(peopleFiles);
+
+type State = { herd: Herd; layout: Layout };
+let offlineHerd: Herd = structuredClone(herdSnapshot) as unknown as Herd;
+const offlineListeners = new Set<() => void>();
+let offline = false;
+
+/** Subscribes to the data server. Falls back to the bundled data if there is no server. */
 export function useLive(person: string) {
-  const [state, setState] = useState<{ herd: Herd; layout: Layout } | null>(null);
+  const [state, setState] = useState<State | null>(null);
   const [connected, setConnected] = useState(false);
+  const [, tick] = useState(0);
   useEffect(() => {
+    if (offline) return useOffline();
+    let got = false;
     const es = new EventSource(`/api/stream?person=${encodeURIComponent(person)}`);
     es.onopen = () => setConnected(true);
-    es.onerror = () => setConnected(false);
-    es.onmessage = (e) => setState(JSON.parse(e.data));
+    es.onmessage = (e) => { got = true; setState(JSON.parse(e.data)); };
+    es.onerror = () => {
+      setConnected(false);
+      if (!got) { es.close(); offline = true; useOffline(); }
+    };
+    function useOffline() {
+      const l = () => tick((n) => n + 1);
+      offlineListeners.add(l); l();
+      return () => { offlineListeners.delete(l); };
+    }
     return () => es.close();
   }, [person]);
-  return { ...state, connected };
+  if (offline) {
+    const layout = bundledPeople.find((p) => p.id === person) ?? bundledPeople[0];
+    return { herd: offlineHerd, layout, connected: false, offline: true };
+  }
+  return { ...state, connected, offline: false };
 }
 
+function changed() { offlineHerd = { ...offlineHerd }; offlineListeners.forEach((l) => l()); }
+
 export function observe(text: string, by: string) {
-  return fetch("/api/observe", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text, by }),
-  });
+  if (!offline) return fetch("/api/observe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, by }) });
+  const cowId = (text.match(/\b(\d{2,4})\b/) || [])[1];
+  const cow = offlineHerd.cows.find((c) => c.id === cowId);
+  const severe = /down|bleeding|not breathing|can't get up|cannot get up/i.test(text);
+  const level = severe ? "Severe" : "Elevated";
+  if (cow) { cow.level = level; cow.issue = text; }
+  offlineHerd.entries.unshift({ id: `e${Date.now()}`, icon: "mic", kicker: `SAID BY ${by.toUpperCase()}`, tag: cow ? `Cow ${cow.id}` : "Note",
+    statusText: severe ? "Urgent" : "Needs a look", title: text, sub: "Filed from a voice note",
+    time: new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }), level, audience: ["rancher", "vet"] });
+  changed();
+  return Promise.resolve();
+}
+
+export function setScenario(mode: "fine" | "problem") {
+  if (!offline) return fetch("/api/scenario", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode }) });
+  const h: Herd = structuredClone(herdSnapshot) as unknown as Herd;
+  if (mode === "fine") {
+    h.cows.forEach((c) => { if (c.level === "Elevated" || c.level === "Severe") { c.level = "Normal"; c.issue = ""; } });
+    h.activity.items = h.activity.items.filter((i) => !i.alert);
+    h.activity.noteAlert = ""; h.activity.note = "Same as a usual morning.";
+    h.suggestions = []; h.phoneCases.featured = null;
+    h.phoneCases.openCount = h.phoneCases.rows.length;
+    h.phoneCases.summary = `${h.phoneCases.rows.length} open · nothing new from Vista 1 at 5:50 AM`;
+    h.entries = h.entries.filter((e) => e.level !== "Elevated" && e.level !== "Severe");
+    h.cases = h.cases.filter((c) => c.level !== "Elevated" && c.level !== "Severe");
+  }
+  h.scenario = mode; offlineHerd = h; changed();
+  return Promise.resolve();
 }

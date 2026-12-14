@@ -34,7 +34,7 @@
         "today": 38,
         "normal": 100
       },
-      "photo": "/assets/img/cow214.png",
+      "photo": "./assets/img/cow214.png",
       "photoChip": "COW 214 · VISTA 1 · 5:52 AM",
       "headline": "Standing apart, moving half as much",
       "detail": "Temp up 1.8°F since last evening. Last seen 5:52 AM by the creek crossing, North pasture.",
@@ -65,7 +65,7 @@
         "today": 82,
         "normal": 100
       },
-      "photo": "/assets/img/cow112.png",
+      "photo": "./assets/img/cow112.png",
       "herdTitle": "LA-200, day 2 of 3",
       "herdSub": "Can’t sell until Dec 3",
       "tag": "On treatment",
@@ -90,7 +90,7 @@
         "today": 104,
         "normal": 100
       },
-      "photo": "/assets/img/cow088.png"
+      "photo": "./assets/img/cow088.png"
     },
     {
       "id": "301",
@@ -116,7 +116,7 @@
       "pasture": "North pasture",
       "level": "Normal",
       "issue": "",
-      "photo": "/assets/img/cow088.png",
+      "photo": "./assets/img/cow088.png",
       "herdTitle": "Due Monday, first calf",
       "herdSub": "North pasture",
       "tag": "Calving soon",
@@ -310,7 +310,7 @@
     {
       "id": "p3",
       "kind": "fyi",
-      "thumb": "/assets/img/cow088.png",
+      "thumb": "./assets/img/cow088.png",
       "tag": "Cow 088",
       "status": "FYI",
       "statusColor": "light",
@@ -323,7 +323,7 @@
   "suggestions": [
     {
       "id": "s1",
-      "photo": "/assets/img/cow203-aerial.png",
+      "photo": "./assets/img/cow203-aerial.png",
       "source": "VISTA 1 · TODAY 5:50 AM",
       "title": "Looks like Cow 203",
       "alert": "Away from the herd 2 days",
@@ -352,7 +352,7 @@
     ],
     "featured": {
       "cow": "214",
-      "photo": "/assets/img/case214-wound.png",
+      "photo": "./assets/img/case214-wound.png",
       "pill": "Right now",
       "updated": "UPDATED TODAY, 9:44 AM",
       "title": "Cow 214",
@@ -362,7 +362,7 @@
     "rows": [
       {
         "id": "r1",
-        "thumb": "/assets/img/cow88-limp.png",
+        "thumb": "./assets/img/cow88-limp.png",
         "tag": "Cow 88",
         "status": "At home",
         "statusColor": "grey",
@@ -372,7 +372,7 @@
       },
       {
         "id": "r2",
-        "thumb": "/assets/img/cow61.png",
+        "thumb": "./assets/img/cow61.png",
         "tag": "Cow 61",
         "status": "Plan is in",
         "statusColor": "green",
@@ -389,12 +389,12 @@
     "layers": [
       {
         "label": "Cattle",
-        "dot": "/assets/map/layer-cattle.svg",
+        "dot": "./assets/map/layer-cattle.svg",
         "on": true
       },
       {
         "label": "Water tanks",
-        "dot": "/assets/map/layer-water.svg",
+        "dot": "./assets/map/layer-water.svg",
         "on": true
       }
     ]

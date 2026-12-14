@@ -79,13 +79,13 @@ export function Sidebar({ layout }: { layout: Layout }) {
   const groups = NAV[layout.nav === "vet" ? "vet" : "rancher"];
   return (
     <nav className="sidebar">
-      <div className="wordmark"><img src="/assets/logo-mark.svg" width={15.61} height={15.61} alt="" />Lattis</div>
+      <div className="wordmark"><img src="./assets/logo-mark.svg" width={15.61} height={15.61} alt="" />Lattis</div>
       {groups.map((g) => (
         <div key={g.group}>
           <div className="menu-group t-group">{g.group}</div>
           {g.items.map((it) => (
             <button key={it.label} className={`menu-item ${active === it.label ? "active" : ""}`} onClick={() => setActive(it.label)}>
-              {it.icon === "herd" ? <img src="/assets/web-nav-herd.svg" width={20} height={20} alt="" /> : <Icon name={it.icon} />}<span>{it.label}</span>
+              {it.icon === "herd" ? <img src="./assets/web-nav-herd.svg" width={20} height={20} alt="" /> : <Icon name={it.icon} />}<span>{it.label}</span>
               {it.count && <span className={`menu-count ${it.isNew ? "new" : ""}`}>{it.count}</span>}
             </button>
           ))}
