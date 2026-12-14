@@ -12,7 +12,12 @@ export const bundledPeople: Layout[] = Object.values(peopleFiles).map(({ overrid
 type State = { herd: Herd; layout: Layout };
 let offlineHerd: Herd = structuredClone(herdSnapshot) as unknown as Herd;
 const offlineListeners = new Set<() => void>();
-let offline = false;
+// ?data=<name> loads a test dataset from data/stress/ (used for stress tests and screenshots).
+const stressFiles = import.meta.glob("../data/stress/*.json", { eager: true, import: "default" }) as Record<string, Herd>;
+const wanted = new URLSearchParams(location.search).get("data");
+const stress = wanted ? Object.entries(stressFiles).find(([k]) => k.endsWith(`/${wanted}.json`))?.[1] : undefined;
+if (stress) offlineHerd = structuredClone(stress);
+let offline = !!stress;
 
 /** Subscribes to the data server. Falls back to the bundled data if there is no server. */
 export function useLive(person: string) {

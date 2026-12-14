@@ -359,3 +359,4 @@ button.ph-nav-on { border: 0; cursor: pointer; }
 .ph-agenda { display: flex; gap: 20px; align-items: baseline; padding: 6px 0; font-size: 14px; width: 100%; }
 .ph-agenda .mono-xs { width: 60px; flex: none; }
 .ph-agenda .done { color: var(--grey-6); }
+.ph-timeline .nolabel .cow, .ph-timeline .nolabel .day { display: none; }

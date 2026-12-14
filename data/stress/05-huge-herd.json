@@ -1,0 +1,6102 @@
+{
+  "ranch": "Kessler Ranch",
+  "herdSize": 5240,
+  "lastFlight": {
+    "time": "5:50 AM",
+    "seen": 182,
+    "battery": "64%",
+    "drone": "Drone 1"
+  },
+  "cows": [
+    {
+      "id": "214",
+      "pasture": "North pasture",
+      "level": "Elevated",
+      "issue": "Limping on the left hind",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Apr 14",
+            "value": 101.2
+          },
+          {
+            "date": "Oct 2",
+            "value": 101.9
+          },
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 38,
+        "normal": 100
+      },
+      "photo": "./assets/img/cow214.png",
+      "photoChip": "COW 214 · VISTA 1 · 5:52 AM",
+      "headline": "Standing apart, moving half as much",
+      "detail": "Temp up 1.8°F since last evening. Last seen 5:52 AM by the creek crossing, North pasture.",
+      "herdTitle": "Standing apart by the creek crossing",
+      "herdSub": "Temp up 1.8°F, moving half as much",
+      "tag": "Needs a look",
+      "tagColor": "orange"
+    },
+    {
+      "id": "112",
+      "pasture": "North pasture",
+      "level": "Watch",
+      "issue": "On LA-200, day 2 of 3",
+      "temp": {
+        "normal": 101.3,
+        "scans": [
+          {
+            "date": "Nov 1",
+            "value": 102.6
+          },
+          {
+            "date": "Nov 10",
+            "value": 101.8
+          }
+        ]
+      },
+      "movement": {
+        "today": 82,
+        "normal": 100
+      },
+      "photo": "./assets/img/cow112.png",
+      "herdTitle": "LA-200, day 2 of 3",
+      "herdSub": "Can’t sell until Dec 3",
+      "tag": "On treatment",
+      "tagColor": "blue",
+      "right": "DEC 3"
+    },
+    {
+      "id": "087",
+      "pasture": "Creek corral",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.6,
+        "scans": [
+          {
+            "date": "Oct 20",
+            "value": 101.5
+          }
+        ]
+      },
+      "movement": {
+        "today": 104,
+        "normal": 100
+      },
+      "photo": "./assets/img/cow088.png"
+    },
+    {
+      "id": "301",
+      "pasture": "South pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.4,
+        "scans": [
+          {
+            "date": "Oct 28",
+            "value": 101.3
+          }
+        ]
+      },
+      "movement": {
+        "today": 97,
+        "normal": 100
+      }
+    },
+    {
+      "id": "088",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "photo": "./assets/img/cow088.png",
+      "herdTitle": "Due Monday, first calf",
+      "herdSub": "North pasture",
+      "tag": "Calving soon",
+      "tagColor": "grey",
+      "right": "MON 9",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Oct 30",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 99,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1000",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1001",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1002",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1003",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1004",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1005",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1006",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1007",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1008",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1009",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1010",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1011",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1012",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1013",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1014",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1015",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1016",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1017",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1018",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1019",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1020",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1021",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1022",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1023",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1024",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1025",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1026",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1027",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1028",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1029",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1030",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1031",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1032",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1033",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1034",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1035",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1036",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1037",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1038",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1039",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1040",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1041",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1042",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1043",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1044",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1045",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1046",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1047",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1048",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1049",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1050",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1051",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1052",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1053",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1054",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1055",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1056",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1057",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1058",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1059",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1060",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1061",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1062",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1063",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1064",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1065",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1066",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1067",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1068",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1069",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1070",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1071",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1072",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1073",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1074",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1075",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1076",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1077",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1078",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1079",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1080",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1081",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1082",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1083",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1084",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1085",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1086",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1087",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1088",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1089",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1090",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1091",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1092",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1093",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1094",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1095",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1096",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1097",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1098",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1099",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1100",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1101",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1102",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1103",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1104",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1105",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1106",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1107",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1108",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1109",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1110",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1111",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1112",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1113",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1114",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1115",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1116",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1117",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1118",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1119",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1120",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1121",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1122",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1123",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1124",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1125",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1126",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1127",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1128",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1129",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1130",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1131",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1132",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1133",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1134",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1135",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1136",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1137",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1138",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1139",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1140",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1141",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1142",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1143",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1144",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1145",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1146",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1147",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1148",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1149",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1150",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1151",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1152",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1153",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1154",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1155",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1156",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1157",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1158",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1159",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1160",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1161",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1162",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1163",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1164",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1165",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1166",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1167",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1168",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1169",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1170",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1171",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1172",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1173",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1174",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1175",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1176",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1177",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1178",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1179",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1180",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1181",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1182",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1183",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1184",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1185",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1186",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1187",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1188",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1189",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1190",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1191",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1192",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1193",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1194",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1195",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1196",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1197",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1198",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1199",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1200",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1201",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1202",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1203",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1204",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1205",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1206",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1207",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1208",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1209",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1210",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1211",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1212",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1213",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1214",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1215",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1216",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1217",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1218",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1219",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1220",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1221",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1222",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1223",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1224",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1225",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1226",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1227",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1228",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1229",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1230",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1231",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1232",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1233",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1234",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1235",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1236",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1237",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1238",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1239",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1240",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1241",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1242",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1243",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1244",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1245",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1246",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1247",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1248",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1249",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1250",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1251",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1252",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1253",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1254",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1255",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1256",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1257",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1258",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1259",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1260",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1261",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1262",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1263",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1264",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1265",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1266",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1267",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1268",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1269",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1270",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1271",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1272",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1273",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1274",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1275",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1276",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1277",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1278",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1279",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1280",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1281",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1282",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1283",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1284",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1285",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1286",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1287",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1288",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1289",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1290",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1291",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1292",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1293",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1294",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1295",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1296",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1297",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1298",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    },
+    {
+      "id": "1299",
+      "pasture": "North pasture",
+      "level": "Normal",
+      "issue": "",
+      "temp": {
+        "normal": 101.5,
+        "scans": [
+          {
+            "date": "Nov 2",
+            "value": 101.4
+          }
+        ]
+      },
+      "movement": {
+        "today": 100,
+        "normal": 100
+      }
+    }
+  ],
+  "entries": [
+    {
+      "id": "e1",
+      "icon": "fact_check",
+      "kicker": "SENT BY WADE",
+      "tag": "Records",
+      "statusText": "To check",
+      "title": "2 entries from Wade",
+      "sub": "LA-200 dose for 112, note on the North tub",
+      "time": "5:40 AM",
+      "level": "Elevated",
+      "audience": [
+        "rancher"
+      ]
+    },
+    {
+      "id": "e2",
+      "icon": "flight",
+      "kicker": "VISTA · DRONE 1",
+      "tag": "Cow 214",
+      "statusText": "Needs a look",
+      "title": "214 is moving less than usual",
+      "sub": "38% of her normal steps since midnight",
+      "time": "5:52 AM",
+      "level": "Elevated",
+      "audience": [
+        "rancher",
+        "vet"
+      ]
+    },
+    {
+      "id": "e3",
+      "icon": "stethoscope",
+      "kicker": "FROM DR. RUIZ",
+      "tag": "Cases",
+      "statusText": "Waiting",
+      "title": "Dr. Ruiz is coming out, about 11:20 AM",
+      "sub": "To look at 214's left hind",
+      "time": "6:15 AM",
+      "level": "Watch",
+      "audience": [
+        "rancher"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "c1",
+      "ranch": "Kessler Ranch",
+      "cow": "214",
+      "title": "Left hind lameness",
+      "level": "Elevated",
+      "opened": "Today",
+      "next": "Farm visit 11:20 AM"
+    },
+    {
+      "id": "c2",
+      "ranch": "Kessler Ranch",
+      "cow": "112",
+      "title": "Respiratory, on LA-200",
+      "level": "Watch",
+      "opened": "Nov 10",
+      "next": "Recheck Nov 14"
+    },
+    {
+      "id": "c3",
+      "ranch": "Hollis Cattle Co.",
+      "cow": "45",
+      "title": "Pinkeye, both eyes",
+      "level": "Severe",
+      "opened": "Yesterday",
+      "next": "Call producer"
+    }
+  ],
+  "asOf": {
+    "date": "Thursday, November 5",
+    "update": "Updated 5:50 AM after the Vista pass",
+    "vista": "VISTA 1 · 5:50 AM"
+  },
+  "pastures": [
+    {
+      "name": "North",
+      "count": 2104
+    },
+    {
+      "name": "East",
+      "count": 1890
+    },
+    {
+      "name": "South",
+      "count": 1246
+    }
+  ],
+  "activity": {
+    "items": [
+      {
+        "label": "Grazing",
+        "count": 3422,
+        "color": "#463437"
+      },
+      {
+        "label": "Lying down",
+        "count": 1189,
+        "color": "#736466"
+      },
+      {
+        "label": "Walking",
+        "count": 435,
+        "color": "#aa9d9f"
+      },
+      {
+        "label": "At water",
+        "count": 203,
+        "color": "#d0c8ca"
+      },
+      {
+        "label": "Apart from the herd",
+        "count": 29,
+        "color": "#b35e37",
+        "alert": true
+      }
+    ],
+    "note": "Compared with a usual morning",
+    "noteAlert": ": 6 more lying down. North tank is low."
+  },
+  "calving": {
+    "source": "FROM THE SEP 30 PREG CHECK",
+    "window": "Nov 19",
+    "due": [
+      {
+        "cow": "088",
+        "day": "Mon 9",
+        "pos": 0.28,
+        "next": true
+      },
+      {
+        "cow": "141",
+        "day": "Thu 12",
+        "pos": 0.49
+      },
+      {
+        "cow": "568",
+        "day": "Sat 15",
+        "pos": 0.7
+      }
+    ]
+  },
+  "phoneFeed": [
+    {
+      "id": "p1",
+      "kind": "look",
+      "icon": "edit_note",
+      "tag": "Records",
+      "status": "To check",
+      "statusColor": "grey",
+      "title": "2 entries from Wade",
+      "sub": "LA-200 dose for 112, note on the North tub",
+      "right": "5:40 AM"
+    },
+    {
+      "id": "p2",
+      "kind": "fyi",
+      "icon": "photo_camera",
+      "tag": "Vista 2",
+      "status": "FYI",
+      "statusColor": "light",
+      "title": "Camera is blurry",
+      "sub": "Clean it before the 1:00 PM pass",
+      "right": "5:51 AM"
+    },
+    {
+      "id": "p3",
+      "kind": "fyi",
+      "thumb": "./assets/img/cow088.png",
+      "tag": "Cow 088",
+      "status": "FYI",
+      "statusColor": "light",
+      "title": "Due to calve Monday",
+      "sub": "North pasture, first calf",
+      "right": "CALENDAR"
+    }
+  ],
+  "featured": "214",
+  "suggestions": [
+    {
+      "id": "s1",
+      "photo": "./assets/img/cow203-aerial.png",
+      "source": "VISTA 1 · TODAY 5:50 AM",
+      "title": "Looks like Cow 203",
+      "alert": "Away from the herd 2 days",
+      "detail": "Usually with the herd · apart on 5 of the last 6 Vista checks"
+    }
+  ],
+  "phoneCases": {
+    "summary": "4 open · 2 with Dr. Ruiz · Vista 1 flagged 2 more at 5:50 AM",
+    "tabs": [
+      [
+        "Recent",
+        null
+      ],
+      [
+        "With Dr. Ruiz",
+        2
+      ],
+      [
+        "At home",
+        2
+      ],
+      [
+        "Archive",
+        9
+      ]
+    ],
+    "featured": {
+      "cow": "214",
+      "photo": "./assets/img/case214-wound.png",
+      "pill": "Right now",
+      "updated": "UPDATED TODAY, 9:44 AM",
+      "title": "Cow 214",
+      "sub": "Possible screwworm · 2 cows",
+      "state": "Not sent to Dr. Ruiz yet"
+    },
+    "rows": [
+      {
+        "id": "r1",
+        "thumb": "./assets/img/cow88-limp.png",
+        "tag": "Cow 88",
+        "status": "At home",
+        "statusColor": "grey",
+        "title": "Limping, front left",
+        "sub": "Wade looked Nov 10",
+        "right": "NOV 10"
+      },
+      {
+        "id": "r2",
+        "thumb": "./assets/img/cow61.png",
+        "tag": "Cow 61",
+        "status": "Plan is in",
+        "statusColor": "green",
+        "title": "Pinkeye, right eye",
+        "sub": "Wade has done 2 of 3 steps",
+        "right": "NOV 9"
+      }
+    ],
+    "openCount": 4,
+    "closedThisWeek": 1
+  },
+  "map": {
+    "vista": "Vista 1, docked at the barn",
+    "layers": [
+      {
+        "label": "Cattle",
+        "dot": "./assets/map/layer-cattle.svg",
+        "on": true
+      },
+      {
+        "label": "Water tanks",
+        "dot": "./assets/map/layer-water.svg",
+        "on": true
+      }
+    ]
+  }
+}

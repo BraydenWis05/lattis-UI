@@ -25,9 +25,9 @@ function PhoneHeader({ herd, layout, spec, go }: P) {
   const pastures = herd.pastures.map((p) => `${p.name} ${p.count}`).join(" · ");
   const map: Record<string, [string, string, string | undefined, string]> = {
     today: [herd.asOf.date, `Morning, ${layout.name}.`, look, herd.asOf.update],
-    herd: ["Herd", `${herd.herdSize} head.`, n ? `${n} needs a look.` : undefined, `${pastures} · ${herd.asOf.update}`],
+    herd: ["Herd", `${herd.herdSize.toLocaleString("en-US")} head.`, n ? `${n} needs a look.` : undefined, `${pastures} · ${herd.asOf.update}`],
     vet: ["Care", "Cases.", n ? `${n} needs you right now.` : undefined, herd.phoneCases.summary],
-    map: ["Map", `All ${herd.herdSize} in ${herd.pastures.length === 3 ? "three" : herd.pastures.length} pastures.`, undefined, `Vista 1 at 5:50 AM · ${pastures}`],
+    map: ["Map", `All ${herd.herdSize.toLocaleString("en-US")} in ${herd.pastures.length === 1 ? "one pasture" : `${["", "one", "two", "three", "four", "five"][herd.pastures.length] ?? herd.pastures.length} pastures`}.`, undefined, `Vista 1 at 5:50 AM · ${pastures}`],
   };
   const [kicker, lead, accent, sub] = map[String(spec.screen)];
   return (
@@ -72,7 +72,7 @@ function FeatureCow({ herd, go }: P) {
   }
   return (
     <div className="ph-feature">
-      <button className="ph-photo ph-plain" onClick={() => go({ cow: cow.id })}><img src={cow.photo} alt={`Cow ${cow.id}`} /></button>
+      {cow.photo && <button className="ph-photo ph-plain" onClick={() => go({ cow: cow.id })}><img src={cow.photo} alt={`Cow ${cow.id}`} /></button>}
       <div className="ph-tagline"><span className="mono">Cow {cow.id}</span><span style={{ color: cow.level === "Severe" ? "var(--red)" : "var(--orange)" }}>{cow.level === "Severe" ? "Urgent" : "Needs a look"}</span></div>
       <p className="ph-headline">{cow.headline ?? cow.issue}</p>
       <p className="ph-sub">{cow.detail ?? cow.pasture}</p>
@@ -126,6 +126,16 @@ function ActivityBar({ herd }: P) {
   );
 }
 
+// A timeline label is drawn only if it sits far enough from the last drawn one; the rest are listed below.
+function labelled(due: { pos: number }[], i: number) {
+  let last = -1;
+  for (let j = 0; j <= i; j++) {
+    const ok = due[j].pos >= 0.1 && (last < 0 || due[j].pos - due[last].pos >= 0.18);
+    if (ok) { if (j === i) return true; last = j; }
+  }
+  return false;
+}
+
 function CalvingWatch({ herd }: P) {
   const c = herd.calving;
   return (
@@ -134,15 +144,16 @@ function CalvingWatch({ herd }: P) {
       <div className="ph-timeline">
         <div className="line" />
         <i className="dot" style={{ left: 0 }} /><span className="day" style={{ left: 0 }}>Today</span>
-        {c.due.map((d) => (
-          <div key={d.cow}>
+        {c.due.map((d, i) => { return (
+          <div key={d.cow} className={labelled(c.due, i) ? "" : "nolabel"}>
             <i className={`dot ${d.next ? "next" : ""}`} style={{ left: `${d.pos * 100}%` }} />
             <CowLink id={d.cow} className="cow" style={{ left: `${d.pos * 100}%`, color: d.next ? "var(--grey-4)" : "var(--ink)" }} />
             <span className="day" style={{ left: `${d.pos * 100}%`, transform: "translateX(-40%)" }}>{d.day}</span>
           </div>
-        ))}
+        ); })}
         <span className="day" style={{ right: 0 }}>{c.window}</span>
       </div>
+      {c.due.some((_, i) => !labelled(c.due, i)) && <p className="ph-row-sub">Also due: {c.due.filter((_, i) => !labelled(c.due, i)).map((d) => `Cow ${d.cow} ${d.day}`).join(" · ")}</p>}
     </Section>
   );
 }
@@ -217,6 +228,7 @@ function OpenCases({ herd, go }: P) {
         </div>
       </div>}
       {c.rows.map((r) => <Row key={r.id} f={r} />)}
+      {!f && !c.rows.length && <p className="ph-row-sub">No open cases.</p>}
     </Section>
   );
 }
@@ -224,7 +236,7 @@ function OpenCases({ herd, go }: P) {
 function ClosedLine({ herd, go }: P) {
   return (
     <div className="ph-closed">
-      <span><Icon name="inventory_2" size={16} />{herd.phoneCases.closedThisWeek} closed this week</span>
+      <span><Icon name="inventory_2" size={16} />{herd.phoneCases.closedThisWeek ? `${herd.phoneCases.closedThisWeek} closed this week` : "Nothing closed this week"}</span>
       <button className="ph-btn-sm" onClick={() => go({ item: { id: "archive", icon: "inventory_2", tag: "Archive", status: "Closed", statusColor: "grey", title: `${herd.phoneCases.closedThisWeek} case closed this week`, sub: "Closed cases stay here with their notes and treatments.", kind: "case" } })}>Archive <Icon name="chevron_right" size={16} /></button>
     </div>
   );
