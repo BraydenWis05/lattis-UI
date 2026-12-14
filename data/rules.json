@@ -1,0 +1,25 @@
+{
+  "about": "Layout rules. Each rule: when the herd matches 'when', apply 'do' to screen sets in 'screens'. Checked top to bottom on every update.",
+  "rules": [
+    { "name": "Urgent cow goes first everywhere",
+      "when": { "anyLevel": "Severe" },
+      "screens": ["rancher-phone"],
+      "do": [{ "moveToTop": "FeatureCow", "tab": "today" }, { "moveToTop": "WorthKnowing", "tab": "herd" }] },
+    { "name": "Calving season: calving watch leads the Herd tab",
+      "when": { "calvingWithinDays": 3 },
+      "screens": ["rancher-phone"],
+      "do": [{ "moveToTop": "CalvingWatch", "tab": "herd" }] },
+    { "name": "Quiet day: hide the case nudge",
+      "when": { "allFine": true },
+      "screens": ["rancher-phone"],
+      "do": [{ "hide": "MightNeedCase", "tab": "vet" }] },
+    { "name": "Vision saw someone apart: show her on the map tab first",
+      "when": { "visionSaw": "isolated" },
+      "screens": ["rancher-phone"],
+      "do": [{ "moveToTop": "WorthKnowing", "tab": "map" }] },
+    { "name": "Vet: live feed above cases when the model flags something urgent",
+      "when": { "anyLevel": "Severe" },
+      "screens": ["vet-web"],
+      "do": [{ "moveToTop": "AttentionList", "area": "main" }] }
+  ]
+}

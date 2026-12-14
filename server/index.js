@@ -5,11 +5,14 @@
 // - GET  /api/stream?person=id  Server-Sent Events: pushes herd + layout on every change
 // - POST /api/observe           {"text":"214 is limping","by":"Wade"} files an observation
 // - POST /api/herd/patch        {"cowId":"214","level":"Severe"} changes a cow
+// - POST /api/vision          a vision-model run (see VISION.md); updates the herd and the layouts
 // Editing any file under data/ also pushes the change to every open screen.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { applyVision } from "../shared/vision.js";
+import { applyRules } from "../shared/rules.js";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data");
 const PORT = Number(process.env.PORT || 4000);
@@ -39,7 +42,8 @@ function listPeople() {
     });
 }
 function send(c) {
-  const layout = readPerson(c.person);
+  const person = readPerson(c.person);
+  const layout = person && applyRules(person, herd, readJson("rules.json"));
   c.res.write(`data: ${JSON.stringify({ herd, layout })}\n\n`);
 }
 function broadcast() { for (const c of clients) send(c); }
@@ -100,6 +104,13 @@ const server = http.createServer(async (req, res) => {
     req.on("close", () => clients.delete(c));
     return;
   }
+  if (p === "/api/vision" && req.method === "POST") {
+    const run = await body(req);
+    if (!Array.isArray(run.detections)) return json(res, 400, { error: "send { source, time, detections: [...] }" });
+    herd = applyVision(herd, run, readJson("vision.json"));
+    broadcast();
+    return json(res, 200, { ok: true, ...herd.vision });
+  }
   if (p === "/api/observe" && req.method === "POST") { observe(await body(req)); return json(res, 200, { ok: true }); }
   if (p === "/api/scenario" && req.method === "POST") {
     // "fine": nothing needs anyone. "problem": restore the dataset from disk.
@@ -134,10 +145,13 @@ const server = http.createServer(async (req, res) => {
 
 // Live reload when anyone edits the data files.
 let t;
-fs.watch(root, { recursive: true }, () => {
+// Editing herd.json reloads the herd; editing rules, screens or people just re-sends the layouts.
+let herdChanged = false;
+fs.watch(root, { recursive: true }, (_e, file) => {
+  if (String(file).endsWith("herd.json")) herdChanged = true;
   clearTimeout(t);
   t = setTimeout(() => {
-    try { herd = readJson("herd.json"); broadcast(); } catch { /* half-written file, wait for next event */ }
+    try { if (herdChanged) herd = readJson("herd.json"); herdChanged = false; broadcast(); } catch { /* half-written file, wait for next event */ }
   }, 100);
 });
 

@@ -1,0 +1,16 @@
+{
+  "minConfidence": 0.6,
+  "labels": {
+    "down":        { "level": "Severe",   "words": "Down and not getting up",        "activity": "Lying down" },
+    "not_moving":  { "level": "Severe",   "words": "Hasn't moved since the last pass", "activity": "Lying down" },
+    "calving":     { "level": "Severe",   "words": "In labor",                        "activity": "Apart from the herd", "calving": true },
+    "limping":     { "level": "Elevated", "words": "Limping",                         "activity": "Walking" },
+    "isolated":    { "level": "Elevated", "words": "Standing apart from the herd",    "activity": "Apart from the herd" },
+    "coughing":    { "level": "Elevated", "words": "Coughing",                        "activity": "Grazing" },
+    "off_feed":    { "level": "Elevated", "words": "Not grazing",                     "activity": "Lying down" },
+    "grazing":     { "level": "Normal",   "activity": "Grazing" },
+    "lying_down":  { "level": "Normal",   "activity": "Lying down" },
+    "walking":     { "level": "Normal",   "activity": "Walking" },
+    "at_water":    { "level": "Normal",   "activity": "At water" }
+  }
+}

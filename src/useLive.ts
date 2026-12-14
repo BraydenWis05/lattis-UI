@@ -1,19 +1,25 @@
 import { useEffect, useState } from "react";
 import type { Herd, Layout } from "./types";
 import herdSnapshot from "../data/herd.json";
+import rulesFile from "../data/rules.json";
+import visionConfig from "../data/vision.json";
+import { applyRules } from "../shared/rules.js";
+import { applyVision } from "../shared/vision.js";
 
 // Bundled copies of every person's layout, used when no data server is running (e.g. a hosted preview).
 const peopleFiles = import.meta.glob("../data/people/*.json", { eager: true, import: "default" }) as Record<string, PersonFile>;
 const screenFiles = import.meta.glob("../data/screens/*.json", { eager: true, import: "default" }) as Record<string, Layout>;
 type PersonFile = { id: string; name: string; fullName: string; accountLine: string; screens: string; overrides?: Partial<Layout> };
 const screens = Object.fromEntries(Object.values(screenFiles).map((s) => [s.id, s]));
-export const bundledPeople: Layout[] = Object.values(peopleFiles).map(({ overrides = {}, ...who }) => ({ ...screens[who.screens], ...who, ...overrides } as Layout));
+export const bundledPeople: Layout[] = Object.values(peopleFiles).map(({ overrides = {}, ...who }) => ({ ...screens[who.screens], ...who, ...overrides, screenSet: who.screens } as Layout));
 
 type State = { herd: Herd; layout: Layout };
 let offlineHerd: Herd = structuredClone(herdSnapshot) as unknown as Herd;
 const offlineListeners = new Set<() => void>();
 // ?data=<name> loads a test dataset from data/stress/ (used for stress tests and screenshots).
 const stressFiles = import.meta.glob("../data/stress/*.json", { eager: true, import: "default" }) as Record<string, Herd>;
+export const datasetNames = Object.keys(stressFiles).map((k) => k.split("/").pop()!.replace(".json", "")).sort();
+export const visionLabels = Object.keys(visionConfig.labels);
 const wanted = new URLSearchParams(location.search).get("data");
 const stress = wanted ? Object.entries(stressFiles).find(([k]) => k.endsWith(`/${wanted}.json`))?.[1] : undefined;
 if (stress) offlineHerd = structuredClone(stress);
@@ -43,7 +49,7 @@ export function useLive(person: string) {
   }, [person]);
   if (offline) {
     const layout = bundledPeople.find((p) => p.id === person) ?? bundledPeople[0];
-    return { herd: offlineHerd, layout, connected: false, offline: true };
+    return { herd: offlineHerd, layout: applyRules(layout, offlineHerd, rulesFile) as Layout, connected: false, offline: true };
   }
   return { ...state, connected, offline: false };
 }
@@ -78,5 +84,19 @@ export function setScenario(mode: "fine" | "problem") {
     h.cases = h.cases.filter((c) => c.level !== "Elevated" && c.level !== "Severe");
   }
   h.scenario = mode; offlineHerd = h; changed();
+  return Promise.resolve();
+}
+
+/** Sends one vision-model run. Offline (hosted preview) it is applied in the page. */
+export function sendVision(run: { source?: string; time?: string; detections: unknown[] }) {
+  if (!offline) return fetch("/api/vision", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(run) });
+  offlineHerd = applyVision(offlineHerd, run, visionConfig) as Herd; changed();
+  return Promise.resolve();
+}
+
+/** Mock mode: edit one cow in the fake dataset (no server involved). */
+export function patchCow(id: string, changes: Partial<Herd["cows"][number]>) {
+  if (!offline) return fetch("/api/herd/patch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cowId: id, ...changes }) });
+  offlineHerd = { ...offlineHerd, cows: offlineHerd.cows.map((c) => (c.id === id ? { ...c, ...changes } : c)) }; changed();
   return Promise.resolve();
 }

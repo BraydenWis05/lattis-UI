@@ -10,7 +10,8 @@
     "simulate": "node server/simulate.js",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
-    "check:rules": "node scripts/check-rules.js"
+    "check:rules": "node scripts/check-rules.js",
+    "vision": "node scripts/vision-demo.js"
   },
   "dependencies": {
     "react": "^18.3.1",

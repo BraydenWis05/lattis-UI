@@ -1,28 +1,34 @@
 import { useEffect, useState } from "react";
-import { bundledPeople, observe, setScenario, useLive } from "./useLive";
+import { bundledPeople, observe, sendVision, setScenario, useLive } from "./useLive";
+import visionRuns from "../data/vision-samples/runs.json";
 import { Sidebar } from "./components";
 import { RenderWidgets } from "./widgets";
 import { PhoneApp } from "./phone";
+import { MockPanel } from "./MockPanel";
 
 export default function App() {
   const [person, setPerson] = useState(() => new URLSearchParams(location.search).get("person") ?? "carrie");
   const [people, setPeople] = useState<{ id: string; name: string; role: string; surface: string }[]>([]);
   const [note, setNote] = useState("");
   const [barOpen, setBarOpen] = useState(false);
+  const q0 = new URLSearchParams(location.search);
+  const [mock, setMock] = useState(() => q0.has("mock") || q0.has("data") || innerWidth > 1200);
+  useEffect(() => { document.body.classList.toggle("has-mock", mock && innerWidth > 900); }, [mock]);
+  const side = mock && innerWidth > 900 ? 340 : 0;
   const { herd, layout, connected, offline } = useLive(person);
   // Scale the phone frame to fit the window (leaves room for the dev bar).
   const [fit, setFit] = useState(1);
   useEffect(() => {
-    const f = () => setFit(Math.min(1, (innerHeight - 80) / 894, (innerWidth - 32) / 422));
+    const f = () => setFit(Math.min(1, (innerHeight - 80) / 894, (innerWidth - 32 - side) / 422));
     f(); addEventListener("resize", f); return () => removeEventListener("resize", f);
-  }, []);
+  }, [side]);
   const [vw, setVw] = useState(innerWidth);
   useEffect(() => { const f = () => setVw(innerWidth); addEventListener("resize", f); return () => removeEventListener("resize", f); }, []);
   const framed = vw > 800;
-  const webFit = Math.min(1, (vw - 48) / 1440, (innerHeight - 96) / 940);
+  const webFit = Math.min(1, (vw - 48 - side) / 1440, (innerHeight - 96) / 940);
 
   useEffect(() => { fetch("/api/people").then((r) => r.json()).then(setPeople).catch(() => setPeople(bundledPeople)); }, []);
-  useEffect(() => { history.replaceState(null, "", `${location.pathname}?person=${person}`); }, [person]);
+  useEffect(() => { const q = new URLSearchParams(location.search); q.set("person", person); history.replaceState(null, "", `${location.pathname}?${q}`); }, [person]);
 
   const devbar = (
     <div className={`devbar ${barOpen ? "open" : ""}`}>
@@ -35,11 +41,19 @@ export default function App() {
         <option value="problem">Something needs you</option>
         <option value="fine">All fine</option>
       </select>
+      <select value="" onChange={(e) => { const r = (visionRuns as Record<string, { run: { detections: unknown[] } }>)[e.target.value]; if (r) sendVision(r.run); }} aria-label="Send a vision run">
+        <option value="">Vision model…</option>
+        {Object.entries(visionRuns).map(([k, r]) => <option key={k} value={k}>{r.label}</option>)}
+      </select>
       <form onSubmit={(e) => { e.preventDefault(); if (note.trim() && layout) observe(note, layout.name); setNote(""); }}>
         <input placeholder='Say what you saw: "214 is limping"' value={note} onChange={(e) => setNote(e.target.value)} />
       </form>
     </div>
   );
+
+  const panel = herd && layout && (mock
+    ? <MockPanel herd={herd} layout={layout} person={person} onClose={() => setMock(false)} />
+    : <button className="mock-open" onClick={() => setMock(true)}><span className="icon">tune</span>Mock data</button>);
 
   if (!herd || !layout) return <div className="main t-body">Connecting to Lattis data… (is <code>npm run server</code> running?){devbar}</div>;
 
@@ -47,7 +61,7 @@ export default function App() {
     return (
       <div className="phone-stage">
         <div className="phone-fit" style={{ ["--fit" as string]: fit }}><PhoneApp herd={herd} layout={layout} /></div>
-        {devbar}
+        {devbar}{panel}
       </div>
     );
   }
@@ -67,9 +81,9 @@ export default function App() {
           <div className="browser-bar"><i /><i /><i /><span>lattis.app/{layout.role === "vet" ? "vet" : "ranch"}/today</span></div>
           <div className="browser-body">{web}</div>
         </div>
-        {devbar}
+        {devbar}{panel}
       </div>
     );
   }
-  return <>{web}{devbar}</>;
+  return <>{web}{devbar}{panel}</>;
 }

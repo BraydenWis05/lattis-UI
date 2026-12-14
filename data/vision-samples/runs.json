@@ -1,0 +1,13 @@
+{
+  "cow-down": { "label": "Model: cow 087 down", "run": { "source": "Vista 1", "time": "6:40 AM", "detections": [
+    { "cow": "087", "pasture": "South pasture", "label": "down", "confidence": 0.91, "note": "by the south tank" },
+    { "label": "grazing", "confidence": 0.95 }, { "label": "grazing", "confidence": 0.9 } ] } },
+  "calving": { "label": "Model: 088 in labor", "run": { "source": "Vista 1", "time": "2:58 AM", "detections": [
+    { "cow": "088", "pasture": "North pasture", "label": "calving", "confidence": 0.84, "note": "tail up, pacing" } ] } },
+  "isolated": { "label": "Model: 301 apart", "run": { "source": "Vista 2", "time": "1:05 PM", "detections": [
+    { "cow": "301", "pasture": "East pasture", "label": "isolated", "confidence": 0.77 },
+    { "cow": "412", "label": "limping", "confidence": 0.41 } ] } },
+  "all-clear": { "label": "Model: all clear", "run": { "source": "Vista 1", "time": "5:50 PM", "detections": [
+    { "cow": "087", "label": "grazing", "confidence": 0.93 }, { "cow": "088", "label": "lying_down", "confidence": 0.9 },
+    { "cow": "301", "label": "grazing", "confidence": 0.88 }, { "cow": "214", "label": "walking", "confidence": 0.87 } ] } }
+}

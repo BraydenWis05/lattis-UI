@@ -174,7 +174,9 @@ function cowRow(c: Cow, brief?: boolean): FeedItem {
 }
 
 function WorthKnowing({ herd, spec, go }: P) {
-  const ids = (spec.show as string[]) ?? herd.cows.map((c) => c.id);
+  // Any cow with a problem always shows, worst first; the listed ones follow.
+  const flagged = [...herd.cows].filter((c) => LEVEL_RANK[c.level] >= 2).sort((a, b) => LEVEL_RANK[b.level] - LEVEL_RANK[a.level]).map((c) => c.id);
+  const ids = [...new Set([...flagged, ...((spec.show as string[]) ?? herd.cows.map((c) => c.id))])];
   // A cow is only "worth knowing" if she has something to say (problem, treatment, calving).
   const cows = ids.map((id) => herd.cows.find((c) => c.id === id))
     .filter((c): c is Cow => !!c && (LEVEL_RANK[c.level] >= 2 || !!c.tag && c.tag !== "Needs a look"));
