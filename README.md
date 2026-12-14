@@ -23,6 +23,9 @@ Open `http://localhost:5173/?person=dale` (rancher phone, matches the Final Flow
 ## Design rules
 `DESIGN_RULES.md` lists the rules (R1–R22) every screen follows; `npm run check:rules` checks the ones that can be tested automatically.
 
+## Online preview
+Every push to this branch builds and publishes the app to GitHub Pages: https://braydenwis05.github.io/lattis-UI/?person=dale (without the data server it runs on the bundled data and the bar says PREVIEW).
+
 ## Screens and people
 Screens are not tied to a person. Each set in `data/screens/` defines the blocks for one role and device; a person file just picks a set (`"screens": "rancher-phone"`) and fills in their name. To change everyone's rancher phone, edit `data/screens/rancher-phone.json`. To change one person only, add an `overrides` object to their file (e.g. a different `tabs` or `main` list).
 
