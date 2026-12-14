@@ -83,7 +83,7 @@ export function PageControls({ herd, page }: { herd: Herd; page: string }) {
     <Rows items={herd.phoneCases.rows} addLabel="Case" onAdd={() => set((h) => { h.phoneCases.rows.push({ ...newFeed(), icon: "stethoscope", tag: "Cow 000", status: "On treatment", statusColor: "blue", title: "New case" }); h.phoneCases.openCount = h.phoneCases.rows.length; })}
       onRemove={(i) => set((h) => { h.phoneCases.rows.splice(i, 1); h.phoneCases.openCount = h.phoneCases.rows.length; })} render={(f, i) => feedRow((h) => h.phoneCases.rows, f, i)} />
     <Field label="Closed this week"><Num value={herd.phoneCases.closedThisWeek} onChange={(n) => set((h) => { h.phoneCases.closedThisWeek = n; })} /></Field>
-    <Field label="Summary line"><Txt value={herd.phoneCases.summary} onChange={(v) => set((h) => { h.phoneCases.summary = v; })} /></Field>
+    <p className="mock-sub">The summary line and tab counts are worked out from these cases.</p>
   </>;
 
   if (page === "map") return <>

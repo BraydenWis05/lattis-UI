@@ -13,21 +13,40 @@ const Go = createContext<(d: Dest) => void>(() => {});
 const TAG_COLOR: Record<string, string> = {
   orange: "var(--orange)", blue: "var(--blue)", green: "var(--green)", grey: "var(--grey-4)", light: "var(--grey-6)",
 };
+// The last pass, from the vision model if it has reported, else from the dataset.
+const lastPass = (h: Herd) => (h.vision?.time ? `${h.vision.source ?? "Vista 1"} · ${h.vision.time}` : h.asOf.vista);
+const worstCow = (h: Herd) => [...h.cows].sort((a, b) => LEVEL_RANK[b.level] - LEVEL_RANK[a.level]).find((c) => LEVEL_RANK[c.level] >= 2);
+// Case counts worked out from the cases themselves, not typed in.
+function caseCounts(h: Herd) {
+  const rows = h.phoneCases.rows;
+  const urgent = rows.filter((r) => r.status === "Urgent").length + (h.phoneCases.featured ? 1 : 0);
+  const withVet = rows.filter((r) => /dr\.|vet|sent/i.test(`${r.status} ${r.sub}`)).length + h.cases.filter((c) => c.id.startsWith("v-")).length;
+  const home = rows.length - rows.filter((r) => /dr\.|vet|sent/i.test(`${r.status} ${r.sub}`)).length;
+  const open = rows.length + (h.phoneCases.featured ? 1 : 0);
+  return { urgent, withVet, home, open, closed: h.phoneCases.closedThisWeek };
+}
 const needsLook = (h: Herd) => h.cows.filter((c) => LEVEL_RANK[c.level] >= 2);
 
 function Title({ lead, accent }: { lead: string; accent?: string }) {
   return <p className="ph-title">{lead}{accent && <> <span>{accent}</span></>}</p>;
 }
 
+function vetSummary(h: Herd) {
+  const c = caseCounts(h);
+  const flagged = h.cows.filter((x) => (x as { source?: string }).source === "vision" && LEVEL_RANK[x.level] >= 2).length;
+  return [`${c.open} open`, c.withVet ? `${c.withVet} with the vet` : "", flagged ? `${h.vision?.source ?? "Vista"} flagged ${flagged} at ${h.vision?.time}` : ""].filter(Boolean).join(" · ");
+}
+
 function PhoneHeader({ herd, layout, spec, go }: P) {
   const n = needsLook(herd).length;
   const look = n === 0 ? undefined : n === 1 ? "1 cow needs a look." : `${n} cows need a look.`;
   const pastures = herd.pastures.map((p) => `${p.name} ${p.count}`).join(" · ");
+  const worst = worstCow(herd);
   const map: Record<string, [string, string, string | undefined, string]> = {
     today: [herd.asOf.date, `Morning, ${layout.name}.`, look, herd.asOf.update],
     herd: ["Herd", `${herd.herdSize.toLocaleString("en-US")} head.`, n ? `${n} ${n === 1 ? "needs" : "need"} a look.` : undefined, `${pastures} · ${herd.asOf.update}`],
-    vet: ["Care", "Cases.", n ? `${n} needs you right now.` : undefined, herd.phoneCases.summary],
-    map: ["Map", `All ${herd.herdSize.toLocaleString("en-US")} in ${herd.pastures.length === 1 ? "one pasture" : `${["", "one", "two", "three", "four", "five"][herd.pastures.length] ?? herd.pastures.length} pastures`}.`, undefined, `Vista 1 at 5:50 AM · ${pastures}`],
+    vet: ["Care", "Cases.", n ? `${n} ${n === 1 ? "needs" : "need"} you right now.` : undefined, vetSummary(herd)],
+    map: ["Map", `All ${herd.herdSize.toLocaleString("en-US")} in ${herd.pastures.length === 1 ? "one pasture" : `${["", "one", "two", "three", "four", "five"][herd.pastures.length] ?? herd.pastures.length} pastures`}.`, worst ? `Cow ${worst.id} is in the ${worst.pasture.replace(/ pasture$/i, "")}.` : undefined, `${lastPass(herd)} · ${pastures}`],
   };
   const [kicker, lead, accent, sub] = map[String(spec.screen)];
   return (
@@ -66,7 +85,7 @@ function FeatureCow({ herd, go }: P) {
     return (
       <div className="ph-quiet">
         <Icon name="check_circle" size={20} />
-        <div><p className="ph-row-title">Nothing needs you right now</p><p className="ph-row-sub">Vista 1 saw all {herd.herdSize} at 5:50 AM. Next pass 1:00 PM.</p></div>
+        <div><p className="ph-row-title">Nothing needs you right now</p><p className="ph-row-sub">{lastPass(herd)}: all {herd.herdSize.toLocaleString("en-US")} seen. Nothing out of the ordinary.</p></div>
       </div>
     );
   }
@@ -114,7 +133,7 @@ function ActivityBar({ herd }: P) {
   const total = a.items.reduce((s, i) => s + i.count, 0);
   const shown = a.items.filter((i) => i.label === "Grazing" || i.alert);
   return (
-    <Section title="What they’re doing" right={herd.asOf.vista}>
+    <Section title="What they’re doing" right={lastPass(herd).toUpperCase()}>
       <div className="ph-bar">{a.items.map((i) => <div key={i.label} style={{ background: i.color, flexGrow: Math.max(i.count / total, 0.009) }} />)}</div>
       <div className="ph-legend">
         {shown.map((i) => (
@@ -188,7 +207,11 @@ function WorthKnowing({ herd, spec, go }: P) {
   );
 }
 
-function CaseTabs({ herd }: P) { return <Tabs tabs={herd.phoneCases.tabs} />; }
+function CaseTabs({ herd }: P) {
+  const c = caseCounts(herd);
+  const label = (i: number, fallback: string) => herd.phoneCases.tabs[i]?.[0] ?? fallback;
+  return <Tabs tabs={[[label(0, "Recent"), null], [label(1, "With the vet"), c.withVet], [label(2, "At home"), c.home], [label(3, "Archive"), c.closed]]} />;
+}
 
 function MightNeedCase({ herd }: P) {
   const [hidden, setHidden] = useState<string[]>([]);
@@ -249,7 +272,10 @@ const NORTH = [[74.4,49.6],[83.08,57.04],[93,47.12],[100.44,60.76],[68.2,64.48],
 const EAST = [[322.4,74.4],[334.8,81.84],[344.72,68.2],[328.6,93],[356.5,79.36],[313.1,86.8],[347.2,94.24],[365.8,69.44]];
 
 function PastureMap({ herd }: P) {
-  const apart = herd.cows.find((c) => LEVEL_RANK[c.level] >= 2);
+  const apart = worstCow(herd);
+  // Where to draw her: the pasture she's in. The walking path is Figma art for the North pasture only.
+  const spot = !apart ? null : /east/i.test(apart.pasture) ? { x: 392, y: 160, path: false } : /south/i.test(apart.pasture) ? { x: 120, y: 222, path: false } : { x: 165, y: 123, path: true };
+  const word = apart ? (apart.level === "Severe" ? "urgent" : /apart/i.test(apart.issue) ? "apart" : "look") : "";
   // All-fine state: the herd is drawn without a highlighted cow, path or orange legend.
   const a = (src: string, l: number, t: number, w: number, h: number, inset?: string) => (
     <div style={{ position: "absolute", left: l, top: t, width: w, height: h }}>
@@ -270,11 +296,11 @@ function PastureMap({ herd }: P) {
         <span className="lbl" style={{ left: 396.8, top: 230.64 }}>BARN</span>
         <div className="barn" />
         {[...NORTH, ...EAST].map(([l, t], i) => <img key={i} src="./assets/map/cow-dot.svg" alt="" style={{ position: "absolute", left: l, top: t, width: 4.34, height: 4.34 }} />)}
-        {apart && <>
-          {a("path-214", 111.6, 68.2, 50.84, 50.84, "-1.22%")}
-          <img src="./assets/map/halo-214.svg" alt="" style={{ position: "absolute", left: 145.08, top: 102.92, width: 39.68, height: 39.68 }} />
-          <img src="./assets/map/cow214-dot.svg" alt="" style={{ position: "absolute", left: 159.96, top: 117.8, width: 9.92, height: 9.92 }} />
-          <div className="tip">{apart.id} · apart</div>
+        {apart && spot && <>
+          {spot.path && a("path-214", 111.6, 68.2, 50.84, 50.84, "-1.22%")}
+          <img src="./assets/map/halo-214.svg" alt="" style={{ position: "absolute", left: spot.x - 19.84, top: spot.y - 19.84, width: 39.68, height: 39.68 }} />
+          <img src="./assets/map/cow214-dot.svg" alt="" style={{ position: "absolute", left: spot.x - 4.96, top: spot.y - 4.96, width: 9.92, height: 9.92 }} />
+          <div className="tip" style={{ left: spot.x + 14, top: spot.y - 10 }}>{apart.id} · {word}</div>
         </>}
         {apart && <><img src="./assets/map/legend-214.svg" alt="" className="lg" style={{ left: 286.44 }} /><span className="lbl" style={{ left: 295.12, top: 280.24 }}>Cow {apart.id}</span></>}
         <img src="./assets/map/legend-herd.svg" alt="" className="lg" style={{ left: 337.9 }} /><span className="lbl" style={{ left: 346.58, top: 280.24 }}>Rest of the herd</span>

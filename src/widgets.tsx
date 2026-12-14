@@ -14,7 +14,7 @@ function Greeting({ herd, layout }: WidgetProps) {
   const pool = layout.role === "vet" ? herd.cases : herd.cows;
   const needs = pool.filter((c) => LEVEL_RANK[c.level] >= 2).length;
   const noun = layout.role === "vet" ? (needs === 1 ? "case needs" : "cases need") : (needs === 1 ? "cow needs" : "cows need");
-  const date = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+  const date = herd.asOf.date;
   return (
     <header>
       <div className="t-date" style={{ marginBottom: 12 }}>{date}</div>
@@ -39,7 +39,10 @@ function AttentionList({ herd, layout, spec }: WidgetProps) {
 }
 
 function ReadingCards({ herd, spec }: WidgetProps) {
-  const cow = herd.cows.find((c) => c.id === spec.cow) ?? herd.cows[0];
+  // The cow with the biggest problem takes this spot; the named cow shows when nothing is wrong.
+  const worst = [...herd.cows].sort((a, b) => LEVEL_RANK[b.level] - LEVEL_RANK[a.level])[0];
+  const named = herd.cows.find((c) => c.id === spec.cow);
+  const cow = worst && LEVEL_RANK[worst.level] >= 2 && (!named || LEVEL_RANK[worst.level] > LEVEL_RANK[named.level]) ? worst : named ?? herd.cows[0];
   const scans = cow.temp.scans;
   const last = scans[scans.length - 1];
   // Map temps to the band: band covers normal ±1°F.
@@ -123,10 +126,13 @@ function CaseList({ herd, layout, spec }: WidgetProps) {
 
 function DronePanel({ herd }: WidgetProps) {
   const f = herd.lastFlight;
+  const v = herd.vision;
+  const flagged = herd.cows.filter((c) => LEVEL_RANK[c.level] >= 2).length;
   return (
     <section>
-      <div className="t-side-head" style={{ marginBottom: 8 }}>{f.drone}</div>
-      <div className="panel-row"><span className="t-label">Last check</span><span>{f.time}, {f.seen} of {herd.herdSize} seen</span></div>
+      <div className="t-side-head" style={{ marginBottom: 8 }}>{v?.source ?? f.drone}</div>
+      <div className="panel-row"><span className="t-label">Last check</span><span>{v?.time ?? f.time}, {v ? `${v.used} seen by the model` : `${f.seen} of ${herd.herdSize} seen`}</span></div>
+      <div className="panel-row"><span className="t-label">Flagged</span><span style={flagged ? { color: "var(--orange)" } : undefined}>{flagged ? `${flagged} ${flagged === 1 ? "cow" : "cows"}` : "None"}</span></div>
       <div className="panel-row"><span className="t-label">Battery</span><span>{f.battery}</span></div>
     </section>
   );

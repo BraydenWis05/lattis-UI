@@ -24,6 +24,7 @@ export function applyVision(herd, run, config) {
       cow.headline = rule.words ? `${rule.words}${d.note ? `, ${d.note}` : ""}` : undefined;
       cow.detail = `Seen by ${run.source ?? "the camera"} at ${run.time ?? "just now"}${d.pasture ? `, ${d.pasture}` : ""}. ${Math.round((d.confidence ?? 1) * 100)}% sure.`;
       cow.photoChip = `COW ${cow.id} · ${(run.source ?? "CAMERA").toUpperCase()} · ${run.time ?? ""}`.trim();
+      if (rule.movement != null) cow.movement = { ...cow.movement, today: Math.round((rule.movement / 100) * (cow.movement?.normal ?? 100)) };
       cow.herdTitle = rule.words || undefined;
       cow.herdSub = rule.words ? `${run.source ?? "Camera"} ${run.time ?? ""} · ${Math.round((d.confidence ?? 1) * 100)}% sure` : undefined;
       cow.source = rule.level === "Normal" ? undefined : "vision";

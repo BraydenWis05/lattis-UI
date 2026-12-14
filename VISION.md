@@ -30,7 +30,7 @@ The reply says how many detections were used and skipped.
 ## 2. Map your labels — `data/vision.json`
 
 Each model label maps to a status (`Normal`, `Elevated` = "Needs a look", `Severe` = "Urgent"), the
-plain words shown to the rancher, and which activity bar it counts toward. Rename the keys to match
+plain words shown to the rancher, which activity bar it counts toward, and `movement` (percent of her normal) to show on her card. Rename the keys to match
 your model's class names; no code change needed.
 
 ## 3. Decide how screens change — `data/rules.json`
