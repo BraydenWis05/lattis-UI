@@ -170,3 +170,8 @@ button { font: inherit; cursor: pointer; border: 0; }
 .rv-stage-wrap.s-web .rv-stage { width: 100%; min-width: 1100px; }
 .rv-stage .web { grid-template-columns: 232px minmax(0, 1fr) 340px; }
 .rv-stage .web.no-rail { grid-template-columns: 232px minmax(0, 1fr); }
+.rv-drop { display: flex; flex-direction: column; gap: 8px; border: 1px dashed var(--line); border-radius: 8px; padding: 12px; }
+.rv-upload { align-self: flex-start; }
+.rv-shot { display: grid; grid-template-columns: 64px 1fr auto; gap: 8px; align-items: center; }
+.rv-shot img { width: 64px; height: 48px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); display: block; }
+.rv-shot input { font: inherit; font-size: 13px; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-width: 0; }

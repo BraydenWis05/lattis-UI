@@ -35,6 +35,7 @@ Open `http://localhost:5173/?mode=review`. It generates a screen for a role + su
 - **move**: drag widgets by their handle, between main and rail; rename or remove them; add any registry widget.
 - **draw**: mark up the screen in red.
 - **pin**: click to leave a note on a spot (it records which widget you clicked).
+- **screenshots**: upload, drag in or paste (Ctrl/Cmd+V) images, e.g. the real app on a phone or a sketch, each with a caption. Stored in `reviews/img/` and listed with the notes by `npm run learn`.
 - Rate it 1–5, write what's wrong, **Save**. Each review goes to `reviews/r-*.json` (generated layout, your final layout, drawings, notes).
 
 Every save re-runs the learner (`npm run learn` prints it), which writes `reviews/learned.json`: per role/surface, how often each widget is wanted, where it goes, its usual title, and all the notes. The generator reads that file, so the next screens follow your edits and get less random as reviews pile up.

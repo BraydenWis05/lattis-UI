@@ -32,7 +32,7 @@ export function generate({ role, surface, herd, seed }) {
     const include = type === "Greeting" || r() < want * (1 - explore) + explore * 0.5;
     if (!include) continue;
     const railP = L?.railShare ?? rail0;
-    const slot = surface === "phone" ? "main" : r() < railP * (1 - explore) + explore * 0.5 ? "rail" : "main";
+    const slot = surface === "phone" || type === "Greeting" ? "main" : r() < railP * (1 - explore) + explore * 0.5 ? "rail" : "main";
     const pos = type === "Greeting" ? -1 : (L?.pos ?? pos0) + (r() - 0.5) * explore;
     const spec = { type };
     const t = L?.title ?? (TITLES[type] && TITLES[type][Math.floor(r() * TITLES[type].length)]);

@@ -38,6 +38,7 @@ export function learn() {
       if (a.w.title) s.titles[a.w.title] = (s.titles[a.w.title] ?? 0) + 1;
     }
     for (const n of rv.notes ?? []) if (n.text) g.notes.push({ scenario: rv.scenario, widget: n.widget ?? null, text: n.text });
+    for (const sh of rv.shots ?? []) g.notes.push({ scenario: rv.scenario, widget: null, text: `[screenshot ${sh.file}] ${sh.caption ?? ""}`.trim() });
     if (rv.comment) g.notes.push({ scenario: rv.scenario, widget: null, text: rv.comment });
   }
   for (const g of Object.values(groups)) {

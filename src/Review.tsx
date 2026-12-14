@@ -5,6 +5,7 @@ import { registry } from "./widgets";
 
 type Slot = "main" | "rail";
 type Tool = "move" | "draw" | "pin";
+interface Shot { url: string; file: string; caption: string }
 interface Pin { x: number; y: number; text: string; widget?: string }
 interface Gen { herd: Herd; layout: Layout; scenario: string; seed: number; explore: number; reviews: number; why: string[] }
 
@@ -27,6 +28,7 @@ export default function Review() {
   const [pins, setPins] = useState<Pin[]>([]);
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState("");
+  const [shots, setShots] = useState<Shot[]>([]);
   const [saved, setSaved] = useState<string>("");
   const [drag, setDrag] = useState<{ slot: Slot; i: number } | null>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -37,11 +39,21 @@ export default function Review() {
   const load = useCallback((seed?: number) => {
     const p = new URLSearchParams({ role, surface, scenario, ...(seed ? { seed: String(seed) } : {}) });
     fetch(`/api/review/generate?${p}`).then((r) => r.json()).then((g: Gen) => {
-      setGen(g); setLayout(clone(g.layout)); setStrokes([]); setPins([]); setRating(0); setComment(""); setSaved("");
+      setGen(g); setLayout(clone(g.layout)); setStrokes([]); setPins([]); setShots([]); setRating(0); setComment(""); setSaved("");
       history.replaceState(null, "", `?mode=review&role=${role}&surface=${surface}&scenario=${g.scenario}&seed=${g.seed}`);
     });
   }, [role, surface, scenario]);
   useEffect(() => { load(Number(q.get("seed")) || undefined); }, [role, surface, scenario]); // eslint-disable-line
+
+  // Paste a screenshot anywhere on the page (not while typing).
+  useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      const files = [...(e.clipboardData?.files ?? [])].filter((f) => f.type.startsWith("image/"));
+      if (files.length) { e.preventDefault(); upload(files); }
+    };
+    window.addEventListener("paste", onPaste);
+    return () => window.removeEventListener("paste", onPaste);
+  });
 
   // For the pre-ship checker.
   useEffect(() => { (window as any).__review = { gen, layout }; }, [gen, layout]);
@@ -88,12 +100,22 @@ export default function Review() {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         scenario: gen.scenario, seed: gen.seed, rating, comment,
-        generated: gen.layout, final: layout, strokes, notes: pins,
+        generated: gen.layout, final: layout, strokes, notes: pins, shots,
         viewport: { w: stage.current?.offsetWidth, h: stage.current?.offsetHeight },
       }),
     }).then((r) => r.json());
     setSaved(`Saved ${r.id} · ${r.learned?.reviews ?? 0} reviews for ${role}/${surface}`);
   };
+
+  async function upload(files: Iterable<File>) {
+    for (const f of files) {
+      if (!f.type.startsWith("image/")) continue;
+      const dataUrl = await new Promise<string>((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.readAsDataURL(f); });
+      const res = await fetch("/api/review/upload", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ dataUrl }) }).then((r) => r.json());
+      if (res.url) setShots((s) => [...s, { url: res.url, file: res.file, caption: "" }]);
+      else alert(res.error ?? "Upload failed");
+    }
+  }
 
   const changes = diff(gen.layout, layout);
 
@@ -184,6 +206,23 @@ export default function Review() {
             {pins.map((p, i) => <div key={i} className="t-small">{i + 1}. {p.widget ? `[${p.widget}] ` : ""}{p.text}
               <button className="rv-x" onClick={() => setPins(pins.filter((_, k) => k !== i))}>×</button></div>)}
           </div>}
+          <div className="rv-drop" onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => { e.preventDefault(); upload(e.dataTransfer.files); }}>
+            <div className="t-label">SCREENSHOTS ({shots.length})</div>
+            <label className="btn-open rv-upload">
+              <Icon name="add_photo_alternate" size={16} /> Upload
+              <input type="file" accept="image/*" multiple hidden onChange={(e) => { if (e.target.files) upload(e.target.files); e.target.value = ""; }} />
+            </label>
+            <div className="t-small">or drop / paste an image here</div>
+            {shots.map((sh, i) => (
+              <div key={sh.url} className="rv-shot">
+                <a href={sh.url} target="_blank" rel="noreferrer"><img src={sh.url} alt={sh.caption || `Screenshot ${i + 1}`} /></a>
+                <input placeholder="What does this show?" value={sh.caption}
+                  onChange={(e) => setShots(shots.map((x, k) => (k === i ? { ...x, caption: e.target.value } : x)))} />
+                <button className="rv-x" onClick={() => setShots(shots.filter((_, k) => k !== i))} title="Remove">×</button>
+              </div>
+            ))}
+          </div>
           {gen.why.length > 0 && <details><summary className="t-label">WHY IT CHOSE THIS</summary>
             {gen.why.map((w) => <div key={w} className="t-small">{w}</div>)}</details>}
           <button className="btn-filled" onClick={save} disabled={!rating}>Save review</button>

@@ -70,7 +70,7 @@ function observe({ text = "", by = "Someone" }) {
 function body(req) {
   return new Promise((resolve) => {
     let b = "";
-    req.on("data", (d) => (b += d));
+    req.on("data", (d) => { b += d; if (b.length > 15e6) req.destroy(); });
     req.on("end", () => { try { resolve(JSON.parse(b || "{}")); } catch { resolve({}); } });
   });
 }
@@ -125,6 +125,25 @@ const server = http.createServer(async (req, res) => {
     fs.writeFileSync(path.join(REVIEWS, `${id}.json`), JSON.stringify({ id, savedAt: new Date().toISOString(), ...rv }, null, 2));
     const L = learn();
     return json(res, 200, { id, learned: L.groups[`${rv.final.role}/${rv.final.surface}`] });
+  }
+  // Screenshots attached to a review: {name, dataUrl} in, stored under reviews/img/.
+  if (p === "/api/review/upload" && req.method === "POST") {
+    const { dataUrl = "" } = await body(req);
+    const m = /^data:image\/(png|jpeg|webp|gif);base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl);
+    if (!m) return json(res, 400, { error: "send a png, jpeg, webp or gif as a data URL" });
+    const buf = Buffer.from(m[2], "base64");
+    if (buf.length > 10 * 1024 * 1024) return json(res, 413, { error: "image over 10 MB" });
+    const file = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${m[1] === "jpeg" ? "jpg" : m[1]}`;
+    fs.mkdirSync(path.join(REVIEWS, "img"), { recursive: true });
+    fs.writeFileSync(path.join(REVIEWS, "img", file), buf);
+    return json(res, 200, { url: `/api/review/img/${file}`, file: `reviews/img/${file}` });
+  }
+  if (p.startsWith("/api/review/img/")) {
+    const file = p.split("/").pop();
+    if (!/^[\w-]+\.(png|jpg|webp|gif)$/.test(file)) return json(res, 404, { error: "not found" });
+    const type = { png: "image/png", jpg: "image/jpeg", webp: "image/webp", gif: "image/gif" }[file.split(".").pop()];
+    try { res.writeHead(200, { "Content-Type": type }); return res.end(fs.readFileSync(path.join(REVIEWS, "img", file))); }
+    catch { return json(res, 404, { error: "not found" }); }
   }
   if (p === "/api/review/list") return json(res, 200, loadReviews().map(({ id, scenario, rating, comment, final }) => ({ id, scenario, rating, comment, role: final.role, surface: final.surface })));
   if (p === "/api/review/learned") return json(res, 200, learn());
