@@ -10,6 +10,9 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { makeHerd, SCENARIOS } from "./stress.js";
+import { generate } from "./generate.js";
+import { learn, loadReviews, REVIEWS } from "./learn.js";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data");
 const PORT = Number(process.env.PORT || 4000);
@@ -103,6 +106,28 @@ const server = http.createServer(async (req, res) => {
     broadcast();
     return json(res, 200, cow);
   }
+  // Review mode: generate a screen from stress data, save what the reviewer changed.
+  if (p === "/api/review/scenarios") return json(res, 200, SCENARIOS);
+  if (p === "/api/review/generate") {
+    const q = url.searchParams;
+    const role = q.get("role") === "vet" ? "vet" : "rancher";
+    const surface = q.get("surface") === "phone" ? "phone" : "web";
+    const scenario = SCENARIOS[q.get("scenario")] ? q.get("scenario") : "normal";
+    const seed = Number(q.get("seed")) || Math.floor(Math.random() * 1e9);
+    const h = makeHerd(herd, scenario, seed);
+    return json(res, 200, { herd: h, scenario, seed, ...generate({ role, surface, herd: h, seed }) });
+  }
+  if (p === "/api/review/save" && req.method === "POST") {
+    const rv = await body(req);
+    if (!rv.final || !rv.generated) return json(res, 400, { error: "need generated and final" });
+    const id = `r-${new Date().toISOString().replace(/[:.]/g, "-")}`;
+    fs.mkdirSync(REVIEWS, { recursive: true });
+    fs.writeFileSync(path.join(REVIEWS, `${id}.json`), JSON.stringify({ id, savedAt: new Date().toISOString(), ...rv }, null, 2));
+    const L = learn();
+    return json(res, 200, { id, learned: L.groups[`${rv.final.role}/${rv.final.surface}`] });
+  }
+  if (p === "/api/review/list") return json(res, 200, loadReviews().map(({ id, scenario, rating, comment, final }) => ({ id, scenario, rating, comment, role: final.role, surface: final.surface })));
+  if (p === "/api/review/learned") return json(res, 200, learn());
   json(res, 404, { error: "not found" });
 });
 

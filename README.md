@@ -29,3 +29,14 @@ Replace `data/herd.json`, or POST to `/api/herd/patch` and `/api/observe` from t
 - Logo mark and herd nav icon SVGs were not exported from Figma (the host was blocked during the build); a placeholder and a Material icon stand in.
 - Orbikular TRIAL isn't bundled; Fraunces stands in.
 - Only the Today screen is built; Herd, Map, Calendar, Cases are nav stubs.
+
+## Review mode (stress-test the design)
+Open `http://localhost:5173/?mode=review`. It generates a screen for a role + surface from stress data (`normal`, `crisis`, `quiet`, `big-herd`, `drone-miss` where the vision counter comes up short, `long-text`).
+- **move**: drag widgets by their handle, between main and rail; rename or remove them; add any registry widget.
+- **draw**: mark up the screen in red.
+- **pin**: click to leave a note on a spot (it records which widget you clicked).
+- Rate it 1–5, write what's wrong, **Save**. Each review goes to `reviews/r-*.json` (generated layout, your final layout, drawings, notes).
+
+Every save re-runs the learner (`npm run learn` prints it), which writes `reviews/learned.json`: per role/surface, how often each widget is wanted, where it goes, its usual title, and all the notes. The generator reads that file, so the next screens follow your edits and get less random as reviews pile up.
+
+Before anything ships, `npm run check` renders every role × surface × scenario in Chromium and fails on things a reviewer would catch: sideways overflow, Greeting not first, a rail on phone, duplicates, nothing telling the person what needs them, console errors. Screenshots go to `reviews/shots/`.

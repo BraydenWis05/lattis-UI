@@ -8,6 +8,8 @@
     "server": "node server/index.js",
     "web": "vite",
     "simulate": "node server/simulate.js",
+    "learn": "node server/learn.js",
+    "check": "node scripts/check-ui.js",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b"
   },

@@ -132,9 +132,27 @@ function DronePanel({ herd }: WidgetProps) {
   );
 }
 
+/** Live head count from the drone's vision model: seen vs expected. */
+function DroneCount({ herd, layout }: WidgetProps) {
+  const f = herd.lastFlight;
+  const missing = herd.herdSize - f.seen;
+  const pct = Math.min(100, (f.seen / herd.herdSize) * 100);
+  return (
+    <section>
+      <div className="section-head"><span className="t-side-head">Head count · {f.drone}</span><span className="t-time">{f.time}</span></div>
+      <div className={layout.surface === "phone" ? "t-large" : "t-large"} style={missing > 0 ? { color: "var(--orange)" } : undefined}>
+        {f.seen.toLocaleString()} of {herd.herdSize.toLocaleString()} seen{missing > 0 ? ` · ${missing} missing` : ""}
+      </div>
+      <div className="bar-track" style={{ marginTop: 12 }}>
+        <div className="bar-fill" style={{ width: `${pct}%`, background: missing > 0 ? "var(--orange)" : "var(--blue)" }} />
+      </div>
+    </section>
+  );
+}
+
 /** Add a component here and any person's layout file can use it by name. */
 export const registry: Record<string, ComponentType<WidgetProps>> = {
-  Greeting, AttentionList, ReadingCards, HerdTable, CaseList, DronePanel,
+  Greeting, DroneCount, AttentionList, ReadingCards, HerdTable, CaseList, DronePanel,
 };
 
 export function RenderWidgets({ specs, herd, layout }: { specs: WidgetSpec[]; herd: Herd; layout: Layout }) {

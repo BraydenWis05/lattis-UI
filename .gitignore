@@ -1,2 +1,5 @@
 node_modules
 dist
+reviews/shots/
+reviews/check-report.json
+reviews/last-check.txt

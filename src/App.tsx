@@ -2,8 +2,13 @@ import { useEffect, useState } from "react";
 import { observe, useLive } from "./useLive";
 import { Icon, Sidebar } from "./components";
 import { RenderWidgets } from "./widgets";
+import Review from "./Review";
 
 export default function App() {
+  return new URLSearchParams(location.search).get("mode") === "review" ? <Review /> : <Live />;
+}
+
+function Live() {
   const [person, setPerson] = useState(() => new URLSearchParams(location.search).get("person") ?? "carrie");
   const [people, setPeople] = useState<{ id: string; name: string; role: string; surface: string }[]>([]);
   const [note, setNote] = useState("");
