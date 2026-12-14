@@ -18,7 +18,7 @@ Warm, earthy browns and orange, lots of open space. Orange shows up only when so
 - Wordmark "Lattis" in Orbikular TRIAL Regular, color Brown `#463437`, with the lattice logo mark to its left (mark is 15.6px at a 23.4px wordmark, 6px gap).
 - Use it only at the top of the sidebar, on title slides and on covers. Never recolor it orange, never put it on a photo without a Rail `#FAF9F5` or White plate, never stretch or outline it.
 - Orbikular is for the wordmark and the one page title per screen only. Until the licence is sorted, code falls back to Fraunces.
-- The logo-mark SVG lives in the Figma file (Sidebar component `1263:107`). Export it from there into `public/` when you need it.
+- The logo-mark SVG is at `public/assets/logo-mark.svg` (from Figma Sidebar component `1263:107`).
 
 ## Colors (web)
 | Token | Hex | Use |
@@ -48,8 +48,12 @@ Roboto Flex Regular for UI text (never heavier than Regular), Roboto Mono for la
 ## Writing
 Talk like a neighbour: "Morning, Carrie Mae. 1 cow needs a look." Lead with what needs the person, then the rest.
 
+## Grid and states
+Read `GRID.md` before laying anything out: phone uses one 354px column with 24px margins and 28px between blocks, and every block has a defined "something needs you" and "all fine" version. Final phone screens: Figma file `KpTAmlBTHm3FlJIzwbTiuX` (Final Flows), section `25:3896`.
+
 ## Building UI in this repo
 - Tokens: `src/styles.css`. Components: `src/components.tsx`. Widgets: `src/widgets.tsx` (`registry`).
+- Phone screens: `src/phone.tsx` (`phoneRegistry`), one widget list per tab in the person's `tabs`.
 - Each person's UI is a JSON file in `data/people/<id>.json` listing widgets for `main` and `rail`, plus `surface` (web or phone) and `role` (rancher or vet).
 - To give someone a new screen, edit their JSON. To add a new kind of block, add a component to `registry` and reference it by name.
 - Data is live: `server/index.js` streams changes over `/api/stream`, so any edit to `data/` or POST to `/api/observe` updates every open screen.

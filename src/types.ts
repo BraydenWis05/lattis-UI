@@ -29,10 +29,11 @@ export interface Herd {
   calving: { source: string; window: string; due: { cow: string; day: string; pos: number; next?: boolean }[] };
   phoneFeed: FeedItem[];
   featured: string;
+  scenario?: "fine" | "problem";
   suggestions: { id: string; photo: string; source: string; title: string; alert: string; detail: string }[];
   phoneCases: {
     summary: string; tabs: [string, number | null][];
-    featured: { cow: string; photo: string; pill: string; updated: string; title: string; sub: string; state: string };
+    featured: null | { cow: string; photo: string; pill: string; updated: string; title: string; sub: string; state: string };
     rows: FeedItem[]; openCount: number; closedThisWeek: number;
   };
   map: { vista: string; layers: { label: string; dot: string; on: boolean }[] };

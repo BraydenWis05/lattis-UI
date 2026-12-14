@@ -17,7 +17,7 @@ npm run dev        # data server on :4000 + web on :5173
 npm run simulate   # optional: fake live readings every 3s
 ```
 
-Open `http://localhost:5173/?person=carrie` (rancher web), `?person=dr-ruiz` (vet web) or `?person=wade` (phone). The bar at the bottom switches person and files a voice-style note ("214 is limping"), which shows up live on every screen.
+Open `http://localhost:5173/?person=dale` (rancher phone, matches the Final Flows screens), `?person=carrie` (rancher web) or `?person=dr-ruiz` (vet web). The dev bar's second menu flips between "Something needs you" and "All fine"; see `GRID.md`. The bar at the bottom switches person and files a voice-style note ("214 is limping"), which shows up live on every screen.
 
 ## Make someone's UI
 Copy a file in `data/people/`, change `role`, `surface` and the `main`/`rail` widget lists. Saving it updates open screens immediately. A rules engine or AI can write these files too; it can only use widgets that exist in the registry, so the result stays on-brand.
@@ -26,6 +26,6 @@ Copy a file in `data/people/`, change `role`, `surface` and the `main`/`rail` wi
 Replace `data/herd.json`, or POST to `/api/herd/patch` and `/api/observe` from the drone, phone app or a database job.
 
 ## Known gaps
-- Logo mark and herd nav icon SVGs were not exported from Figma (the host was blocked during the build); a placeholder and a Material icon stand in.
 - Orbikular TRIAL isn't bundled; Fraunces stands in.
-- Only the Today screen is built; Herd, Map, Calendar, Cases are nav stubs.
+- Phone: the four tab screens are built; detail screens (Cow 214, case flow, calving night, mic flow) are next.
+- Web: only Today is built; other sidebar items are stubs.

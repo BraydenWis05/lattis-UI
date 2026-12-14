@@ -64,7 +64,7 @@ export function ListRow({ e, compact }: { e: Entry; compact?: boolean }) {
 
 const NAV: Record<"rancher" | "vet", { group: string; items: { icon: string; label: string; count?: string; isNew?: boolean }[] }[]> = {
   rancher: [
-    { group: "MAIN", items: [{ icon: "today", label: "Today" }, { icon: "pets", label: "Herd" }, { icon: "map", label: "Map" }, { icon: "calendar_month", label: "Calendar" }] },
+    { group: "MAIN", items: [{ icon: "today", label: "Today" }, { icon: "herd", label: "Herd" }, { icon: "map", label: "Map" }, { icon: "calendar_month", label: "Calendar" }] },
     { group: "CARE", items: [{ icon: "stethoscope", label: "Cases", count: "4 OPEN" }, { icon: "vaccines", label: "Treatments" }] },
     { group: "RECORDS", items: [{ icon: "description", label: "Records", count: "3 NEW", isNew: true }, { icon: "summarize", label: "Reports" }] },
   ],
@@ -79,13 +79,13 @@ export function Sidebar({ layout }: { layout: Layout }) {
   const groups = NAV[layout.nav === "vet" ? "vet" : "rancher"];
   return (
     <nav className="sidebar">
-      <div className="wordmark"><span className="logo-mark" />Lattis</div>
+      <div className="wordmark"><img src="/assets/logo-mark.svg" width={15.61} height={15.61} alt="" />Lattis</div>
       {groups.map((g) => (
         <div key={g.group}>
           <div className="menu-group t-group">{g.group}</div>
           {g.items.map((it) => (
             <button key={it.label} className={`menu-item ${active === it.label ? "active" : ""}`} onClick={() => setActive(it.label)}>
-              <Icon name={it.icon} /><span>{it.label}</span>
+              {it.icon === "herd" ? <img src="/assets/web-nav-herd.svg" width={20} height={20} alt="" /> : <Icon name={it.icon} />}<span>{it.label}</span>
               {it.count && <span className={`menu-count ${it.isNew ? "new" : ""}`}>{it.count}</span>}
             </button>
           ))}

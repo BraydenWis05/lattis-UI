@@ -58,7 +58,15 @@ function FilterTabs({ herd }: P) {
 
 function FeatureCow({ herd, go }: P) {
   const cow = [...herd.cows].sort((a, b) => LEVEL_RANK[b.level] - LEVEL_RANK[a.level])[0];
-  if (!cow || LEVEL_RANK[cow.level] < 2) return null;
+  if (!cow || LEVEL_RANK[cow.level] < 2) {
+    // All-fine state: no photo, no orange, one calm line saying what was checked.
+    return (
+      <div className="ph-quiet">
+        <Icon name="check_circle" size={20} />
+        <div><p className="ph-row-title">Nothing needs you right now</p><p className="ph-row-sub">Vista 1 saw all {herd.herdSize} at 5:50 AM. Next pass 1:00 PM.</p></div>
+      </div>
+    );
+  }
   return (
     <div className="ph-feature">
       <div className="ph-photo"><img src={cow.photo} alt={`Cow ${cow.id}`} /></div>
@@ -147,7 +155,10 @@ function cowRow(c: Cow, brief?: boolean): FeedItem {
 
 function WorthKnowing({ herd, spec, go }: P) {
   const ids = (spec.show as string[]) ?? herd.cows.map((c) => c.id);
-  const cows = ids.map((id) => herd.cows.find((c) => c.id === id)).filter(Boolean) as Cow[];
+  // A cow is only "worth knowing" if she has something to say (problem, treatment, calving).
+  const cows = ids.map((id) => herd.cows.find((c) => c.id === id))
+    .filter((c): c is Cow => !!c && (LEVEL_RANK[c.level] >= 2 || !!c.tag && c.tag !== "Needs a look"));
+  if (cows.length === 0) return null;
   return (
     <Section title="Worth knowing">
       {cows.map((c) => <Row key={c.id} f={cowRow(c, !!spec.brief)} onClick={() => go("vet")} />)}
@@ -158,7 +169,9 @@ function WorthKnowing({ herd, spec, go }: P) {
 function CaseTabs({ herd }: P) { return <Tabs tabs={herd.phoneCases.tabs} />; }
 
 function MightNeedCase({ herd }: P) {
-  const [list, setList] = useState(herd.suggestions);
+  const [hidden, setHidden] = useState<string[]>([]);
+  const list = herd.suggestions.filter((s) => !hidden.includes(s.id));
+  if (list.length === 0) return null; // all-fine state: section disappears
   return (
     <Section title="Might need a case" right={list.length + 1}>
       {list.map((s) => (
@@ -171,7 +184,7 @@ function MightNeedCase({ herd }: P) {
             <p className="small">{s.detail}</p>
             <div className="btns">
               <button className="ph-btn-sm dark" onClick={() => observe(`${s.title}: ${s.alert}`, "Vista 1")}><Icon name="folder_open" size={16} />Open a case</button>
-              <button className="ph-btn-sm" onClick={() => setList(list.filter((x) => x.id !== s.id))}>She’s fine</button>
+              <button className="ph-btn-sm" onClick={() => setHidden([...hidden, s.id])}>She’s fine</button>
             </div>
           </div>
         </div>
@@ -184,7 +197,7 @@ function OpenCases({ herd }: P) {
   const c = herd.phoneCases; const f = c.featured;
   return (
     <Section title="Open cases" right={c.openCount}>
-      <div className="ph-case">
+      {f && <div className="ph-case">
         <div className="ph-photo"><img src={f.photo} alt="" /><span className="pill"><Icon name="emergency" size={12} />{f.pill}</span></div>
         <p className="mono-xs">{f.updated}</p>
         <p className="t16">{f.title}</p>
@@ -193,7 +206,7 @@ function OpenCases({ herd }: P) {
           <span className="state"><Icon name="stethoscope" size={16} />{f.state}</span>
           <button className="ph-btn-sm">Open <Icon name="arrow_forward" size={16} /></button>
         </div>
-      </div>
+      </div>}
       {c.rows.map((r) => <Row key={r.id} f={r} />)}
     </Section>
   );
@@ -214,6 +227,7 @@ const EAST = [[322.4,74.4],[334.8,81.84],[344.72,68.2],[328.6,93],[356.5,79.36],
 
 function PastureMap({ herd }: P) {
   const apart = herd.cows.find((c) => LEVEL_RANK[c.level] >= 2);
+  // All-fine state: the herd is drawn without a highlighted cow, path or orange legend.
   const a = (src: string, l: number, t: number, w: number, h: number, inset?: string) => (
     <div style={{ position: "absolute", left: l, top: t, width: w, height: h }}>
       <img src={`/assets/map/${src}.svg`} alt="" style={{ position: "absolute", inset: inset ?? 0, width: inset ? undefined : "100%", height: inset ? undefined : "100%", display: "block" }} />
@@ -239,7 +253,7 @@ function PastureMap({ herd }: P) {
           <img src="/assets/map/cow214-dot.svg" alt="" style={{ position: "absolute", left: 159.96, top: 117.8, width: 9.92, height: 9.92 }} />
           <div className="tip">{apart.id} · apart</div>
         </>}
-        <img src="/assets/map/legend-214.svg" alt="" className="lg" style={{ left: 286.44 }} /><span className="lbl" style={{ left: 295.12, top: 280.24 }}>Cow {apart?.id ?? "214"}</span>
+        {apart && <><img src="/assets/map/legend-214.svg" alt="" className="lg" style={{ left: 286.44 }} /><span className="lbl" style={{ left: 295.12, top: 280.24 }}>Cow {apart.id}</span></>}
         <img src="/assets/map/legend-herd.svg" alt="" className="lg" style={{ left: 337.9 }} /><span className="lbl" style={{ left: 346.58, top: 280.24 }}>Rest of the herd</span>
         <img src="/assets/map/legend-creek.svg" alt="" className="lg" style={{ left: 429.66 }} /><span className="lbl" style={{ left: 438.34, top: 280.24 }}>Creek</span>
       </div>

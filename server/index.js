@@ -95,6 +95,26 @@ const server = http.createServer(async (req, res) => {
     return;
   }
   if (p === "/api/observe" && req.method === "POST") { observe(await body(req)); return json(res, 200, { ok: true }); }
+  if (p === "/api/scenario" && req.method === "POST") {
+    // "fine": nothing needs anyone. "problem": restore the dataset from disk.
+    const { mode } = await body(req);
+    herd = readJson("herd.json");
+    if (mode === "fine") {
+      herd.cows.forEach((c) => { if (c.level === "Elevated" || c.level === "Severe") { c.level = "Normal"; c.issue = ""; } });
+      herd.activity.items = herd.activity.items.filter((i) => !i.alert);
+      herd.activity.noteAlert = "";
+      herd.activity.note = "Same as a usual morning.";
+      herd.suggestions = [];
+      herd.phoneCases.featured = null;
+      herd.phoneCases.openCount = herd.phoneCases.rows.length;
+      herd.phoneCases.summary = `${herd.phoneCases.rows.length} open · nothing new from Vista 1 at 5:50 AM`;
+      herd.entries = herd.entries.filter((e) => e.level !== "Elevated" && e.level !== "Severe");
+      herd.cases = herd.cases.filter((c) => c.level !== "Elevated" && c.level !== "Severe");
+    }
+    herd.scenario = mode;
+    broadcast();
+    return json(res, 200, { ok: true });
+  }
   if (p === "/api/herd/patch" && req.method === "POST") {
     const { cowId, ...changes } = await body(req);
     const cow = herd.cows.find((c) => c.id === cowId);
