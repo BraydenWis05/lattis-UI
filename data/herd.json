@@ -35,7 +35,7 @@
         "normal": 100
       },
       "photo": "/assets/img/cow214.png",
-      "photoChip": "#214 · VISTA 1 · 5:52 AM",
+      "photoChip": "COW 214 · VISTA 1 · 5:52 AM",
       "headline": "Standing apart, moving half as much",
       "detail": "Temp up 1.8°F since last evening. Last seen 5:52 AM by the creek crossing, North pasture.",
       "herdTitle": "Standing apart by the creek crossing",
@@ -156,7 +156,7 @@
       "id": "e2",
       "icon": "flight",
       "kicker": "VISTA · DRONE 1",
-      "tag": "Cow #214",
+      "tag": "Cow 214",
       "statusText": "Needs a look",
       "title": "214 is moving less than usual",
       "sub": "38% of her normal steps since midnight",

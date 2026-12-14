@@ -19,6 +19,9 @@ npm run simulate   # optional: fake live readings every 3s
 
 Open `http://localhost:5173/?person=dale` (rancher phone, matches the Final Flows screens), `?person=carrie` (rancher web) or `?person=dr-ruiz` (vet web). The dev bar's second menu flips between "Something needs you" and "All fine"; see `GRID.md`. The bar at the bottom switches person and files a voice-style note ("214 is limping"), which shows up live on every screen.
 
+## Design rules
+`DESIGN_RULES.md` lists the rules (R1–R22) every screen follows; `npm run check:rules` checks the ones that can be tested automatically.
+
 ## Make someone's UI
 Copy a file in `data/people/`, change `role`, `surface` and the `main`/`rail` widget lists. Saving it updates open screens immediately. A rules engine or AI can write these files too; it can only use widgets that exist in the registry, so the result stays on-brand.
 

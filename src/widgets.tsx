@@ -48,7 +48,7 @@ function ReadingCards({ herd, spec }: WidgetProps) {
   const moveLevel = pct < 50 ? "Elevated" : pct < 75 ? "Watch" : "Normal";
   return (
     <section>
-      <div className="section-head"><span className="t-side-head">Cow #{cow.id}</span><Status level={cow.level} variant="tint" /></div>
+      <div className="section-head"><span className="t-side-head">Cow {cow.id}</span><Status level={cow.level} variant="tint" /></div>
       <div className="cards">
         <div className="card">
           <div className="card-head"><Icon name="directions_walk" size={18} />Movement · today</div>
@@ -88,7 +88,7 @@ function HerdTable({ herd }: WidgetProps) {
         <tbody>
           {cows.map((c) => (
             <tr key={c.id}>
-              <td className="t-tag" style={{ fontSize: 13 }}>Cow #{c.id}</td>
+              <td className="t-tag" style={{ fontSize: 13 }}>Cow {c.id}</td>
               <td>{c.pasture}</td>
               <td>{Math.round((c.movement.today / c.movement.normal) * 100)}%</td>
               <td><Status level={c.level} /></td>
@@ -110,7 +110,7 @@ function CaseList({ herd, layout, spec }: WidgetProps) {
       {cases.map((c) => (
         <div key={c.id} className="row" style={{ minHeight: 0 }}>
           <div className="row-text">
-            <span className="t-kicker">{c.ranch.toUpperCase()} · COW #{c.cow}</span>
+            <span className="t-kicker">{c.ranch.toUpperCase()} · COW {c.cow}</span>
             <span className="t-list">{c.title}</span>
             <span className="t-body">{c.next} · opened {c.opened}</span>
           </div>

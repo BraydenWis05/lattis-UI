@@ -70,7 +70,7 @@ function FeatureCow({ herd, go }: P) {
   return (
     <div className="ph-feature">
       <div className="ph-photo"><img src={cow.photo} alt={`Cow ${cow.id}`} /></div>
-      <div className="ph-tagline"><span className="mono">Cow #{cow.id}</span><span style={{ color: cow.level === "Severe" ? "var(--red)" : "var(--orange)" }}>{cow.level === "Severe" ? "Urgent" : "Needs a look"}</span></div>
+      <div className="ph-tagline"><span className="mono">Cow {cow.id}</span><span style={{ color: cow.level === "Severe" ? "var(--red)" : "var(--orange)" }}>{cow.level === "Severe" ? "Urgent" : "Needs a look"}</span></div>
       <p className="ph-headline">{cow.headline ?? cow.issue}</p>
       <p className="ph-sub">{cow.detail ?? cow.pasture}</p>
       <button className="ph-btn-filled" onClick={() => go("vet")}><Icon name="folder_open" size={18} />Open her case</button>

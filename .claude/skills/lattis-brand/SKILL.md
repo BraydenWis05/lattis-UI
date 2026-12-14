@@ -11,6 +11,9 @@ Source of truth: Figma file "User Interface" (key `3o12PsA7e3ORLlmHzaYjNm`), pag
 
 If the Figma connector is available, read those frames before guessing. Never ask anyone for a Figma password; the connector uses their own sign-in.
 
+## Rules first
+Before designing or reviewing any screen, read `DESIGN_RULES.md` (R1–R22) and `GRID.md`. Cite rules by number when explaining a choice or a review comment. After changing UI code, run `npm run check:rules` and fix anything it reports.
+
 ## Feel
 Warm, earthy browns and orange, lots of open space. Orange shows up only when something needs the person. Problems are named in plain words ("Urgent", "Needs a look", "Watch"), never with warning icons.
 

@@ -53,7 +53,7 @@ function observe({ text = "", by = "Someone" }) {
     id: `e${Date.now()}`,
     icon: "mic",
     kicker: `SAID BY ${by.toUpperCase()}`,
-    tag: cow ? `Cow #${cow.id}` : "Note",
+    tag: cow ? `Cow ${cow.id}` : "Note",
     statusText: severe ? "Urgent" : "Needs a look",
     title: text,
     sub: cow ? `${cow.pasture} · filed from a voice note` : "Filed from a voice note",

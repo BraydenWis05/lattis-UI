@@ -9,7 +9,8 @@
     "web": "vite",
     "simulate": "node server/simulate.js",
     "build": "tsc -b && vite build",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "check:rules": "node scripts/check-rules.js"
   },
   "dependencies": {
     "react": "^18.3.1",
