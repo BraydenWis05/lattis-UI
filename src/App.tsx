@@ -12,14 +12,15 @@ export default function App() {
   const [note, setNote] = useState("");
   const [barOpen, setBarOpen] = useState(false);
   const q0 = new URLSearchParams(location.search);
-  const [mock, setMock] = useState(() => q0.has("mock") || q0.has("data") || innerWidth > 1200);
+  const [mock, setMockRaw] = useState(() => (localStorage.getItem("lattis-mock") ?? (q0.has("mock") || q0.has("data") || innerWidth > 1200 ? "open" : "closed")) === "open");
+  const setMock = (open: boolean) => { localStorage.setItem("lattis-mock", open ? "open" : "closed"); setMockRaw(open); };
   useEffect(() => { document.body.classList.toggle("has-mock", mock && innerWidth > 900); }, [mock]);
   const side = mock && innerWidth > 900 ? 340 : 0;
   const { herd, layout, connected, offline } = useLive(person);
   // Scale the phone frame to fit the window (leaves room for the dev bar).
   const [fit, setFit] = useState(1);
   useEffect(() => {
-    const f = () => setFit(Math.min(1, (innerHeight - 80) / 894, (innerWidth - 32 - side) / 422));
+    const f = () => setFit(Math.min(1, (innerHeight - 80) / 894, (innerWidth - 32 - (side ? side + 32 : 0)) / 422));
     f(); addEventListener("resize", f); return () => removeEventListener("resize", f);
   }, [side]);
   const [vw, setVw] = useState(innerWidth);
@@ -53,7 +54,7 @@ export default function App() {
 
   const panel = herd && layout && (mock
     ? <MockPanel herd={herd} layout={layout} person={person} onClose={() => setMock(false)} />
-    : <button className="mock-open" onClick={() => setMock(true)}><span className="icon">tune</span>Mock data</button>);
+    : <button className="mock-tab" onClick={() => setMock(true)} aria-label="Open prototype data"><span className="icon">keyboard_double_arrow_left</span><span className="mock-tab-label">Prototype data</span></button>);
 
   if (!herd || !layout) return <div className="main t-body">Connecting to Lattis data… (is <code>npm run server</code> running?){devbar}</div>;
 
