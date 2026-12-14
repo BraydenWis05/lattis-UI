@@ -7,6 +7,8 @@ export interface Cow {
   issue: string;
   temp: { normal: number; scans: { date: string; value: number }[] };
   movement: { today: number; normal: number };
+  photo?: string; photoChip?: string; headline?: string; detail?: string;
+  herdTitle?: string; herdSub?: string; tag?: string; tagColor?: string; right?: string;
 }
 export interface Entry {
   id: string; icon: string; kicker: string; tag: string; statusText: string;
@@ -15,8 +17,25 @@ export interface Entry {
 export interface Case {
   id: string; ranch: string; cow: string; title: string; level: Level; opened: string; next: string;
 }
+export interface FeedItem {
+  id: string; icon?: string; thumb?: string; tag: string; status: string;
+  statusColor: string; title: string; sub: string; right?: string; kind?: string;
+}
 export interface Herd {
   ranch: string; herdSize: number;
+  asOf: { date: string; update: string; vista: string };
+  pastures: { name: string; count: number }[];
+  activity: { items: { label: string; count: number; color: string; alert?: boolean }[]; note: string; noteAlert: string };
+  calving: { source: string; window: string; due: { cow: string; day: string; pos: number; next?: boolean }[] };
+  phoneFeed: FeedItem[];
+  featured: string;
+  suggestions: { id: string; photo: string; source: string; title: string; alert: string; detail: string }[];
+  phoneCases: {
+    summary: string; tabs: [string, number | null][];
+    featured: { cow: string; photo: string; pill: string; updated: string; title: string; sub: string; state: string };
+    rows: FeedItem[]; openCount: number; closedThisWeek: number;
+  };
+  map: { vista: string; layers: { label: string; dot: string; on: boolean }[] };
   lastFlight: { time: string; seen: number; battery: string; drone: string };
   cows: Cow[]; entries: Entry[]; cases: Case[];
 }
@@ -33,4 +52,6 @@ export interface Layout {
   nav: "rancher" | "vet" | "phone";
   main: WidgetSpec[];
   rail: WidgetSpec[];
+  /** Phone only: widgets per bottom tab. */
+  tabs?: Record<"today" | "herd" | "vet" | "map", WidgetSpec[]>;
 }
