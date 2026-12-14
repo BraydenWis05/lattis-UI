@@ -41,3 +41,9 @@ Open `http://localhost:5173/?mode=review`. It generates a screen for a role + su
 Every save re-runs the learner (`npm run learn` prints it), which writes `reviews/learned.json`: per role/surface, how often each widget is wanted, where it goes, its usual title, and all the notes. The generator reads that file, so the next screens follow your edits and get less random as reviews pile up.
 
 Before anything ships, `npm run check` renders every role × surface × scenario in Chromium and fails on things a reviewer would catch: sideways overflow, Greeting not first, a rail on phone, duplicates, nothing telling the person what needs them, console errors. Screenshots go to `reviews/shots/`.
+
+## Team design audit (shared link)
+`audit/` is a Figma-style audit page for the real Lattis rancher app (`BraydenWis05/lattis`), published as a Claude artifact so the whole team audits in one place. Every screen sits on a pan/zoom canvas. Reviewers pick a verdict (Right / Changes / Wrong), pin comments (C), draw (P) and attach screenshots. Everything saves to the artifact's shared database and uploads, never to someone's laptop, so Claude can read all of it.
+
+Refresh the screens after the app changes: run the Lattis app (`npm run dev` in that repo), then
+`node scripts/capture-lattis.cjs ../lattis`, and republish `audit/`.
