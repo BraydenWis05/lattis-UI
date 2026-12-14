@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lattis design audit</title>
-<meta name="claude:search" content="A playful review board for the Lattis rancher phone app, one screen at a time. The screen sits in the middle of a dotted board where teammates stick notes, give it stars, pin comments on the design, drop in images, stamp reactions and draw. Everything is shared, and Claude posts what it learned from the feedback beside each screen. Sticky-note board, design critique wall, whiteboard review.">
+<meta name="claude:search" content="A playful review board for the Lattis Figma screens and components, one at a time. Each sits in the middle of a dotted board where teammates stick notes, give it stars, pin comments on the design, drop in images, stamp reactions and draw. Everything is shared, and Claude posts what it learned from the feedback beside each screen. Sticky-note board, design critique wall, whiteboard review.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz@9..144&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -39,7 +39,8 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 16px;
 
 #board{position:relative;overflow:hidden;background-color:var(--page);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:22px 22px;touch-action:none}
 #stage{position:absolute;left:50%;top:calc(50% - 30px);width:0;height:0}
-#shot{position:absolute;width:402px;height:874px;left:-201px;top:-437px;border-radius:34px;box-shadow:0 0 0 8px #171112,0 24px 60px #0003;user-select:none;-webkit-user-drag:none;background:#fff}
+#shot.phone{border-radius:34px;box-shadow:0 0 0 8px #171112,0 24px 60px #0003}
+#shot{position:absolute;border-radius:14px;box-shadow:0 0 0 1px #0001,0 24px 60px #0002;user-select:none;-webkit-user-drag:none;background:#fff}
 #ink{position:absolute;left:-2000px;top:-2000px;width:4000px;height:4000px;overflow:visible;pointer-events:none;z-index:1}
 #ink path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:5}
 #items{position:absolute;z-index:2}
@@ -182,7 +183,7 @@ const STAMPS = {
   heart: ["Feels right", '<path d="M27 46S7 33.5 7 20a10 10 0 0120-3 10 10 0 0120 3c0 13.5-20 26-20 26z" fill="#e05a7a"/>'],
 };
 const HINTS = { select: "Drag anything to move it. Click to select, Delete to remove. ← → for other screens.", note: "Click anywhere on the board to stick a note.", pin: "Click on the screen to leave a comment right there.", pen: "Draw on the screen or the board.", stamp: "Pick a stamp, then click to place it." };
-const TEAM = ["Brayden", "Chris", "Finley"];
+const TEAM = ["Brayden", "Chris", "Finley", "Bess", "Drake", "Joaquin"];
 const PAL = ["#b35e37", "#4d6b85", "#5a7a3a", "#7348b3", "#b8862b", "#a3352b", "#463437"];
 
 const S = { routes: [], i: 0, tool: "select", color: COLORS[0], stamp: "star", sel: null, focus: null, items: [], ratings: [], learned: {}, me: null, names: {}, who: "" };
@@ -197,16 +198,18 @@ const ago = (t) => { const s = (Date.now() - t) / 1000; return s < 60 ? "just no
 const rot = (id) => ([...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0) % 7) - 3;
 function toast(t) { const n = $("#toast"); n.textContent = t; n.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => n.classList.remove("show"), 2600); }
 
-/* Board units: the screen is 402 x 874, centred on 0,0. */
+/* Board units: the item is shown at its own size, centred on 0,0. */
+const cur = () => S.routes[S.i] || { w: 402, h: 874 };
 let Z = 1;
 const board = $("#board"), stage = $("#stage");
-function fitBoard() { Z = Math.min(1, (board.clientHeight - 170) / 874, (board.clientWidth - 40) / 1000); stage.style.transform = `scale(${Z})`; }
+function fitBoard() { const c = cur(); Z = Math.min(1.4, (board.clientHeight - 170) / c.h, (board.clientWidth - 40) / (c.w + 600)); stage.style.transform = `scale(${Z})`; }
 function toBoard(cx, cy) { const r = stage.getBoundingClientRect(); return { x: Math.round((cx - r.left) / Z), y: Math.round((cy - r.top) / Z) }; }
-const onScreen = (p) => Math.abs(p.x) <= 201 && Math.abs(p.y) <= 437;
+const onScreen = (p) => Math.abs(p.x) <= cur().w / 2 && Math.abs(p.y) <= cur().h / 2;
 
 function render() {
   const r = S.routes[S.i]; if (!r) return;
-  if (!$("#shot").src.endsWith(`screens/${r.slug}.png`)) $("#shot").src = `screens/${r.slug}.png`;
+  const sh = $("#shot");
+  if (!sh.src.endsWith(r.file)) { sh.src = r.file; Object.assign(sh.style, { width: r.w + "px", height: r.h + "px", left: -r.w / 2 + "px", top: -r.h / 2 + "px" }); sh.classList.toggle("phone", r.group.startsWith("Phone ·")); fitBoard(); }
   $("#shot").alt = r.name; $("#title").textContent = r.name; $("#group").textContent = r.group;
   $("#pos").textContent = `${S.i + 1} of ${S.routes.length}`;
   if ($("#pick").value !== r.slug) $("#pick").value = r.slug;
@@ -424,9 +427,10 @@ $("#whoBtn").onclick = askWho;
 $("#whoForm").onsubmit = (e) => { e.preventDefault(); const v = $("#whoName").value.trim(); if (v) setWho(v); };
 paintWho(); if (!S.who) askWho();
 
-fetch("screens.json").then((r) => r.json()).then((j) => {
-  S.routes = j.routes;
-  $("#pick").replaceChildren(...S.routes.map((r) => el("option", { value: r.slug, text: r.name })));
+fetch("items.json").then((r) => r.json()).then((j) => {
+  S.routes = j;
+  const gs = [...new Set(j.map((r) => r.group))];
+  $("#pick").replaceChildren(...gs.map((g) => el("optgroup", { label: g }, ...j.filter((r) => r.group === g).map((r) => el("option", { value: r.slug, text: r.name })))));
   S.i = Math.max(0, S.routes.findIndex((r) => r.slug === location.hash.slice(1)));
   render();
 }).catch(() => ($("#title").textContent = "Couldn't load the screens"));
