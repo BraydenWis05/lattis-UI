@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lattis · More to come</title>
+    <meta name="description" content="Lattis is a cattle health and monitoring system that links ranchers with their own vet. More to come." />
+    <link rel="icon" href="logo-mark.svg" type="image/svg+xml" />
+    <script>
+      // Old app links (…/lattis-UI/?person=dale) keep working now that the app lives in app/.
+      if (/[?&](person|data)=/.test(location.search)) location.replace("app/" + location.search + location.hash);
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400&family=Roboto+Mono:wght@400&family=Fraunces:opsz@9..144&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; overflow: hidden; }
+      body {
+        height: 100dvh; display: flex; flex-direction: column; justify-content: space-between;
+        padding: clamp(24px, 5vmin, 56px); background: #faf9f5; color: #171112;
+        font: 400 clamp(16px, 2.4vmin, 20px)/1.45 "Roboto Flex", system-ui, sans-serif;
+      }
+      .wordmark { display: flex; align-items: center; gap: 8px; color: #463437; font: 400 28px/1 "Fraunces", Georgia, serif; }
+      .wordmark img { width: 19px; height: 19px; }
+      h1 { margin: 0 0 .25em; font: 400 clamp(48px, 13vmin, 136px)/1 "Fraunces", Georgia, serif; letter-spacing: -.02em; }
+      p { margin: 0; max-width: 34ch; color: #736466; }
+      nav { display: flex; gap: 12px; font: 400 14px/20px "Roboto Mono", ui-monospace, monospace; }
+      nav a { padding: 12px 18px; border-radius: 999px; background: #efeae3; color: #463437; text-decoration: none; }
+      nav a:hover { background: #e2dbd2; }
+      nav a:focus-visible { outline: 2px solid #463437; outline-offset: 3px; }
+      nav a:not([href]) { background: none; padding-inline: 0 18px; color: #736466; }
+    </style>
+  </head>
+  <body>
+    <div class="wordmark"><img src="logo-mark.svg" alt="" />Lattis</div>
+    <main>
+      <h1>More to come.</h1>
+      <p>A cattle health and monitoring system that links ranchers with their own vet.</p>
+    </main>
+    <nav aria-label="Follow Lattis">
+      <!-- TODO: add href="…" with the real account URL to each link. Until then they show as plain text. -->
+      <a>Instagram</a>
+      <a>LinkedIn</a>
+    </nav>
+  </body>
+</html>
