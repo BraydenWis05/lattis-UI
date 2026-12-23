@@ -15,6 +15,10 @@ A cattle health and monitoring system that links ranchers with their own vet. Th
 
 Most folders start with just a README. Add to them as work comes in.
 
+## Add your work
+
+Read `CONTRIBUTING.md`: make a branch, open a pull request, and Brayden approves it before it goes live.
+
 ## Run the screens
 
 ```bash
