@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>What type of cow are you?</title>
+<meta name="claude:search" content="A short pixel-art personality quiz. The player answers seven questions about life in a pasture while a mystery cow walks closer in the moonlight, then finds out which of eight cattle breeds they are, with a detailed pixel portrait to post on Instagram. One dark brown framed scene centered on a plain cream page. A which-cow-are-you quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400;500&family=Roboto+Mono:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--angus:#463437;--orange:#B35E37;--blue:#8DB9E3;--cream:#FAF9F5;--soft:#5c474b;--px:3px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--cream);color:var(--angus);font:16px/1.55 "Roboto Flex",system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+h2,h3,button,#at,#herd span{font-family:"Roboto Mono",ui-monospace,monospace}
+button{border:0;border-radius:0;font-size:15px;line-height:1.3;font-weight:500;cursor:pointer;min-height:48px;padding:8px 16px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#play{min-height:100%;display:grid;place-items:center;padding:24px 12px}
+#stage{position:relative;background:var(--angus);color:var(--cream);overflow:hidden}
+#stage canvas{position:absolute;left:0;top:0;image-rendering:pixelated}
+#title{position:absolute;left:0;right:0;text-align:center}
+#title img{image-rendering:pixelated;display:block;margin:auto}
+#box{position:absolute;left:calc(17*var(--px));right:calc(17*var(--px));top:calc(17*var(--px));border:var(--px) solid var(--orange);background:var(--angus);display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center}
+#box h2{font-size:19px;line-height:1.3;font-weight:600;text-wrap:balance}
+#at{font-size:14px;line-height:1.4;text-wrap:balance}
+#box button{background:none;padding:0;width:44px;min-height:44px;height:100%;display:grid;place-items:center;color:var(--cream)}
+#box svg{display:block;shape-rendering:crispEdges}
+#ans{position:absolute;left:calc(17*var(--px));right:calc(17*var(--px));bottom:calc(17*var(--px));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:calc(2*var(--px));}
+#ans button{background:var(--soft);color:var(--cream);text-align:center;text-wrap:balance}
+#ans.one{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+#ans .main{background:var(--cream);color:var(--angus);font-weight:600;padding-inline:26px}
+#ans p{text-wrap:balance}
+@media(hover:hover){#ans button:hover{background:#736466}#ans .main:hover{background:#e6dfd8}}
+#ans button.on{background:var(--cream);color:var(--angus)}
+#done{max-width:1000px;margin:auto;padding:32px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;align-items:center;min-height:100%;align-content:center}
+#face{display:block;width:100%;max-width:calc((100vh - 220px)*.8);min-width:min(100%,340px);margin-left:auto;aspect-ratio:4/5;background:var(--angus);-webkit-touch-callout:default}
+#words{max-width:430px}
+#words h2{font-size:28px;line-height:1.1;font-weight:600;margin-bottom:12px}
+#words p{margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 8px}
+.row .main{background:var(--angus);color:var(--cream);padding:8px 26px}
+.row a{font:500 15px/1.3 "Roboto Mono",ui-monospace,monospace;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+@media(hover:hover){.row .main:hover{background:var(--soft)}}
+#again{grid-column:1/-1;justify-self:center;background:none;color:var(--angus);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#herd{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+#herd button{background:none;color:var(--angus);padding:0;font-size:13px;line-height:1.25;display:grid;gap:6px;align-content:start;text-align:center}
+#herd canvas{display:block;width:100%;background:var(--angus);aspect-ratio:1}
+#herd .on canvas{box-shadow:0 0 0 4px var(--orange)}
+#herd .on span{font-weight:600}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:760px){#box h2{font-size:17px}#done{grid-template-columns:minmax(0,1fr);gap:22px;padding:20px 16px 32px}#face{max-width:min(100%,440px);margin:auto}#words{max-width:440px;margin:auto}#herd{grid-template-columns:repeat(4,minmax(0,1fr));max-width:440px;margin:auto;width:100%}.row .main{flex:1 1 auto}}
+@media(max-width:519px){#ans{grid-template-columns:minmax(0,1fr)}#box{left:calc(15*var(--px));right:calc(15*var(--px))}#box,#at{--g:0}#ans{left:calc(15*var(--px));right:calc(15*var(--px));bottom:calc(15*var(--px))}#ans button{min-height:46px;padding:6px 10px;font-size:14px}}
+</style></head>
+<body>
+<h1 class="sr">What type of cow are you?</h1>
+<main id="play"><div id="stage">
+<canvas id="field" aria-hidden="true"></canvas><canvas id="hero" aria-hidden="true" hidden></canvas>
+<div id="title"><img id="ttl" alt="" src="data:image/png;base64,@TTL@"></div>
+<div id="box" aria-live="polite"><button id="back" aria-label="Back"><svg width="18" height="18" viewBox="0 0 9 9" fill="currentColor"><path d="M4 0h1v1H4zM3 1h1v1H3zM2 2h1v1H2zM1 3h1v1H1zM0 4h9v1H0zM1 5h1v1H1zM2 6h1v1H2zM3 7h1v1H3zM4 8h1v1H4z"/></svg></button><div><h2 id="q"></h2><p id="at"></p></div><button id="snd" aria-label="Sound" aria-pressed="true"><svg width="22" height="18" viewBox="0 0 11 9" fill="currentColor"><path d="M0 3h2v3H0zM2 2h1v5H2zM3 1h1v7H3zM4 0h1v9H4z"/><path id="wav" d="M6 3h1v3H6zM8 2h1v5H8zM10 1h1v7h-1z"/></svg></button></div>
+<div id="ans"></div>
+</div></main>
+<main id="done" hidden><img id="face" alt=""><div id="words"></div><div id="herd"></div><button id="again">Take the quiz again</button></main>
+<script>
+{
+/* ---------- the words: edit these freely ---------- */
+/* Put the Instagram handle here, without the @. Empty: the page says "Lattis" instead. */
+const HANDLE='';
+const COWS={
+ angus:{n:'Angus',a:'an',s:'Calm, capable, and hard to read from across a field.',t:'People are usually the last to know when you’ve had a long week. You handled it, then mentioned it on Thursday. Tell somebody a day sooner.',f:'Angus are born without horns. They’ve never seemed to need them.'},
+ hereford:{n:'Hereford',a:'a',s:'An honest face, and always room at the feeder.',t:'Everyone likes standing next to you. You’re easy to be around and you remember who was cold. You’re allowed to take the good spot sometimes.',f:'Herefords pass on their white faces. You can spot the calves from the road.'},
+ highland:{n:'Highland',a:'a',s:'Bad weather suits you. You have the hair for it.',t:'You like your own corner and you do your best thinking in the rain. People assume you’re mysterious. You just can’t see them through the bangs.',f:'Highlands wear two coats: a long, oily one over a soft, downy one.'},
+ holstein:{n:'Holstein',a:'a',s:'Everyone knows you, and you know everyone’s business.',t:'If something happened in the pasture, you had it first and told it best. The herd would be a lot quieter without you, and nobody wants that.',f:'No two Holsteins have the same spots.'},
+ jersey:{n:'Jersey',a:'a',s:'Small, nosy, and first to the feeder.',t:'You’ve never met a stranger, a bucket or an unlatched door you didn’t look into. Those eyes get you out of most of it.',f:'Jerseys are small, and known for some of the richest milk around.'},
+ longhorn:{n:'Longhorn',a:'a',s:'You were through that gate before it finished opening.',t:'Fences are more of a suggestion. You’d rather find your own grass than wait for somebody to bring it. Text the herd when you get there.',f:'The widest Longhorn horns on record stretch more than ten feet, tip to tip.'},
+ belted:{n:'Belted Galloway',a:'a',s:'You dressed for this. It’s a pasture.',t:'You show up looking put together, and problems tend to sort themselves out around you. We know it takes some effort. It’s working.',f:'People call them Oreo cows. They look like they know.'},
+ brahman:{n:'Brahman',a:'a',s:'Never rushed. Never once.',t:'Everyone else is hunting for shade and you’re just getting comfortable. You’ll move when you’re ready, and somehow it’s always the right time.',f:'Brahmans have loose skin that helps them stay cool in serious heat.'}};
+/* each answer: [words, two points, one point] */
+const QS=[
+ ['Somebody left the gate open.',[['Go through it. Obviously.','longhorn','jersey'],['Stay put. Good grass here.','hereford','angus'],['Tell everyone.','holstein','belted'],['Block it. No one gets by.','brahman','highland']]],
+ ['It starts pouring.',[['It’s raining?','highland','angus'],['Squeeze in under the tree.','hereford','holstein'],['Already got the best spot.','jersey','belted'],['Wake me when it’s hot out.','brahman','longhorn']]],
+ ['There’s a new cow in the herd.',[['Walk right up and sniff.','jersey','holstein'],['Watch her for a day first.','angus','highland'],['Scoot over so she can eat.','hereford','angus'],['Let her come to you.','belted','brahman']]],
+ ['Pick your spot in the pasture.',[['The far corner','highland','longhorn'],['Right beside the feeder','jersey','hereford'],['Wherever the talking is','holstein','jersey'],['Full sun','brahman','longhorn']]],
+ ['You hear the feed truck.',[['Run. Yell. Tell the others.','holstein','jersey'],['Look up. Keep chewing.','hereford','angus'],['Turn to your good side.','belted','highland'],['Too far away to hear it.','longhorn','highland']]],
+ ['Something’s bugging you.',[['Mention it next week.','angus','highland'],['Push right through it.','longhorn','brahman'],['Tell three friends.','holstein','hereford'],['Look great anyway.','belted','brahman']]],
+ ['What does the herd say about you?',[['“Solid.”','angus','hereford'],['“So nosy. Love her.”','jersey','holstein'],['“That hair, though.”','highland','belted'],['“Never once hurried.”','brahman','longhorn']]]];
+/* the portraits: 360 x 360 pixel art, one per breed */
+const FACE=@FACES@;
+
+/* ---------- small tools ---------- */
+const $=i=>document.getElementById(i),cv=$('field'),g=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(w));c.height=Math.max(1,Math.ceil(h));return c};
+const B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16),bay=(x,y)=>B[(y&3)*4+(x&3)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+let seed=7;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+const BR='#463437',INK='#2b1f22',OR='#B35E37',NE='#736466',CR='#FAF9F5',BL='#8DB9E3',TN='#d9c2b0';
+
+/* ---------- a cow, face on. Units: feet at 0,0, about 46 tall ---------- */
+const LOOK={
+ angus:{c:INK,d:'#150e10',f:INK,n:NE,line:NE,eye:CR},
+ hereford:{c:OR,d:'#7c3d22',f:CR,n:TN,line:0,eye:INK},
+ highland:{c:OR,d:'#7c3d22',f:OR,n:TN,line:0,eye:INK},
+ holstein:{c:CR,d:NE,f:INK,n:TN,line:0,eye:CR},
+ jersey:{c:TN,d:OR,f:TN,n:INK,line:0,eye:INK},
+ longhorn:{c:CR,d:OR,f:CR,n:TN,line:0,eye:INK},
+ belted:{c:INK,d:'#150e10',f:INK,n:NE,line:NE,eye:CR},
+ brahman:{c:'#b9aba6',d:NE,f:'#b9aba6',n:INK,line:0,eye:INK}};
+const UW=74,UH=60,OX=37,OY=56,cache=new Map();
+function cow(kind,s,leg=0,blink=false,ear=0,part='all'){
+ const key=[kind,s.toFixed(2),leg,blink,ear,part].join();if(cache.has(key))return cache.get(key);
+ const k=LOOK[kind],w=Math.ceil(UW*s),h=Math.ceil(UH*s),c=mk(w,h),x=c.getContext('2d'),t=mk(w,h),y=t.getContext('2d',{willReadFrequently:true}),out=x.createImageData(w,h),od=out.data;
+ // every part is drawn smooth, then cut to hard pixels with dotted shade on its lower right
+ const lay=(path,col,sh=0,cx=0,cy=0,r=1,lo=.25)=>{y.setTransform(1,0,0,1,0,0);y.clearRect(0,0,w,h);y.setTransform(s,0,0,s,OX*s,OY*s);y.fillStyle=y.strokeStyle='#000';path(y);const d=y.getImageData(0,0,w,h).data,a=hex(col),b=sh?hex(sh):a;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const o=(j*w+i)*4;if(d[o+3]<128)continue;const q=((i/s-OX-cx)*.75+(j/s-OY-cy)*.55)/r,p=sh&&q>lo+bay(i,j)*.75?b:a;od[o]=p[0];od[o+1]=p[1];od[o+2]=p[2];od[o+3]=255}};
+ const el=(a,b,r,q,u=0)=>z=>{z.beginPath();z.ellipse(a,b,r,q,u,0,7);z.fill()};
+ const blob=p=>z=>{z.beginPath();const n=p.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];z.moveTo(...m(p[n-1],p[0]));for(let i=0;i<n;i++)z.quadraticCurveTo(...p[i],...m(p[i],p[(i+1)%n]));z.fill()};
+ const poly=p=>z=>{z.beginPath();p.forEach(q=>z.lineTo(...q));z.fill()};
+ const line=(lw,...p)=>z=>{z.lineWidth=lw;z.lineCap='round';z.beginPath();z.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=4)z.quadraticCurveTo(p[i],p[i+1],p[i+2],p[i+3]);z.stroke()};
+ const up=[leg==1?2:0,leg==2?2:0],dark=k.c==INK;
+ if(part!='head'){
+  lay(line(1.3,12,-26,18,-24,16.5+ear*1.5,-12),k.d);lay(el(16.5+ear*1.5,-10.5,1.7,2.8),k.d);
+  for(const i of[-1,1]){const l=up[i<0?1:0];lay(poly([[i*6.5-2.4,-14],[i*6.5+3,-14],[i*6.5+2.4+i,-1-l],[i*6.5-2+i,-1-l]]),k.d);lay(poly([[i*7.5-2.4,-2.6-l],[i*7.5+2.4,-2.6-l],[i*7.5+2.7,-.6-l],[i*7.5-2.7,-.6-l]]),INK)}
+  if(kind=='brahman')lay(blob([[-8,-34],[-8,-46],[0,-51],[8,-46],[8,-34]]),k.c,k.d,0,-42,8);
+  lay(blob([[-15.5,-30],[-9,-37],[9,-37],[15.5,-30],[17,-18],[12,-8],[-12,-8],[-17,-18]]),k.c,k.d,0,-21,15,.2);
+  if(kind=='belted'){lay(blob([[-14.6,-29],[-8,-36],[8,-36],[14.6,-29],[15.4,-18],[11,-9],[-11,-9],[-15.4,-18]]),CR,NE,0,-21,14,.3);lay(blob([[-11.6,-29],[-7,-36],[7,-36],[11.6,-29],[12,-18],[8,-8],[-8,-8],[-12,-18]]),k.c)}
+  if(kind=='holstein'){lay(blob([[-15,-29],[-9,-34],[-6,-26],[-9,-18],[-14,-20]]),INK);lay(blob([[6,-20],[11,-22],[14,-15],[9,-10],[5,-13]]),INK)}
+  if(kind=='longhorn')for(const [a,b,r] of[[-11,-24,2.4],[-8,-15,1.7],[10,-27,2.2],[12,-19,2.8],[7,-13,1.5],[-12.4,-17,1.2]])lay(el(a,b,r,r*1.2,.4),OR);
+  if(kind=='highland')lay(poly([...Array(13)].flatMap((_,i)=>[[-13+i*2.1,-14],[-12+i*2.1,-4.6-(i%3)*1.3]]).concat([[13,-14]])),k.d);
+  for(const i of[-1,1]){const l=up[i<0?0:1];lay(blob([[i*5.4-3.6,-18],[i*5.4+3.6,-18],[i*5.4+2.9,-6],[i*5.4+2.9,-.5-l],[i*5.4-2.9,-.5-l],[i*5.4-2.9,-6]]),kind=='holstein'||kind=='hereford'?CR:k.c,kind=='hereford'?TN:k.d,i*5.4,-9,4.4,.35);lay(poly([[i*5.4-2.7,-2.4-l],[i*5.4+2.7,-2.4-l],[i*5.4+3.1,0-l],[i*5.4-3.1,0-l]]),dark?NE:INK);lay(line(.55,i*5.4,-2.2-l,i*5.4,-1-l,i*5.4,-l),dark?INK:NE)}
+  if(kind=='hereford')lay(blob([[-6,-28],[6,-28],[6.4,-17],[0,-10],[-6.4,-17]]),CR,TN,0,-20,6,.35);
+  if(kind=='brahman'){lay(blob([[-5,-27],[5,-27],[5,-14],[1,-5],[-3,-7],[-5,-15]]),k.c,k.d,0,-16,5,.1);lay(line(.6,-2,-20,-1,-13,-2,-9),k.d);lay(line(.6,1.6,-20,2.2,-13,1,-8),k.d)}
+  if(kind=='highland')lay(poly([[-7,-26],[7,-26],[6,-12],[4.4,-16],[3,-9],[1,-14],[-1,-7.4],[-2.6,-14],[-4.6,-10],[-6,-15]]),k.d);
+ }
+ // ears and horns
+ const e=ear*.16,dr=kind=='brahman';
+ for(const i of[-1,1]){if(dr){lay(el(i*9.6,-31,2.5,7,i*-.28+i*e),k.c,k.d,i*9.6,-31,5,.1);lay(el(i*9.8,-30,1.1,4.6,i*-.28+i*e),TN)}
+  else{lay(el(i*10.6,-37.6+(i>0?ear:0),4.8,2.5,i*(.22-e)),k.f==CR&&kind=='hereford'?OR:k.c,k.d,i*10.6,-37,4,.2);lay(el(i*10.8,-37.4+(i>0?ear:0),2.9,1.2,i*(.22-e)),dark||kind=='holstein'?NE:kind=='highland'?'#7c3d22':TN)}
+  if(kind=='highland')lay(poly([[i*7,-39],[i*15.4,-38],[i*14,-34],[i*12.4,-36],[i*11,-32.6],[i*9.6,-35.6],[i*8,-33]]),k.c)}
+ if(kind=='highland')for(const i of[-1,1]){lay(line(2.3,i*5.4,-41,i*16,-41.6,i*17.4,-51),TN);lay(line(1.5,i*16.6,-47,i*17,-49,i*17.4,-51.6),INK)}
+ if(kind=='longhorn')for(const i of[-1,1]){lay(line(2.7,i*5,-41,i*17,-43,i*24,-40.5,i*31,-38,i*33.4,-48),TN,NE,i*20,-40,12);lay(line(1.7,i*32.6,-45,i*33.2,-47,i*33.6,-49.6),INK)}
+ if(kind=='brahman')for(const i of[-1,1])lay(line(2,i*4.6,-41,i*7,-43,i*7.4,-46.6),INK);
+ // head
+ lay(blob([[-7.2,-40],[-4,-43.6],[4,-43.6],[7.2,-40],[8.2,-34],[5.8,-28],[5.4,-22],[-5.4,-22],[-5.8,-28],[-8.2,-34]]),k.f,k.f==CR?TN:k.f==INK?0:k.d,0,-33,8,.35);
+ if(kind=='holstein')lay(blob([[-1.6,-44],[1.6,-44],[1.8,-36],[4.4,-27],[-4.4,-27],[-1.8,-36]]),CR);
+ if(kind=='longhorn'){lay(el(-5,-35,2.6,4,.2),OR);lay(el(5.2,-34,2.2,4.4,-.2),OR)}
+ if(kind=='jersey'){for(const i of[-1,1])lay(el(i*4.4,-34.6,2.6,2.5),OR);lay(el(0,-24.6,6.8,4.7),CR)}
+ lay(el(0,-24.3,6,4.1),k.n,k.n==TN?OR:0,0,-24,6,.55);
+ const mu=k.n==INK?NE:INK;for(const i of[-1,1])lay(el(i*2.6,-25.2,1,.8,i*.5),mu);lay(line(.6,-2.6,-22.4,0,-21.2,2.6,-22.4),mu);
+ if(kind!='highland')for(const i of[-1,1]){const r=kind=='jersey'?1.75:1.35;if(blink)lay(line(.7,i*4.4-1.5,-34.4,i*4.4,-33.4,i*4.4+1.5,-34.4),k.eye);else{lay(el(i*4.4,-34.6,r,r*1.05),k.eye);if(k.eye==CR){if(s>2)lay(el(i*4.4,-34.4,r*.62,r*.72),INK)}else lay(el(i*4.4+.5,-35.2,.52,.52),CR)}}
+ if(kind=='highland')lay(poly([[-7.4,-41],[-3,-45.4],[3,-45.4],[7.4,-41],[8,-31],[6.4,-34],[5,-28.6],[3.4,-33],[1.6,-27.6],[0,-32.6],[-2,-28],[-3.6,-33],[-5.4,-29.4],[-6.4,-34],[-8.2,-31.6]]),'#c9764c',OR,0,-37,8,-.1);
+ else if(kind!='longhorn'&&kind!='brahman')lay(poly([[-3.4,-43],[-1.6,-45.2],[-.4,-43.6],[1,-45.6],[2,-43.4],[3.4,-44.4],[3.2,-40.6],[1.6,-39.4],[.4,-40.6],[-1,-39],[-2.6,-40.6]]),k.f==CR?CR:k.c==CR?INK:k.c,k.f==CR?OR:0,0,-42,4,.1);
+ // Lattis ear tag
+ {const a=dr?9.9:11.4,b=dr?-26.4:-34.2+ear;lay(el(a,b,2,2.6),BL);lay(el(a,b-1.4,.5,.5),CR)}
+ x.putImageData(out,0,0);
+ // dark cows get a one-pixel edge so they read against the ground
+ if(k.line){const o=mk(w,h),q=o.getContext('2d');for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]])q.drawImage(c,a,b);q.globalCompositeOperation='source-in';q.fillStyle=TN;q.fillRect(0,0,w,h);q.globalCompositeOperation='source-over';q.drawImage(c,0,0);x.clearRect(0,0,w,h);x.drawImage(o,0,0)}
+ cache.set(key,c);if(cache.size>260)cache.delete(cache.keys().next().value);return c}
+/* the cow before you know who she is: a flat shape with two eyes */
+const shapes=new Map();
+function shade(s,leg,blink){const key=[s.toFixed(2),leg,blink].join();if(shapes.has(key))return shapes.get(key);const c=cow('jersey',s,leg,false,0),o=mk(c.width,c.height),q=o.getContext('2d');q.drawImage(c,0,0);q.globalCompositeOperation='source-in';q.fillStyle=NE;q.fillRect(0,0,o.width,o.height);q.globalCompositeOperation='source-over';
+ if(!blink){q.fillStyle=CR;const r=Math.max(1,Math.round(s*1.1));for(const i of[-1,1])q.fillRect(Math.round((OX+i*4.4)*s-r/2),Math.round((OY-34.6)*s-r/2),r,r)}
+ shapes.set(key,o);if(shapes.size>120)shapes.delete(shapes.keys().next().value);return o}
+const at=(x,c,px,py,s)=>x.drawImage(c,Math.round(px-OX*s),Math.round(py-OY*s));
+
+function frame(x,w,h){const r=(c,a,b,p,q)=>{x.fillStyle=c;x.fillRect(a,b,p,q)},box=(c,i)=>{r(c,i,i,w-2*i,1);r(c,i,h-1-i,w-2*i,1);r(c,i,i,1,h-2*i);r(c,w-1-i,i,1,h-2*i)};
+ box(OR,1);box(CR,4);box(OR,8);
+ for(let i=14;i<w-14;i+=9)for(const y of[3,h-6]){r(BR,i,y,4,3);r(OR,i+1,y+1,2,1)}
+ for(let j=14;j<h-14;j+=9)for(const a of[3,w-6]){r(BR,a,j,3,4);r(OR,a+1,j+1,1,2)}
+ for(const a of[0,w-12])for(const b of[0,h-12]){r(OR,a,b,12,12);r(BR,a+1,b+1,10,10);const p=['...##...','.##..##.','.#.oo.#.','#.oooo.#','#.oooo.#','.#.oo.#.','.##..##.','...##...'];p.forEach((l,j)=>[...l].forEach((ch,i)=>{if(ch!='.')r(ch=='#'?CR:BL,a+2+i,b+2+j,1,1)}))}}
+function tuft(x,a,b,n,hh){for(let i=0;i<n;i++){const k=(i-(n-1)/2),t=hh*(.6+rnd()*.4);x.fillStyle=i%3==1?CR:OR;for(let j=0;j<t;j++)x.fillRect(Math.round(a+k*1.6+k*(j/hh)*(j/hh)*2.4),Math.round(b-j),1,1);if(i%3==1){const q=Math.round(a+k*1.6+k*(t/hh)*(t/hh)*2.4);for(let j=0;j<5;j++)x.fillRect(q+(j%2?-1:1),Math.round(b-t-j),1,1),x.fillRect(q,Math.round(b-t-j),1,1)}}}
+function moon(x,a,b,r){for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r+1){const q=(i*.8+j*.5)/r;x.fillStyle=q>.2+bay(i+40,j+40)*.8?TN:CR;x.fillRect(a+i,b+j,1,1)}}
+
+
+/* ---------- the one framed scene ---------- */
+let W,H,S,top0,hy,rail,bg,beam;
+const st={stage:'intro',i:0,ans:[],pos:0,want:0,open:0,view:null},stage=$('stage'),hero=$('hero');
+const HERD=['hereford','highland','holstein','jersey'];
+function build(){
+ const w0=Math.min(innerWidth-24,660),wide=w0>=520,s=wide?3:2;S=s;W=Math.floor(w0/s);H=Math.floor(Math.max(wide?500:540,Math.min(innerHeight-48,w0*(wide?.98:1.75)))/s);
+ document.documentElement.style.setProperty('--px',s+'px');for(const [k,v] of[['width',W*s],['height',H*s]]){stage.style[k]=v+'px';cv.style[k]=v+'px'}cv.width=W;cv.height=H;cache.clear();shapes.clear();
+ const m=wide?17:15,intro=st.stage=='intro';
+ let bh=0,ah=0;const b=$('box'),a=$('ans');
+ if(!intro){const q=$('q').textContent,t=$('at').textContent;b.style.height='';for(const x of[...QS.map(x=>[x[0],'1 of 7']),...Object.values(COWS).map(c=>[you(c)+'.',c.s])]){$('q').textContent=x[0];$('at').textContent=x[1];bh=Math.max(bh,b.offsetHeight)}bh+=wide?20:14;b.style.height=bh+'px';$('q').textContent=q;$('at').textContent=t;
+  const keep=[...a.childNodes],cl=a.className;a.style.height='';a.className='';for(const x of QS){fill(x[1]);ah=Math.max(ah,a.offsetHeight)}a.replaceChildren(...keep);a.className=cl;if(st.stage=='ask')a.style.height=ah+'px'}
+ else{a.style.height='';ah=a.offsetHeight}
+ rail=H-Math.round(ah/s)-m-7;
+ const cs=Math.min((W-30)/(W>200?4:3)/37,2.1),ctop=rail-3-50*cs,ts=Math.max(1,Math.min(s,Math.floor(2*(w0-40*s)/190)/2,Math.floor(2*(ctop-22)*s/60)/2));$('ttl').style.width=190*ts+'px';
+ top0=intro?0:m+Math.round(bh/s)+4;
+ const lo=intro?m+Math.round(60*ts/s)+10:top0;hy=Math.round(intro?rail-(wide?44:40):lerp(lo,rail,.55));
+ $('title').style.top=intro?Math.round(Math.max(17*s,(13+ctop)/2*s-30*ts))+'px':0;
+ seed=41;bg=mk(W,H);const x=bg.getContext('2d');x.fillStyle=BR;x.fillRect(0,0,W,H);
+ if(!intro){const mx=Math.round(W*.8),my=Math.round(lerp(top0,hy,.42)),r=wide?11:9;
+  // moonlight, falling on the spot where she'll stand
+  x.fillStyle=NE;const met=st.stage=='reveal',yb=met?H-12:rail;for(let y=top0;y<yb;y++){const t=(y-top0)/(yb-top0),c=W/2,q=lerp(W*.13,W*.31,t);for(let i=Math.round(c-q);i<c+q;i++){const e=1-Math.abs(i-c)/q,d=lerp(.10,.42,t)*Math.min(1,e*3);if(bay(i,y)<d)x.fillRect(i,y,1,1)}}
+  moon(x,mx,my,r)}
+ for(const [a,b] of(intro?[[.12,.3],[.2,.62],[.86,.26],[.79,.6],[.5,.72],[.35,.8],[.93,.7]]:[[.1,.25],[.18,.6],[.28,.35],[.92,.75],[.68,.2]])){const i=Math.round(W*a),j=Math.round(lerp(intro?14:top0,hy,b));x.fillStyle=CR;x.fillRect(i,j,1,1);if(a<.13||a>.9){x.fillStyle=NE;x.fillRect(i-1,j,3,1);x.fillRect(i,j-1,1,3);x.fillStyle=CR;x.fillRect(i,j,1,1)}}
+ // one horizon, a short fence on each side, one row of grass
+ x.fillStyle=OR;x.fillRect(12,hy,W-24,1);
+ const fl=Math.round(W*(wide?.17:.13));for(const g0 of[12,W-12-fl]){x.fillStyle=TN;for(const j of[-9,-5])x.fillRect(g0,hy+j,fl,1);for(let i=0;i<3;i++)x.fillRect(g0+Math.round(i*(fl-3)/2),hy-12,3,12)}
+ if(st.stage=='ask')for(const q of[1,-1])tuft(x,q>0?26:W-27,rail-1,8,wide?20:14);
+ if(st.stage!='reveal'){x.fillStyle=OR;x.fillRect(12,rail,W-24,1)}
+ frame(x,W,H);
+ full=Math.min((rail-top0-4)/47,(W-34)/42);
+ hero.width=360;hero.height=360}
+let full=1;
+function draw(now){if(st.stage=='card')return;g.drawImage(bg,0,0);const bl=i=>!calm&&((now+i*1.7)%4.3)<.14,ea=i=>!calm&&((now*1.1+i*2.3)%5)<.25?1:0;
+ if(st.stage=='intro'){const n=W>200?4:3,s=Math.min((W-30)/n/37,2.1);for(let i=0;i<n;i++){const x=W/2+(i-(n-1)/2)*(W-30)/n;shadow(x,rail-3,s);at(g,cow(HERD[i],s,0,bl(i),ea(i)),x,rail-3,s)}return}
+ const t=st.pos/QS.length,e=Math.pow(t,1.2),mv=Math.abs(st.want-st.pos)>.02,s=Math.round(lerp(full*.22,full,e)*20)/20,y=lerp(hy+6,rail-3,e),leg=mv?((now*5|0)%2?1:2):0;
+ if(!st.met)shadow(W/2,y,s);if(!st.met)at(g,shade(s,leg,bl(1)),W/2,y,s)}
+function shadow(x,y,s){g.fillStyle=INK;for(let j=-2;j<3;j++){const q=s*(16-Math.abs(j)*2.4);g.fillRect(Math.round(x-q),Math.round(y+j-1),Math.round(q*2),1)}}
+const imgs={};const face=k=>imgs[k]??=(()=>{const i=new Image();i.src=FACE[k];return i.decode().then(()=>i)})();
+/* she steps up to the frame: the portrait dissolves in over the last scene */
+async function meet(){const k=result()[0],im=await face(k);if(st.stage!='reveal')return;const w=(W-24)*S,y0=top0*S,h=(H-12)*S-y0,sz=Math.min(Math.max(w,h),w*1.06);
+ const v=mk(360,360),x=v.getContext('2d');hero.hidden=false;hero.style.width=sz+'px';hero.style.height=sz+'px';hero.style.left=(W*S-sz)/2+'px';hero.style.top=y0+Math.max(0,h-sz)+'px';const cr=(sz-w)/2;hero.style.clipPath=`inset(0 ${cr}px ${Math.max(0,sz-h)}px ${cr}px)`;
+ x.drawImage(im,0,0);const z=hero.getContext('2d'),t0=performance.now();moo(k=='jersey'?1.35:k=='brahman'?.8:1);
+ const tick=()=>{if(st.stage!='reveal')return;const o=calm?1:Math.min(1,(performance.now()-t0)/1100);z.globalCompositeOperation='copy';z.drawImage(v,0,0);if(o<1){z.globalCompositeOperation='destination-in';z.fillStyle=pat(z,o);z.fillRect(0,0,360,360)}
+  if(o<1)requestAnimationFrame(tick);else{st.met=true;const c=COWS[k];$('q').textContent=you(c)+'.';$('at').textContent=c.s;tone(392,0,.1);tone(494,.1,.1);tone(587,.2,.22);picture(k);setTimeout(()=>{if(st.stage=='reveal')card(true)},2200)}};tick()}
+const pats={};function pat(x,v){const k=Math.round(v*16);if(!pats[k]){const c=mk(4,4),q=c.getContext('2d');for(let j=0;j<4;j++)for(let i=0;i<4;i++)if(bay(i,j)<k/16)q.fillRect(i,j,1,1);pats[k]=c}return x.createPattern(pats[k],'repeat')}
+function step(dt){const d=st.want-st.pos;if(d)st.pos=calm?st.want:Math.abs(d)<dt*.9?st.want:st.pos+Math.sign(d)*dt*.9;if(st.stage=='reveal'&&st.pos==st.want&&!st.open){st.open=.5;meet()}}
+
+/* ---------- sound ---------- */
+let ac,out,on=true;
+function wake(){if(ac||!on)return;try{ac=new AudioContext();out=ac.createGain();out.gain.value=.5;out.connect(ac.destination)}catch{}}
+function tone(f,t,d,type='square',v=.05,f2=f){if(!ac||!on)return;const o=ac.createOscillator(),a=ac.createGain(),n=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.linearRampToValueAtTime(f2,n+d);a.gain.setValueAtTime(0,n);a.gain.linearRampToValueAtTime(v,n+.01);a.gain.linearRampToValueAtTime(0,n+d);o.connect(a).connect(out);o.start(n);o.stop(n+d+.02)}
+function moo(p=1){if(!ac||!on)return;const o=ac.createOscillator(),f=ac.createBiquadFilter(),a=ac.createGain(),n=ac.currentTime;o.type='sawtooth';o.frequency.setValueAtTime(105*p,n);o.frequency.linearRampToValueAtTime(150*p,n+.35);o.frequency.linearRampToValueAtTime(92*p,n+1.3);f.type='lowpass';f.frequency.setValueAtTime(260,n);f.frequency.linearRampToValueAtTime(700,n+.4);f.frequency.linearRampToValueAtTime(260,n+1.3);a.gain.setValueAtTime(0,n);a.gain.linearRampToValueAtTime(.15,n+.18);a.gain.linearRampToValueAtTime(0,n+1.35);o.connect(f).connect(a).connect(out);o.start(n);o.stop(n+1.4)}
+const hooves=()=>{for(let i=0;i<4;i++)tone(120,.08+i*.22,.05,'triangle',.12,60);tone(1250,.12,.18,'sine',.02);tone(1180,.56,.18,'sine',.02)};
+$('snd').onclick=()=>{on=!on;$('wav').style.display=on?'':'none';$('snd').setAttribute('aria-pressed',on);if(on)wake()};
+
+/* ---------- the quiz ---------- */
+function score(a){const s={};Object.keys(COWS).forEach(k=>s[k]=0);a.forEach((v,i)=>{const q=QS[i][1][v];s[q[1]]+=2+i*.01;s[q[2]]+=1+i*.001});return Object.entries(s).sort((a,b)=>b[1]-a[1]).map(e=>e[0])}
+const result=()=>score(st.ans),you=c=>`You’re ${c.a} ${c.n}`;
+const add=(p,t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;p.append(e);return e};
+function fill(as,pick){const r=$('ans');r.className='';r.replaceChildren();as.forEach((a,i)=>{const b=add(r,'button',a[0]);b.id='a'+(i+1);if(pick)b.onclick=()=>pick(i,b)})}
+let lock=false;
+function ask(){lock=false;st.stage='ask';show();$('q').textContent=QS[st.i][0];$('at').textContent=(st.i+1)+' of '+QS.length;fill(QS[st.i][1],(v,b)=>{if(lock)return;lock=true;b.classList.add('on');st.ans[st.i]=v;st.ans.length=st.i+1;tone(494,0,.07);tone(660,.07,.1);hooves();st.i++;st.want=st.i;
+  setTimeout(()=>{if(st.stage!='ask')return;if(st.i<QS.length){ask();$('a1').focus({preventScroll:true,focusVisible:false})}else reveal()},calm?250:650)})}
+function reveal(){st.stage='reveal';show();$('q').textContent='Hold still.';$('at').textContent='She’s coming over.';$('ans').replaceChildren();face(result()[0]);build()}
+function intro(){Object.assign(st,{met:false,stage:'intro',i:0,ans:[],pos:0,want:0,open:0,view:null});show();const r=$('ans');r.className='one';r.replaceChildren();add(r,'p','Seven questions. One cow.');const b=add(r,'button','Start the quiz','main');b.id='start';b.onclick=()=>{wake();tone(330,0,.08);tone(494,.09,.12);ask();build()};build()}
+function show(){const s=st.stage,c=s=='card';$('play').hidden=c;$('done').hidden=!c;$('title').hidden=$('ttl').hidden=s!='intro';$('box').hidden=s=='intro';hero.hidden=true;$('back').style.visibility=s=='ask'?'visible':'hidden'}
+$('back').onclick=()=>{if(lock)return;if(!st.i){intro();return}st.i--;st.want=st.i;ask();const v=st.ans[st.i];if(v!=null)$('a'+(v+1)).classList.add('on')};
+addEventListener('keydown',e=>{if(st.stage=='ask'&&'1234'.includes(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey)$('a'+e.key)?.click()});
+
+/* ---------- what you get ---------- */
+const TAGUS=HANDLE?'@'+HANDLE:'Lattis';
+/* On the website: phones get the share sheet (Save Image, Instagram), computers get a download. Inside Claude, its own downloads are used. */
+const webSaver={async save({filename,data}){const f=new File([data],filename,{type:'image/png'});
+ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{return await navigator.share({files:[f]})}catch(e){throw e?.name=='AbortError'?{code:'declined'}:e}}
+ const a=document.createElement('a'),u=URL.createObjectURL(data);a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1e4)}};
+let offer=()=>{},saver=window.claude?null:webSaver,shot=null,run=0;window.claude?.use?.('downloads').then(d=>{saver=d;if(d&&st.stage=='card'&&$('note'))offer()}).catch(()=>{});
+/* 360 x 450 pixel art, scaled three times to 1080 x 1350, with crisp type on top */
+const pics={};const picture=k=>pics[k]??=(async()=>{const b=COWS[k],im=await face(k);try{await Promise.all(['600 60px','500 32px'].map(f=>document.fonts.load(f+' "Roboto Mono"')))}catch{}
+ const w=360,h=450,c=mk(w,h),x=c.getContext('2d');x.fillStyle=BR;x.fillRect(0,0,w,h);
+ x.fillStyle=NE;for(let y=96;y<412;y++){const q=lerp(70,150,(y-96)/316);for(let i=Math.round(180-q);i<180+q;i++){const e=1-Math.abs(i-180)/q;if(bay(i,y)<.34*Math.min(1,e*2.4))x.fillRect(i,y,1,1)}}
+ x.save();x.beginPath();x.rect(12,20,w-24,392);x.clip();x.drawImage(im,0,k=='longhorn'?58:k=='brahman'?83:70);x.restore();
+ x.fillStyle=BR;x.fillRect(12,412,w-24,26);x.fillStyle=OR;x.fillRect(12,411,w-24,1);
+ x.fillStyle=OR;x.fillRect(24,22,w-48,66);x.fillStyle=BR;x.fillRect(25,23,w-50,64);frame(x,w,h);
+ const o=mk(1080,1350),z=o.getContext('2d');z.imageSmoothingEnabled=false;z.drawImage(c,0,0,1080,1350);z.textAlign='center';z.fillStyle=CR;
+ z.font='500 32px "Roboto Mono",monospace';const wrap=m=>{const L=[''];for(const t of b.s.split(' ')){if(z.measureText(L[L.length-1]+t).width>m)L.push('');L[L.length-1]+=t+' '}return L};let m=860;const n=wrap(m).length;while(wrap(m-20).length==n&&m>300)m-=20;const L=wrap(m);
+ let fs=n>1?56:64;do{z.font=`600 ${fs}px "Roboto Mono",monospace`;fs-=2}while(z.measureText(you(b)).width>880);z.fillText(you(b),540,n>1?138:156);
+ z.font='500 32px "Roboto Mono",monospace';L.forEach((l,i)=>z.fillText(l.trim(),540,(n>1?188:214)+i*42));
+ z.font='500 28px "Roboto Mono",monospace';z.textAlign='left';z.fillText('What type of cow are you?',72,1284);z.textAlign='right';z.fillText(HANDLE?TAGUS:'by Lattis',1008,1284);return o})();
+async function card(first){const n=++run;st.stage='card';const r=result(),k=st.view||r[0],mine=k==r[0],b=COWS[k],o=await picture(k);if(n!=run||st.stage!='card')return;
+ $('face').src=o.toDataURL('image/png');$('face').alt=you(b)+'. '+b.s+' A pixel portrait of the cow.';shot=null;o.toBlob(v=>{if(n==run)shot=v},'image/png');show();
+ const w=$('words');w.replaceChildren();add(w,'h2',mine?you(b):b.n);add(w,'p',b.t);add(w,'p',b.f);
+ const row=add(w,'div',null,'row'),B1=(id,t,f)=>{const e=add(row,'button',t,'main');e.id=id;e.onclick=f;return e};
+ // one button at a time: save first, then the Instagram step takes its place
+ if(mine){const note=add(w,'p','');note.id='note';note.setAttribute('aria-live','polite');
+  const insta=()=>{row.replaceChildren();const a=add(row,'a','Open Instagram','main');a.id='insta';a.href='https://www.instagram.com/'+(HANDLE?HANDLE+'/':'');a.target='_blank';a.rel='noopener'};
+  const byHand=()=>{insta();note.textContent='Press and hold the picture to save it (right-click on a computer). Then post her and tag '+TAGUS+'.'};
+  offer=()=>{row.replaceChildren();note.textContent='';B1('save','Save the picture',async()=>{if(!shot)return;try{await saver.save({filename:'cow-quiz-'+k+'.png',data:shot});if(n!=run)return;insta();note.textContent='Saved. Now post her and tag '+TAGUS+' so we can see who’s in the herd.'}catch(e){if(n==run&&e?.code!='declined'&&e?.code!='rate_limited')byHand()}})};
+  saver?offer():byHand()}
+ else B1('mine','Back to my cow',()=>{st.view=null;card()});
+ const hd=$('herd');if(!hd.children.length)for(const q of Object.keys(COWS)){const e=add(hd,'button');e.id='h-'+q;const c=add(e,'canvas');c.width=c.height=90;add(e,'span',COWS[q].n);face(q).then(i=>{const z=c.getContext('2d');z.imageSmoothingQuality='high';if(q=='longhorn')z.drawImage(i,25,30,315,315,0,0,90,90);else z.drawImage(i,20,q=='highland'?20:10,290,290,0,0,90,90)})}
+ for(const q of Object.keys(COWS)){const e=$('h-'+q);e.className=q==k?'on':'';e.setAttribute('aria-pressed',q==k);e.onclick=()=>{st.view=q==r[0]?null:q;card()}}
+ if(first)scrollTo(0,0);else $('face').scrollIntoView({block:'nearest'})}
+
+$('again').onclick=()=>{intro();scrollTo(0,0)};
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(st.stage=='card')return;if(st.stage=='reveal'&&st.open){card(true);return}build()},150)});
+let last=0;function loop(t){requestAnimationFrame(loop);const now=t/1000;if(now-last<.03)return;const dt=Math.min(.06,now-last);last=now;step(dt);draw(now)}
+function boot(d){d=d||{};if(d.ans?.length||d.stage=='ask'||d.stage=='card'){st.ans=d.ans||[];st.i=Math.min(st.ans.length,QS.length);st.pos=st.want=st.i;if(st.i>=QS.length){st.view=d.view||null;card(true)}else{ask();build()}}else intro();document.fonts?.ready.then(()=>{if(st.stage=='intro'||st.stage=='ask'&&!lock)build()});requestAnimationFrame(loop)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({stage:st.stage,ans:st.ans.slice(0,st.i),view:st.view}));
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script></body></html>

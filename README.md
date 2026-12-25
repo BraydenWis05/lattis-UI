@@ -26,6 +26,12 @@ Open `http://localhost:5173/?person=dale` (rancher phone, matches the Final Flow
 ## Online preview
 Every push to this branch builds and publishes the app to GitHub Pages: https://braydenwis05.github.io/lattis-UI/?person=dale (without the data server it runs on the bundled data and the bar says PREVIEW).
 
+## Games
+Each game is one self-contained page in `public/games/<name>/index.html`, published at `lattis.farm/games/<name>`:
+- `cow-quiz`: What type of cow are you? Edit `games-src/cow-quiz/page-template.html`, then run `python3 games-src/cow-quiz/build.py`.
+- `kessler-ranch`: Real Housewives of Kessler Ranch
+- `night-watch`: Night watch
+
 ## Screens and people
 Screens are not tied to a person. Each set in `data/screens/` defines the blocks for one role and device; a person file just picks a set (`"screens": "rancher-phone"`) and fills in their name. To change everyone's rancher phone, edit `data/screens/rancher-phone.json`. To change one person only, add an `overrides` object to their file (e.g. a different `tabs` or `main` list).
 
