@@ -31,7 +31,7 @@ These rules cover Claude and other AI agents too. An agent never merges, and nev
 2. Put an `index.html` in it, plus its images. Any folder name works except `app`, which is taken.
 3. Open a pull request.
 
-Once Brayden approves it, the page is live at `https://braydenwis05.github.io/lattis-UI/booth/`.
+Once Brayden approves it, the page is live at `https://www.lattis.farm/booth/`.
 
 Follow the brand rules in `.claude/skills/lattis-brand/SKILL.md`. If you use Claude, it reads them for you.
 
