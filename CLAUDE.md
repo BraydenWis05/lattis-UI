@@ -1,6 +1,6 @@
 # Lattis
 
-This repo covers the whole Lattis project, not only the UI. `README.md` maps the folders; put new work in the folder for its area.
+This repo is the team's home base and covers the whole Lattis project, not only the UI. `README.md` maps the folders; put new work in the folder for its area.
 
 - Follow `CONTRIBUTING.md`: work on a branch and open a pull request when the person asks. Never push to the default branch or merge; Brayden approves everything.
 - The repo is public. Never commit secrets, raw interviews, participant details, private team links or Orbikular font files.

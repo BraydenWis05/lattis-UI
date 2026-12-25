@@ -1,0 +1,15 @@
+/* Shared look for team pages. Link it from a page with <link rel="stylesheet" href="../page.css" />. */
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(24px, 5vmin, 56px); background: #faf9f5; color: #463437; font: 400 18px/1.45 "Roboto Flex", system-ui, sans-serif; }
+.wordmark { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; font: 400 28px/1 "Fraunces", Georgia, serif; }
+.wordmark img { width: 19px; height: 19px; }
+h1 { margin: 64px 0 48px; font: 400 clamp(40px, 6vw, 72px)/1.05 "Fraunces", Georgia, serif; }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 48px 56px; }
+h2 { margin: 0 0 12px; color: #736466; font: 400 14px/20px "Roboto Mono", ui-monospace, monospace; }
+ul { margin: 0; padding: 0; list-style: none; }
+li { padding: 10px 0; }
+a { color: #463437; text-decoration: underline dashed 1px; text-underline-offset: 6px; }
+a:hover { color: #9e512d; }
+a:focus-visible { outline: 2px solid #463437; outline-offset: 4px; }
+li span { display: block; margin-top: 4px; color: #736466; font-size: 15px; }
+main p { margin: 0 0 1em; max-width: 46ch; }

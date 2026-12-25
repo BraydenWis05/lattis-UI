@@ -2,7 +2,7 @@ name: Deploy site to GitHub Pages
 
 on:
   push:
-    branches: [claude/wonderful-johnson-rskx0i]
+    branches: [main, claude/wonderful-johnson-rskx0i] # the second is the old name of the default branch
   workflow_dispatch:
 
 permissions:

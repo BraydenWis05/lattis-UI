@@ -33,6 +33,7 @@ Then open `http://localhost:5173/?person=dale`. More in `ui/README.md`.
 `npm run build` puts the home page and the app together in `dist/`. Every push to the default branch publishes it:
 
 - Home page: https://www.lattis.farm/
+- Hub, which lists every page, screen and branch: https://www.lattis.farm/hub/
 - App: https://www.lattis.farm/app/?person=dale
 
 ## This repo is public
