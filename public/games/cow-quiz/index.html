@@ -30,7 +30,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offse
 #ans p{text-wrap:balance}
 @media(hover:hover){#ans button:hover{background:#736466}#ans .main:hover{background:#e6dfd8}}
 #ans button.on{background:var(--cream);color:var(--angus)}
-#done{max-width:1000px;margin:auto;padding:32px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;align-items:center;min-height:100%;align-content:center}
+#done{max-width:820px;margin:auto;padding:32px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px;align-items:center;min-height:100%;align-content:center}
 #face{display:block;width:100%;max-width:calc((100vh - 220px)*.8);min-width:min(100%,340px);margin-left:auto;aspect-ratio:4/5;background:var(--angus);-webkit-touch-callout:default}
 #words{max-width:430px}
 #words h2{font-size:28px;line-height:1.1;font-weight:600;margin-bottom:12px}
@@ -182,7 +182,7 @@ let W,H,S,top0,hy,rail,bg,beam;
 const st={stage:'intro',i:0,ans:[],pos:0,want:0,open:0,view:null},stage=$('stage'),hero=$('hero');
 const HERD=['hereford','highland','holstein','jersey'];
 function build(){
- const w0=Math.min(innerWidth-24,660),wide=w0>=520,s=wide?3:2;S=s;W=Math.floor(w0/s);H=Math.floor(Math.max(wide?500:540,Math.min(innerHeight-48,w0*(wide?.98:1.75)))/s);
+ const w0=Math.min(innerWidth-24,600),wide=w0>=520,s=wide?3:2;S=s;W=Math.floor(w0/s);H=Math.floor(Math.max(wide?500:540,Math.min(innerHeight-48,w0*(wide?.98:1.75)))/s);
  document.documentElement.style.setProperty('--px',s+'px');for(const [k,v] of[['width',W*s],['height',H*s]]){stage.style[k]=v+'px';cv.style[k]=v+'px'}cv.width=W;cv.height=H;cache.clear();shapes.clear();
  const m=wide?17:15,intro=st.stage=='intro';
  let bh=0,ah=0;const b=$('box'),a=$('ans');
@@ -190,7 +190,7 @@ function build(){
   const keep=[...a.childNodes],cl=a.className;a.style.height='';a.className='';for(const x of QS){fill(x[1]);ah=Math.max(ah,a.offsetHeight)}a.replaceChildren(...keep);a.className=cl;if(st.stage=='ask')a.style.height=ah+'px'}
  else{a.style.height='';ah=a.offsetHeight}
  rail=H-Math.round(ah/s)-m-7;
- const cs=Math.min((W-30)/(W>200?4:3)/37,2.1),ctop=rail-3-50*cs,ts=Math.max(1,Math.min(s,Math.floor(2*(w0-40*s)/190)/2,Math.floor(2*(ctop-22)*s/60)/2));$('ttl').style.width=190*ts+'px';
+ const cs=Math.min((W-30)/(W>190?4:3)/37,2.1),ctop=rail-3-50*cs,ts=Math.max(1,Math.min(s,Math.floor(2*(w0-40*s)/190)/2,Math.floor(2*(ctop-22)*s/60)/2));$('ttl').style.width=190*ts+'px';
  top0=intro?0:m+Math.round(bh/s)+4;
  const lo=intro?m+Math.round(60*ts/s)+10:top0;hy=Math.round(intro?rail-(wide?44:40):lerp(lo,rail,.55));
  $('title').style.top=intro?Math.round(Math.max(17*s,(13+ctop)/2*s-30*ts))+'px':0;
@@ -210,7 +210,7 @@ function build(){
  hero.width=360;hero.height=360}
 let full=1;
 function draw(now){if(st.stage=='card')return;g.drawImage(bg,0,0);const bl=i=>!calm&&((now+i*1.7)%4.3)<.14,ea=i=>!calm&&((now*1.1+i*2.3)%5)<.25?1:0;
- if(st.stage=='intro'){const n=W>200?4:3,s=Math.min((W-30)/n/37,2.1);for(let i=0;i<n;i++){const x=W/2+(i-(n-1)/2)*(W-30)/n;shadow(x,rail-3,s);at(g,cow(HERD[i],s,0,bl(i),ea(i)),x,rail-3,s)}return}
+ if(st.stage=='intro'){const n=W>190?4:3,s=Math.min((W-30)/n/37,2.1);for(let i=0;i<n;i++){const x=W/2+(i-(n-1)/2)*(W-30)/n;shadow(x,rail-3,s);at(g,cow(HERD[i],s,0,bl(i),ea(i)),x,rail-3,s)}return}
  const t=st.pos/QS.length,e=Math.pow(t,1.2),mv=Math.abs(st.want-st.pos)>.02,s=Math.round(lerp(full*.22,full,e)*20)/20,y=lerp(hy+6,rail-3,e),leg=mv?((now*5|0)%2?1:2):0;
  if(!st.met)shadow(W/2,y,s);if(!st.met)at(g,shade(s,leg,bl(1)),W/2,y,s)}
 function shadow(x,y,s){g.fillStyle=INK;for(let j=-2;j<3;j++){const q=s*(16-Math.abs(j)*2.4);g.fillRect(Math.round(x-q),Math.round(y+j-1),Math.round(q*2),1)}}

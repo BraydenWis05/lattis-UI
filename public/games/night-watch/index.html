@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400;500&family=Roboto+Mono:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:dark;--angus:#463437;--orange:#B35E37;--blue:#8DB9E3;--cream:#FAF9F5;--neutral:#736466;--night:#463437;--px:4px}
+:root{color-scheme:light;--angus:#463437;--orange:#B35E37;--blue:#8DB9E3;--cream:#FAF9F5;--neutral:#736466;--night:#463437;--px:4px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--night);color:var(--cream);font:16px/1.5 "Roboto Flex",system-ui,sans-serif;overflow:hidden}
-#field{position:fixed;inset:0;image-rendering:pixelated;touch-action:none;cursor:none;outline:none}
+body{background:var(--cream);color:var(--angus);font:16px/1.5 "Roboto Flex",system-ui,sans-serif}
+#play{min-height:100%;display:grid;place-items:center;padding:24px 12px}
+#stage{position:relative;overflow:hidden;background:var(--angus)}
+#field{position:absolute;inset:0;image-rendering:pixelated;touch-action:none;cursor:none;outline:none}
 .intro #field,.card #field{cursor:default}
 h1,h2,label,button,select,#clock,#tally,.links a{font-family:"Roboto Mono",ui-monospace,monospace}
-#hud{position:fixed;inset:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;padding:clamp(28px,4.2vw,50px);pointer-events:none}
+#hud{position:absolute;color:var(--cream);inset:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;padding:26px;pointer-events:none}
 #hud button{pointer-events:auto}
 #plate{background:var(--angus);padding:4px 10px 6px}.dawn #plate{background:var(--cream)}
 #clock{font-size:20px;font-weight:500;line-height:1.2}
@@ -24,22 +26,21 @@ button{min-height:44px;border:0;padding:10px 18px;font-size:15px;font-weight:500
 button.main{background:var(--angus);color:var(--cream)}
 button:hover{background:#dcd3ca}button.main:hover{background:#5b464a}
 button:focus-visible,select:focus-visible{outline:0;box-shadow:inset 0 0 0 4px var(--blue)}
-#hud button{background:var(--cream);color:var(--angus);font-size:14px}.dawn #hud button{background:var(--angus);color:var(--cream)}
-#title{position:fixed;left:50%;top:9%;transform:translateX(-50%);text-align:center}
+#hud button{background:none;color:var(--cream);width:44px;padding:0;display:grid;place-items:center}.dawn #hud button{color:var(--angus)}
+#title{position:absolute;left:28px;right:28px;top:40px;text-align:center;color:var(--cream)}
 #title img{image-rendering:pixelated;display:block;margin:auto}
 #title p{margin:10px 0 0;font-size:17px;text-wrap:balance}
-#panel{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);width:min(680px,calc(100% - 56px));background:var(--cream);color:var(--angus);padding:18px 22px}
+#panel{position:absolute;left:26px;right:26px;bottom:26px;background:var(--cream);color:var(--angus);padding:18px 22px}
 #panel h2{margin:0;font-size:19px;line-height:1.25;font-weight:600;text-wrap:balance}
 #panel p{margin:4px 0 0}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:end}
-.split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 22px;align-items:center}
-.split .row{margin:0}
 label{display:block;font-size:14px;font-weight:500;flex:1 1 110px}
 select{display:block;width:100%;height:44px;margin-top:4px;border:0;border-radius:0;padding:0 12px;font-size:16px;background:#e9e3dc;color:var(--angus);appearance:none}
-#reading{position:fixed;inset:0;display:grid;place-items:center;overflow-y:auto;padding:88px 28px 44px}
-#sheet{width:min(860px,100%);background:var(--cream);color:var(--angus);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-#face{width:100%;aspect-ratio:4/5;display:block;background:#463437;-webkit-touch-callout:default}
-#words{padding:24px 28px;align-self:center}
+#reading{min-height:100%;display:grid;place-items:center;padding:32px 20px}
+#sheet{width:min(780px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:center}
+#face{width:100%;max-width:calc((100vh - 64px)*.8);min-width:min(100%,300px);margin-left:auto;display:block;background:var(--angus);aspect-ratio:4/5;-webkit-touch-callout:default}
+#words .row button:not(.main){background:none;padding-inline:4px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#words .main{flex:1 1 100%}
 #words h3{margin:18px 0 2px;font:600 17px/1.3 "Roboto Mono",ui-monospace,monospace}
 #words h2{margin:0 0 12px;font-size:26px;line-height:1.12;font-weight:600;text-wrap:balance}
 #words p{margin:0 0 10px}
@@ -47,21 +48,21 @@ select{display:block;width:100%;height:44px;margin-top:4px;border:0;border-radiu
 .links a{color:var(--angus);font-size:14px;display:inline-block;padding:12px 0}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:600px){#panel{padding:16px 18px}.split{grid-template-columns:minmax(0,1fr)}#sheet{grid-template-columns:minmax(0,1fr)}#words{padding:20px}#words h2{font-size:22px}.row button{flex:1 1 auto}}
-@media(orientation:portrait){#title{top:15%}}
-@media(min-width:1601px){#panel,#hud,#title p,#sheet{zoom:1.35}}
-@media(max-height:560px){#title{top:9%}#title p{display:none}#panel{bottom:26px;padding-block:12px}}
+@media(max-width:600px){#panel{padding:14px 16px}#sheet{grid-template-columns:minmax(0,1fr);max-width:400px;gap:20px}#face{margin:auto;max-width:100%}.row button{flex:1 1 auto;padding-inline:8px;font-size:14px}}
+@media(orientation:portrait){#title{top:80px}}
 </style></head>
 <body class="intro">
+<main id="play"><div id="stage">
 <canvas id="field" tabindex="0" aria-label="Pasture at night. Arrow keys move Vista's light, Space picks the nearest cow."></canvas>
-<div id="hud"><div id="plate"><div id="clock">1:45 AM</div><div id="tally"></div></div><button id="snd" class="px" aria-pressed="true">Sound on</button></div>
+<div id="hud"><div id="plate"><div id="clock">1:45 AM</div><div id="tally"></div></div><button id="snd" class="px" aria-label="Sound" aria-pressed="true"><svg width="22" height="18" viewBox="0 0 11 9" fill="currentColor"><path d="M0 3h2v3H0zM2 2h1v5H2zM3 1h1v7H3zM4 0h1v9H4z"/><path id="wav" d="M6 3h1v3H6zM8 2h1v5H8zM10 1h1v7h-1z"/></svg></button></div>
 <div id="title"><h1 class="sr">Night watch</h1><img id="ttl" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALYAAAAfCAYAAABK4zciAAAEfklEQVR4AeybuW4VURBEwQEE/P+nEkACPs8qqVTuu8zqtwyi6K16uT2N5MRv30768/fP73/CkS3Vw+WR/a7a+27Av5v0NR3elJxypljmuO35+Hu2x7bo2WdLrSv3/A3s+f3efvz89b16wpYmrZpVnz199AV71rxqnbcBvh3Yo+PtR5FWsdFxkwd8kLQ99gz6aCfP8MZneMPtsPd6SOuo8QP6IAH6WnBcjrV1rrxlG9DOl2V9DXt42Dxmr9G2HjRzVPNUPrh746w+y+Y+h/1ob/902NXx3dujmBGc80k/utzbDj6mOuffR3z7p8NmVUccDctx0KcF56XuOcwpuL+lZy3ZLT7+iiOfS7gtOK/SPa+KyzfDc4505VdSnEqKnzH5XSZHtnNSF2dWZr7sKr887IpIkco/8pEHRjzFZ7gzHNWT7OUQA+JKVj7Flkj+8y3hz3BnajI/6NVrxVv+Xi2PkQ/cl/oo7vwelxhwfvOwq8Vlshdq6VWdFjfrk+vwvOR6LPUlXM9Vb/ehy+8Sfw9wM44PuD9tYvgAuiN9bvub8Se8jnPld758kh6Trhgy64kjCUdIrvwuZzjOR28eNkEGQZ6BHL7qnb7Mac1JXoUW/yz/7PwzPN7XmrvKT37FadXr+bNO9unltmLUqNDi4+8eNoREDp7xI+2jax/9Nj7OzBtmeTO1Xonj32942NWSvcAjL6562yO9R99h9I5RfK83ax7Vm+k7w1G9lL3c4WFTrFeA+IX5DeQu8xioNOuD2wJ9hIpT9ah4R/g0F/KI+tScOmyIib0XM/PI7DmTk3O/us0OwbPvYfqwqyM6ckFZO+1n/TB6Z7Vvf/Msjxy4AjYY1YfzyJg+bB5ZLYOFEdsDWZ/agteHB9z3SHrOzhur+Wd5VS4+6gJ0gZpA9snytHaLDvu0qd4b5fKxhffw9fd9A+zjXZR/7+Ggc4Zy0IOciw+7t8ytM2oR6oEUttZ+hPx8f2tm8Wbj7LDFfVb/4sNmEUcsavSx6PtMyB223j/Lu4fd5KzM1HoXMTCKw1mDVYe9ptGSHB47wpJ6W7n5wZjNa2ID963Vs1erziyP/Gq2ygd3KagDlFfN5XHxkC0/sa24HbY3QAejwtUDRjl7xpkRZM3KlxzZS7jKkSRXwLdmH7M5szzmABVfs0rCS/RizhUP6f6eDjcBP2eFg38GPe7tl3mrIr0k8XMo+SWpAWS7xA/kG9USL6XXcN15+EH63JYOD8iW7M1XxpT4RbI3EzEhx8M/4xMHPpCNxAboPSSn2jv5+AG6kLb7id1+mZcGFUTuSc9LnsdauufAcXupTn4PXq/HI+Zc6fgrKL5GZr1WjVme52eO7B7HY64rN6VzUk9u2lv4WSvt248i2eArbP6XAfXOQd0WR9Lz5Lvka2/gLg47D5Mj7n2WjKfdy71ir7GBuzjs11j19cozN3Ad9pnbvnqdtoE9Dnv3YfNHE29ADMh3/RiiTVzSN3AXh81xAh+M463gnMzx2KW/9gbu4rD1CThUQT6Xikl67NKvDfgG/gMAAP//ic2CSwAAAAZJREFUAwBmCTv+wUnIHQAAAABJRU5ErkJggg=="><p>One night in calving season. Somebody has to stay up with the cows.</p></div>
 <section id="panel" class="px" aria-live="polite"></section>
+</div></main>
 <img id="mark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFcAAAAPCAYAAACRFVP2AAAB20lEQVR4AeTSwXITQQyEYcgBDrz/o3KAC9R3aFdHaOO1g1OBpOovSd3SzKzip58/vv/Cp+WPHtjJRfUZ9IYz/f9Sz7XvesrHaEw+45ev3z7TEuVnuWfm7Nnvve+yXA+dC94WQ4P+I5wTjno2/Z6Z7Zx7tEfc/Wy5HuUScYMXph9d5PkHQN7ww9RTbz4vuqiGPKiRWlRD3tACvfOu6eqGNtn8y3K3RcwDtjqH8voMOq2ZWtc9K0fP3pJnNjH3qOGsaPKGj2jpo4EeTY6j+rJcTWE2R8/hqTvGS2wvOS9EuyWanf2bdvT+OXutzjnbHT3LD9HNPluuhjaTv8fo8d6VKG/6W+TgH/XzzuAcnOl9tlwDZwf1Iv0eHVqX/01yX58Zzf2td85Dett7VP7Hcvsij+n6pdyjm5d6H+nNN6vhTu8T34p1ubc8Ig9/qwf3Pe7e3rppPTfza/3u6ZlZt9f5ZblzYLuwezp3oHoSXQRfbI60Tc/c9rZN09+6M0FH52rQIN9mea3ro4mTJ41hmlNPnTj7Z+3S9CamJ7W4aa3H78jHNY2v7wg+pk/D1NV0yIMaqcXLL5dxK5aXGYc10T9yfNVyLXNbXpZ+5G8z/6P2quVaSBZooYEG/kfmNwAAAP//muF6igAAAAZJREFUAwANYNvKFaJP6QAAAABJRU5ErkJggg==" alt="" hidden>
-<section id="reading" hidden><div id="sheet" class="px"><img id="face" alt=""><div id="words"></div></div></section>
+<section id="reading" hidden><div id="sheet"><img id="face" alt=""><div id="words"></div></div></section>
 <script>
 {
-const $=i=>document.getElementById(i),cv=$('field'),g=cv.getContext('2d');
+const $=i=>document.getElementById(i),stage=$('stage'),cv=$('field'),g=cv.getContext('2d');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(w));c.height=Math.max(1,Math.ceil(h));return c};
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -129,8 +130,8 @@ const G='#463437',N='#736466',M='#a89a98',C='#FAF9F5',O='#B35E37',U='#8DB9E3';
 const NIGHT={bg:G,ln:C,mid:M,dim:N,day:false},DAY={bg:C,ln:G,mid:M,dim:'#ddd5cf',day:true};
 /* what each drawn colour becomes: [flat] or [a,b] dotted together */
 const LOOK={
- lit:{angus:{c:[G,N],d:[G],l:[M],face:[G,N],nose:[M]},hereford:{c:[O],d:[O,G],l:[O],face:[C],nose:[M]},highland:{c:[O],d:[O,G],l:[C,O],face:[O],nose:[C]},holstein:{c:[C],d:[C,M],l:[C],face:[G],nose:[M]},x:{hoof:[G],tag:[U],horn:[C],udder:[M],patch:[G],white:[C]},o:C},
- dim:{angus:{c:[G],d:[G],l:[G],face:[G],nose:[N]},hereford:{c:[G,N],d:[G],l:[N],face:[N],nose:[G]},highland:{c:[G,N],d:[G],l:[N],face:[G,N],nose:[N]},holstein:{c:[N],d:[N,G],l:[N],face:[G],nose:[N]},x:{hoof:[G],tag:[M],horn:[N],udder:[N],patch:[G],white:[M]},o:M},
+ lit:{angus:{c:['#2b1f22'],d:['#1d1416'],l:[N],face:['#2b1f22'],nose:[M]},hereford:{c:[O],d:[O,G],l:[O],face:[C],nose:[M]},highland:{c:[O],d:[O,G],l:[C,O],face:[O],nose:[C]},holstein:{c:[C],d:[C,M],l:[C],face:[G],nose:[M]},x:{hoof:[G],tag:[U],horn:[C],udder:[M],patch:[G],white:[C]},o:C},
+ dim:{angus:{c:['#2b1f22'],d:['#1d1416'],l:[N],face:['#2b1f22'],nose:[N]},hereford:{c:['#7c3d22'],d:['#5a2c1a'],l:['#8f4a2b'],face:[M],nose:[N]},highland:{c:['#8c4929'],d:['#5f301c'],l:['#a55a36'],face:['#8c4929'],nose:[M]},holstein:{c:[M],d:[N],l:['#c4b8b5'],face:['#2b1f22'],nose:[N]},x:{hoof:['#1d1416'],tag:['#5f86a8'],horn:[M],udder:[N],patch:['#2b1f22'],white:[M]},o:'#1d1416'},
  day:{angus:{c:[G],d:[G,N],l:[N],face:[G],nose:[M]},hereford:{c:[O],d:[O,G],l:[O],face:[C],nose:[M]},highland:{c:[O],d:[O,G],l:[C,O],face:[O],nose:[C]},holstein:{c:[C],d:[C,M],l:[C],face:[G],nose:[M]},x:{hoof:[G],tag:[U],horn:[G],udder:[M],patch:[G],white:[C]},o:G}};
 LOOK.post={...LOOK.lit,angus:{c:[G],d:[G,N],l:[N],face:[G],nose:[M]}};
 function ink(c,coat,look){const k=COATS[coat],L=LOOK[look],m=new Map(),set=(h,v)=>{const q=hex(h),n=q[0]<<16|q[1]<<8|q[2];if(!m.has(n))m.set(n,v.map(hex))};
@@ -166,10 +167,10 @@ const F=[[7,5,5,5,7],[2,6,2,2,7],[7,1,7,4,7],[7,1,7,1,7],[5,5,7,1,1],[7,4,7,1,7]
 function num(x,str,px,py,col){x.fillStyle=col;[...str].forEach((c,i)=>F[+c].forEach((r,j)=>{for(let b=0;b<3;b++)if(r>>(2-b)&1)x.fillRect(px+i*4+b,py+j,1,1)}))}
 let tree=[0,0];
 function paint(p){const c=mk(W,H),x=c.getContext('2d'),tall=H>W;seed=91;box(x,p.bg,0,0,W,H);
- const mr=Math.round(clamp(W/24,7,11)),mx=Math.round(W*(tall?.5:.84)),my=Math.round(hy*(tall?.24:.5));
+ const mr=Math.round(clamp(W/24,7,11)),intro=game.stage=='intro',mx=Math.round(W*(intro?tall?.5:.84:tall?.56:.68)),my=Math.round(hy*(intro?tall?.2:.76:.3));
  if(p.day){const sx=Math.round(W*.3),r=mr+4;dots(x,O,sx,hy-4,r*2.6,r*2.2);for(let j=-r;j<=r;j++){const q=Math.round(Math.sqrt(r*r+r*.6-j*j));box(x,O,sx-q,hy-4+j,q*2+1,1)}
   dots(x,U,W*.72,hy*.42,W*.2,6);dots(x,U,W*.45,hy*.66,W*.13,4)}
- else{for(let i=0;i<W*hy/330;i++){const a=8+rnd()*(W-16)|0,b=8+rnd()*(hy*.85-8)|0,k=rnd();if(Math.hypot(a-mx,b-my)<mr*2)continue;box(x,k<.3?p.ln:p.dim,a,b,1,1);if(k<.05){box(x,p.mid,a-1,b,3,1);box(x,p.mid,a,b-1,1,3)}}dots(x,p.dim,mx,my,mr*2.1,mr*2.1);box(x,p.bg,mx-mr+2,my-mr+2,2*mr-4,2*mr-4);for(let j=-mr;j<=mr;j++){const q=Math.round(Math.sqrt(mr*mr+mr*.6-j*j));box(x,p.bg,mx-q,my+j,q*2+1,1)}moon(x,mx,my,mr,game.phase,p)}
+ else{for(let i=0;i<W*hy/330;i++){const a=8+rnd()*(W-16)|0,b=8+rnd()*(hy*.85-8)|0,k=rnd();if(Math.hypot(a-mx,b-my)<mr*2||intro&&Math.abs(a-W/2)<W*.46&&b>(tall?36:16)&&b<(tall?92:80))continue;box(x,k<.3?p.ln:p.dim,a,b,1,1);if(k<.05){box(x,p.mid,a-1,b,3,1);box(x,p.mid,a,b-1,1,3)}}dots(x,p.dim,mx,my,mr*2.1,mr*2.1);box(x,p.bg,mx-mr+2,my-mr+2,2*mr-4,2*mr-4);for(let j=-mr;j<=mr;j++){const q=Math.round(Math.sqrt(mr*mr+mr*.6-j*j));box(x,p.bg,mx-q,my+j,q*2+1,1)}moon(x,mx,my,mr,game.phase,p)}
  // hills: a line, with dots gathered under it
  const hill=(base,amp,f,o,c1)=>{for(let i=0;i<W;i++){const t=Math.round(base-amp*(.5+.5*Math.sin(i*f+o)));box(x,p.bg,i,t,1,hy-t);box(x,c1,i,t,1,1);for(let k=2;k<9;k+=2)if((i+k)%(k>4?8:4)==0)box(x,c1,i,t+k,1,1)}};
  hill(hy-5,12,.026,1,p.dim);hill(hy,8,.043,3.4,p.mid);
@@ -184,14 +185,12 @@ function paint(p){const c=mk(W,H),x=c.getContext('2d'),tall=H>W;seed=91;box(x,p.
  // lone tree
  tree=[Math.round(W*(tall?.17:.12)),Math.round(hy+(rail-hy)*.16)];const [tx,ty]=tree,tw=tall?.72:.9;box(x,p.bg,tx-2,ty-24*tw,5,24*tw);box(x,p.ln,tx-2,ty-22*tw,1,22*tw);box(x,p.ln,tx+2,ty-22*tw,1,22*tw);line(x,p.ln,tx-2,ty,tx-6,ty+2);line(x,p.ln,tx+2,ty,tx+6,ty+2);box(x,p.mid,tx,ty-14,1,6);
  for(let i=0;i<70;i++){const a=rnd()*6.283,r=Math.sqrt(rnd());leaf(x,i%4?p.mid:p.ln,tx+Math.cos(a)*r*21*tw,ty-33*tw+Math.sin(a)*r*14*tw,rnd()<.5)}
- // branches overhead
- seed=17;const bc=p.mid,far=tall?3:5;branch(x,bc,W-3,10,-.95,.12,far);if(!tall)branch(x,bc,W-3,22,-.6,.6,2);
  return c}
 function build(){
- const vw=innerWidth,vh=innerHeight,low=vh<560;panelH=vw<=600?200:low?72:vw>1600?165:120;S=Math.max(2,Math.round(Math.sqrt(vw*vh/52000)));W=Math.ceil(vw/S);H=Math.ceil(vh/S);
+ const w0=Math.min(innerWidth-24,600),wide=w0>=520,vw=Math.floor(w0/2)*2,vh=Math.floor(Math.max(wide?500:520,Math.min(innerHeight-48,w0*(wide?.98:1.7)))/2)*2;stage.style.width=vw+'px';stage.style.height=vh+'px';S=2;W=vw/S;H=vh/S;panelH=P.offsetHeight||150;
  cv.width=W;cv.height=H;cv.style.width=W*S+'px';cv.style.height=H*S+'px';document.documentElement.style.setProperty('--px',Math.min(S,4)+'px');
  const dp=devicePixelRatio||1,ts=Math.max(1,Math.floor(Math.min(S,vw>620?vw*.6/182:(vw-64)/182)*dp)/dp);$('ttl').style.width=182*ts+'px';
- cache.clear();hy=Math.round(H*(H>W?.36:low?.27:.42));rail=H-Math.round((panelH+44)/S);
+ cache.clear();hy=Math.round(H*(H>W?.4:.42));rail=H-Math.round((panelH+34)/S);
  night=paint(NIGHT);day=paint(DAY);over=mk(W,H);
  const R=Math.round(clamp(Math.min(W,H)*.19,22,40));light={R,x:light?clamp(light.x,8,W-8):W/2,y:light?clamp(light.y,hy+8,rail-4):(hy+rail)/2,tx:W/2,ty:(hy+rail)/2};
  lm=mk(R*2+1,R*2+1);const m=lm.getContext('2d');for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const e=Math.hypot(i,j*1.35)/R;if(e<.82||e<1&&bay(i+R,j+R)>(e-.82)/.18){m.fillStyle='#fff';m.fillRect(i+R,j+R,1,1)}}
@@ -214,9 +213,9 @@ const game={stage:'intro',phase:.3,m:0,d:0,odd:'088',seen:0,misses:0,note:'',sel
 let herd=[];
 function place(){const old=herd,wide=W>H,cols=wide?5:3,rows=wide?2:3;seed=33;
  const top=hy+Math.max(24,(rail-hy)*.27),bot=rail-6,slots=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)slots.push([(c+.5+(r%2?.18:-.1))/cols*W*.94+W*.03,rows>1?lerp(top,bot,r/(rows-1)):bot]);
- const order=[6,0,2,3,4,5,1,7,8];herd=IDS.map((id,i)=>{let [x,y]=slots[wide?order.indexOf(i):order.indexOf(i)]||slots[i];x+=(rnd()-.5)*10;y+=(rnd()-.5)*4;const s=lerp(.8,1.22,clamp((y-hy)/(rail-hy),0,1))*(W<220?.8:.92);
+ const order=[6,0,2,3,4,5,1,7,8];herd=IDS.map((id,i)=>{let [x,y]=slots[wide?order.indexOf(i):order.indexOf(i)]||slots[i];x+=(rnd()-.5)*10;y+=(rnd()-.5)*4;const s=lerp(.8,1.22,clamp((y-hy)/(rail-hy),0,1))*(W<220?.84:1.1);
   if(id=='117'&&game.odd=='117'){x=tree[0]+(wide?20:0);y=tree[1]+7}
-  x=clamp(x,24,W-25);const o=old[i]||{};return{id,coat:NAMES[i],hx:x,hy:y,x,y,s,flip:rnd()<.5,pose:rnd()<.6?'graze':'up',leg:0,tail:0,t:rnd()*4,seen:o.seen||false,dwell:0,to:null,ph:rnd()*9}})}
+  x=clamp(x,30,W-31);const o=old[i]||{};return{id,coat:NAMES[i],hx:x,hy:y,x,y,s,flip:rnd()<.5,pose:rnd()<.6?'graze':'up',leg:0,tail:0,t:rnd()*4,seen:o.seen||false,dwell:0,to:null,ph:rnd()*9}})}
 function think(c,dt,now){
  const odd=c.id==game.odd;c.t-=dt;c.tail=((now*1.4+c.ph)%5)<.7?((now*7|0)%2?1:2):0;c.blink=((now+c.ph)%4)<.14;
  if(odd&&game.dawn<.5){
@@ -244,7 +243,7 @@ function front(x,p,now){const Y=rail,l=p.day?C:G;box(x,G,0,Y,W,H-Y);
  lantern(x,W>200?22:14,Y,p,now);mug(x,W-(W>200?40:30),Y,p,now);
  seed=61;const sg=(a,d,n)=>{for(let i=0;i<n;i++)stem(x,i%2?p.mid:p.ln,a+d*(i*3.4),Y+1,(game.stage=='intro'?34:15)-i*(game.stage=='intro'?3:1)+rnd()*7,d*(4+i*2))};sg(9,1,W>200?4:2);sg(W-10,-1,W>200?5:3);
  if(!p.day)box(x,C,0,Y,W,1)}
-const lookS=()=>Math.min(W/47,(rail-18)/(H>W?40:27)),lookAt=()=>[Math.round(W/2-1.5*lookS()),Math.round(H>W?rail*.7:rail-7)];
+const lookS=()=>Math.min(W/(H>W?52:62),(rail-18)/(H>W?40:34)),lookAt=()=>[Math.round(W/2-1.5*lookS()),Math.round(H>W?rail*.7:rail-7)];
 function spotPos(k){const s=lookS(),[x,y]=lookAt(),lie=game.odd=='117',dy=lie?7.2:0,calve=game.odd=='088';const p=k=='up'?(calve?[7,-22]:[16,-21+dy]):k=='side'?[-2,-13+dy]:lie?[9,-1.6]:calve?[-13,-9]:[-11,-4];return[x+p[0]*s,y+p[1]*s]}
 function big(x,look,now){const s=lookS(),[cx,cy]=lookAt(),c=herd.find(h=>h.id==game.odd),pose=c.id=='117'?'lie':c.id=='088'?'back':'up',tail=c.id=='088'?3:((now*.8%4)<.5?1:0);
  put(x,cow(c.coat,pose,c.id=='091'?3:0,tail,s,(now%3.4)<.16,look),cx,cy+(calm?0:Math.round(Math.sin(now*1.6)*.6)),s,false);
@@ -254,10 +253,10 @@ function cows(x,look){for(const c of [...herd].sort((a,b)=>a.y-b.y)){const s=c.s
   if(c.id=='088'&&game.odd=='088'&&game.dawn>.5){const q=s*.56;put(x,cow('angus','up',(T0*1.5|0)%4==1?1:0,(T0*3|0)%2,q,false,look),c.x-21*s,c.y+2,q,false)}}}
 let T0=0;
 function world(x,p,look,now){
- if(look){const [cx,cy]=lookAt(),s=lookS();box(x,G,0,0,W,H);x.drawImage(night,0,0,W,hy-9,0,0,W,hy-9);const l=Math.round(cy-4*s);box(x,G,0,hy-9,W,H);box(x,M,0,l,W,1);box(x,C,0,l+2,W,1);dots(x,N,cx,cy,20*s,3.4*s);big(x,'dim',now)}
+ if(look){const [cx,cy]=lookAt(),s=lookS();box(x,G,0,0,W,H);x.drawImage(night,0,0,W,hy-34,0,0,W,hy-34);const l=Math.round(cy-4*s);box(x,G,0,hy-34,W,H);box(x,M,0,l,W,1);box(x,C,0,l+2,W,1);dots(x,N,cx,cy,20*s,3.4*s);big(x,'dim',now)}
  else{x.drawImage(p.day?day:night,0,0);cows(x,p.day?'day':'dim')}
  front(x,p,now)}
-function draw(now){T0=now;const look=game.stage=='look'||game.stage=='decide',a=game.dawn;
+function draw(now){T0=now;if(game.stage=='card')return;const look=game.stage=='look'||game.stage=='decide',a=game.dawn;
  world(g,a>=1?DAY:NIGHT,look,now);
  if(a>0&&a<1){const o=over.getContext('2d');o.globalCompositeOperation='source-over';world(o,DAY,false,now);o.globalCompositeOperation='destination-in';o.fillStyle=pattern(o,a);o.fillRect(0,0,W,H);g.drawImage(over,0,0)}
  if(game.stage!='intro'&&a==0){const R=light.R,X=Math.round(light.x)-R,Y=Math.round(light.y)-R,t=mk(R*2+1,R*2+1),q=t.getContext('2d');
@@ -280,7 +279,7 @@ function wake(){if(ac||!on)return;try{ac=new AudioContext();out=ac.createGain();
 function tone(f,t,d,type='square',v=.05,f2=f){if(!ac||!on)return;const o=ac.createOscillator(),a=ac.createGain(),n=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.linearRampToValueAtTime(f2,n+d);a.gain.setValueAtTime(0,n);a.gain.linearRampToValueAtTime(v,n+.01);a.gain.linearRampToValueAtTime(0,n+d);o.connect(a).connect(out);o.start(n);o.stop(n+d+.02)}
 function moo(p=1){if(!ac||!on)return;const o=ac.createOscillator(),f=ac.createBiquadFilter(),a=ac.createGain(),n=ac.currentTime;o.type='sawtooth';o.frequency.setValueAtTime(105*p,n);o.frequency.linearRampToValueAtTime(150*p,n+.35);o.frequency.linearRampToValueAtTime(92*p,n+1.3);f.type='lowpass';f.frequency.setValueAtTime(260,n);f.frequency.linearRampToValueAtTime(700,n+.4);f.frequency.linearRampToValueAtTime(260,n+1.3);a.gain.setValueAtTime(0,n);a.gain.linearRampToValueAtTime(.13,n+.18);a.gain.linearRampToValueAtTime(0,n+1.35);o.connect(f).connect(a).connect(out);o.start(n);o.stop(n+1.4)}
 function chirp(){if(on&&!document.hidden){if(game.dawn<.5)for(let i=0;i<3;i++)tone(4100,i*.07,.04,'sine',.012);else tone(2300+Math.random()*900,0,.12,'sine',.02,3100)}setTimeout(chirp,900+Math.random()*900)}
-$('snd').onclick=()=>{on=!on;$('snd').textContent=on?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',on);if(on)wake()};
+$('snd').onclick=()=>{on=!on;$('wav').style.display=on?'':'none';$('snd').setAttribute('aria-pressed',on);if(on)wake()};
 
 /* ---------- the night, step by step ---------- */
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'],DAYS=[31,29,31,30,31,30,31,31,30,31,30,31];
@@ -289,7 +288,7 @@ function panel(h,p,acts=[],split=true){P.className='px'+(split?' split':'');P.re
 const say=(h,p)=>{P.querySelector('h2').textContent=h;const q=P.querySelector('p');if(q)q.textContent=p};
 function clock(t,sub=''){$('clock').textContent=t;$('tally').textContent=sub}
 function setNight(){const {m,d}=game;const y=new Date().getFullYear(),dt=Date.UTC(y,m-1,d);game.phase=(((dt-Date.UTC(2000,0,6,18))/864e5/29.530588)%1+1)%1;game.odd=['088','091','117'][(m+d)%3]}
-function go(st){game.stage=st;document.body.className=st;$('title').hidden=st!='intro';$('reading').hidden=st!='card';P.hidden=st=='card';$('hud').style.visibility=st=='intro'?'hidden':'visible';const s=STORIES[game.odd];
+function go(st){game.stage=st;document.body.className=st;$('title').hidden=st!='intro';$('reading').hidden=st!='card';$('play').hidden=st=='card';P.hidden=st=='card';$('hud').style.visibility=st=='intro'?'hidden':'visible';const s=STORIES[game.odd];
  if(st=='intro'){game.dawn=game.dawnTo=0;P.className='px';P.innerHTML='<h2>When’s your birthday?</h2><p>It picks the night, the moon and the cow you get in the morning.</p><form class="row" id="f"><label for="mo">Month<select id="mo"></select></label><label for="da">Day<select id="da"></select></label><button class="px main" id="start">Start the watch</button></form>';
   $('mo').innerHTML=MON.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');const now=new Date();const days=()=>{const v=+$('da').value||game.d||now.getDate(),n=DAYS[$('mo').value-1];$('da').innerHTML=Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join('');$('da').value=Math.min(v,n)};$('mo').value=game.m||now.getMonth()+1;days();$('mo').onchange=days;
   $('f').onsubmit=e=>{e.preventDefault();game.m=+$('mo').value;game.d=+$('da').value;begin()}}
@@ -299,8 +298,9 @@ function go(st){game.stage=st;document.body.className=st;$('title').hidden=st!='
  if(st=='decide'){clock('2:19 AM','With '+game.odd);panel(s.q,'Vista can’t decide this one. What do you want to do?',[['wait','Keep watching',()=>decide('wait')],['call','Call Dr. Ruiz',()=>decide('call'),true]])}
  if(st=='dawn'){clock('5:30 AM','Morning');game.dawnTo=1;game.sel=null;const o=s[game.choice];panel(o[0],o[1],[['read','Read my morning',()=>go('card'),true]]);setTimeout(()=>moo(game.odd=='088'?1.9:1),900)}
  if(st=='card'){clock('5:30 AM','');game.dawn=game.dawnTo=1;card()}
+ if(st!='card'&&Math.abs(P.offsetHeight-panelH)>6)build();
  light.held=false}
-function begin(){wake();setNight();game.misses=0;game.sel=null;game.dawn=game.dawnTo=0;herd=[];build();light.x=light.tx=W/2;light.y=light.ty=(hy+rail)/2;go('count');tone(330,0,.08);tone(494,.09,.12);cv.focus({preventScroll:true})}
+function begin(){wake();setNight();game.misses=0;game.sel=null;game.dawn=game.dawnTo=0;herd=[];game.stage='count';build();light.x=light.tx=W/2;light.y=light.ty=(hy+rail)/2;go('count');tone(330,0,.08);tone(494,.09,.12);cv.focus({preventScroll:true})}
 function decide(c){game.choice=c;tone(494,0,.08);tone(660,.09,.16);go('dawn')}
 const dist=c=>Math.hypot(c.x-light.x,(c.y-8-light.y)*1.3);
 const aim=(x,y)=>{light.tx=clamp(x,4,W-4);light.ty=clamp(y,game.stage=='look'?10:hy+4,rail)};
@@ -358,12 +358,12 @@ async function card(){const b=BREEDS[(game.m-1)%4],w=$('words');
  const cp=mkb('copy','Copy a caption',async()=>{try{await navigator.clipboard.writeText(`${b.n}. ${SHORT[b.c]} Which cow are you? ${TAGUS}`);cp.textContent='Copied'}catch{cp.textContent='Couldn’t copy'}});
  mkb('again','Watch another night',()=>{herd=[];go('intro');build()});
  const l=add('div','');l.className='links';const link=(t,u)=>{const a=add('a',t,l);a.href=u;a.target='_blank';a.rel='noopener'};link('Open Instagram','https://www.instagram.com/'+(HANDLE?HANDLE+'/':''));link('See what Lattis is','https://braydenwis05.github.io/lattis/');
- $('reading').scrollTop=0;
+ scrollTo(0,0);
  const o=await picture(b);$('face').src=o.toDataURL('image/png');$('face').alt=b.n+'. '+SHORT[b.c]+' A pixel cow at sunrise.';shot=null;o.toBlob(v=>{shot=v},'image/png');
  tone(392,0,.1);tone(494,.1,.1);tone(587,.2,.22)}
 
 /* ---------- input ---------- */
-const keys=new Set(),at=e=>[e.clientX/S,e.clientY/S];let down=null;
+const keys=new Set(),at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/S,(e.clientY-r.top)/S]};let down=null;
 cv.addEventListener('pointermove',e=>{if(game.stage!='intro'&&(e.pointerType=='mouse'||down))aim(...at(e))});
 cv.addEventListener('pointerdown',e=>{down=at(e);if(e.pointerType!='mouse')try{cv.setPointerCapture(e.pointerId)}catch{};aim(...down)});
 cv.addEventListener('pointerup',e=>{const p=at(e);if(down&&game.stage=='find'&&Math.hypot(p[0]-down[0],p[1]-down[1])<6)choose(p[0],p[1],24);down=null});
