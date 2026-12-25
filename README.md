@@ -15,9 +15,19 @@ A cattle health and monitoring system that links ranchers with their own vet. Th
 
 Most folders start with just a README. Add to them as work comes in.
 
-## Add your work
+## Rules
 
-Read `CONTRIBUTING.md`: make a branch, open a pull request, and Brayden approves it before it goes live.
+This repo is the team's home base. Anyone on the team can add work or a page, and nothing goes live until Brayden approves it.
+
+1. **Never push to the default branch.** It publishes the live site.
+2. **One branch for each piece of work**, named `yourname/what-it-is`, like `finley/booth-page`.
+3. **Open a pull request** when it's ready. Brayden approves it. Nobody merges their own.
+4. **One folder for each page**, inside `site/`. Everything in there is public.
+5. **Stay in your area.** Ask before you change someone else's work.
+6. **Keep team-only things out.** No private notes or links, passwords, raw interviews, participant details or Orbikular font files.
+7. **Log it in the team Google Doc.** Read the doc before you start, and log what you changed before you finish.
+
+These apply to Claude and other AI agents too. Who owns which folder and how to add a page: `CONTRIBUTING.md`.
 
 ## Run the screens
 
