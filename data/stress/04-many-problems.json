@@ -559,5 +559,22 @@
         "on": true
       }
     ]
-  }
+  },
+  "events": [
+    {
+      "id": "ev1",
+      "day": 7,
+      "title": "Move herd to East pasture"
+    },
+    {
+      "id": "ev2",
+      "day": 11,
+      "title": "Preg check, vet visit"
+    },
+    {
+      "id": "ev3",
+      "day": 18,
+      "title": "Vet visit"
+    }
+  ]
 }
