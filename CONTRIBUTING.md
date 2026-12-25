@@ -8,7 +8,7 @@ All Lattis work lives here or is linked from here. Don't start a separate repo f
 
 - **One branch for each piece of work.** Lots of branches at once is fine.
 - **One folder for each page**, inside `site/`.
-- **The hub lists it all:** https://www.lattis.farm/hub/
+- **Team-only things stay off the website.** Everything in `site/` is public, so notes, plans and internal pages go in the team Google Doc instead.
 - **The team Google Doc is the record.** Read it before you start, and log what you changed in your tab before you finish. The doc's link stays out of this repo, because the repo is public. Ask Brayden for it.
 
 ## The rules
@@ -37,13 +37,13 @@ These rules cover Claude and other AI agents too. An agent never merges, and nev
 ## Add a page
 
 1. Make a folder in `site/` with a short lowercase name, like `site/booth/`.
-2. Put an `index.html` in it, plus its images. Any folder name works except `app` and `hub`, which are taken.
-3. Give it a clear `<title>`. That is the name shown on the hub.
+2. Put an `index.html` in it, plus its images. Any folder name works except `app`, which is taken.
+3. Give it a clear `<title>`.
 4. Open a pull request.
 
-Once Brayden approves it, the page is live at `https://www.lattis.farm/booth/` and listed on the hub, `https://www.lattis.farm/hub/`.
+Once Brayden approves it, the page is live at `https://www.lattis.farm/booth/`. Anyone can see it.
 
-Link `../page.css` to get the Lattis look. `site/team-doc/` is a good one to copy.
+Link `../page.css` to get the Lattis look.
 
 Follow the brand rules in `.claude/skills/lattis-brand/SKILL.md`. If you use Claude, it reads them for you.
 
