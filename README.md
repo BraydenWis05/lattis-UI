@@ -8,6 +8,8 @@ data/screens/<set>.json   shared screen sets: rancher-phone, rancher-web, vet-we
 data/people/<id>.json     a person: name, account line, which screen set, optional overrides
 server/index.js           live data server (SSE), no dependencies
 src/widgets.tsx           widget registry: name -> component
+src/web.tsx               website pages; src/phone.tsx has the phone app
+src/datasets.ts           reads an added CSV or JSON file
 ```
 
 ## Run
@@ -18,7 +20,17 @@ npm run dev        # data server on :4000 + web on :5173
 npm run simulate   # optional: fake live readings every 3s
 ```
 
-Open `http://localhost:5173/?person=dale` (rancher phone, matches the Final Flows screens), `?person=carrie` (rancher web) or `?person=dr-ruiz` (vet web). The dev bar's second menu flips between "Something needs you" and "All fine"; see `GRID.md`. The bar at the bottom switches person and files a voice-style note ("214 is limping"), which shows up live on every screen.
+Open `http://localhost:5173`. Everyone's screens (Carrie, Dale, Dr. Ruiz, Wade) are on this one page and share one herd. `?person=dale` opens on a given person.
+
+## The Controls sidebar
+- **Screen**: switch person and page. Each screen keeps its place while you look at another.
+- **Dataset**: pick a test herd, or add your own CSV or JSON (button, or drop the file on the sidebar). Added datasets are kept in that browser. "Undo edits" reloads the dataset; "Save a copy" keeps your edits.
+- **Showing on this page**: turn blocks on and off. Choices are kept per screen set, so Dale and Wade share them.
+- **Edit / Edit cows / Make something happen**: change the page's data, change cows, send a note, or run the fake vision model.
+
+CSV columns: `cow` (required), `pasture`, `status` (Normal, Watch, Needs a look, Urgent), `issue`, `movement` (% of her normal), `temp`, `normal temp`, `due`, `sent to vet`. Anything not in the file is worked out from the cows or left empty.
+
+Buttons in the app change the shared herd (`src/actions.ts`), so sending a case from Carrie's website shows up for Dr. Ruiz, and the reply lands on Dale's phone.
 
 ## Design rules
 `DESIGN_RULES.md` lists the rules (R1–R22) every screen follows; `npm run check:rules` checks the ones that can be tested automatically.
@@ -39,5 +51,5 @@ Replace `data/herd.json`, or POST to `/api/herd/patch` and `/api/observe` from t
 
 ## Known gaps
 - Orbikular TRIAL isn't bundled; Fraunces stands in.
-- Phone: the four tab screens are built; detail screens (Cow 214, case flow, calving night, mic flow) are next.
-- Web: only Today is built; other sidebar items are stubs.
+- Vista video, sending a drone and message settings are stand-ins; nothing real is connected yet.
+- The map art has three fixed pastures (North, East, South). Cows in other pastures are drawn in the North one.

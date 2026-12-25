@@ -1,8 +1,9 @@
-import type { ComponentType } from "react";
+import { useContext, type ComponentType } from "react";
 import type { Herd, Layout, WidgetSpec } from "./types";
-import { Icon, LEVEL_RANK, LEVEL_WORD, ListRow, Status } from "./components";
+import { Icon, LEVEL_RANK, LEVEL_WORD, ListRow, Status, WebGo } from "./components";
 
 export interface WidgetProps { herd: Herd; layout: Layout; spec: WidgetSpec }
+type Part = Pick<WidgetProps, "herd">;
 
 function greetingWord() {
   const h = new Date().getHours();
@@ -38,11 +39,13 @@ function AttentionList({ herd, layout, spec }: WidgetProps) {
   );
 }
 
-function ReadingCards({ herd, spec }: WidgetProps) {
+export function ReadingCards({ herd, spec }: Pick<WidgetProps, "herd" | "spec">) {
+  const go = useContext(WebGo);
   // The cow with the biggest problem takes this spot; the named cow shows when nothing is wrong.
   const worst = [...herd.cows].sort((a, b) => LEVEL_RANK[b.level] - LEVEL_RANK[a.level])[0];
   const named = herd.cows.find((c) => c.id === spec.cow);
   const cow = worst && LEVEL_RANK[worst.level] >= 2 && (!named || LEVEL_RANK[worst.level] > LEVEL_RANK[named.level]) ? worst : named ?? herd.cows[0];
+  if (!cow) return null;
   const scans = cow.temp.scans;
   const last = scans[scans.length - 1];
   // Map temps to the band: band covers normal ±1°F.
@@ -51,7 +54,7 @@ function ReadingCards({ herd, spec }: WidgetProps) {
   const moveLevel = pct < 50 ? "Elevated" : pct < 75 ? "Watch" : "Normal";
   return (
     <section>
-      <div className="section-head"><span className="t-side-head">Cow {cow.id}</span><Status level={cow.level} variant="tint" /></div>
+      <div className="section-head">{spec.here ? <span className="t-side-head">Readings</span> : <button className="t-side-head w-plain" onClick={() => go({ cow: cow.id })}>Cow {cow.id}</button>}<Status level={cow.level} variant="tint" /></div>
       <div className="cards">
         <div className="card">
           <div className="card-head"><Icon name="directions_walk" size={18} />Movement · today</div>
@@ -65,7 +68,7 @@ function ReadingCards({ herd, spec }: WidgetProps) {
         <div className="card">
           <div className="card-head"><Icon name="thermometer" size={18} />Temperature · scans</div>
           <div className="t-large">Not scanned today</div>
-          <div className="card-sub">Last {last.value}°F on {last.date} · her normal is {cow.temp.normal}°F</div>
+          <div className="card-sub">{last ? `Last ${last.value}°F on ${last.date} · her normal is` : "No scans yet · her normal is"} {cow.temp.normal}°F</div>
           <div className="viz">
             <div className="band" /><div className="band-label">normal</div>
             {scans.map((s, i) => {
@@ -81,7 +84,8 @@ function ReadingCards({ herd, spec }: WidgetProps) {
   );
 }
 
-function HerdTable({ herd }: WidgetProps) {
+export function HerdTable({ herd }: Part) {
+  const go = useContext(WebGo);
   const cows = [...herd.cows].sort((a, b) => LEVEL_RANK[b.level] - LEVEL_RANK[a.level]);
   return (
     <section>
@@ -90,8 +94,8 @@ function HerdTable({ herd }: WidgetProps) {
         <thead><tr><th>COW</th><th>PASTURE</th><th>MOVEMENT</th><th>STATUS</th></tr></thead>
         <tbody>
           {cows.map((c) => (
-            <tr key={c.id}>
-              <td className="t-tag" style={{ fontSize: 13 }}>Cow {c.id}</td>
+            <tr key={c.id} className="w-click" onClick={() => go({ cow: c.id })}>
+              <td className="t-tag" style={{ fontSize: 13 }}><button className="w-plain">Cow {c.id}</button></td>
               <td>{c.pasture}</td>
               <td>{Math.round((c.movement.today / c.movement.normal) * 100)}%</td>
               <td><Status level={c.level} /></td>
@@ -104,6 +108,7 @@ function HerdTable({ herd }: WidgetProps) {
 }
 
 function CaseList({ herd, layout, spec }: WidgetProps) {
+  const go = useContext(WebGo);
   const cases = herd.cases
     .filter((c) => layout.role === "vet" || c.ranch === herd.ranch)
     .sort((a, b) => LEVEL_RANK[b.level] - LEVEL_RANK[a.level]);
@@ -111,26 +116,27 @@ function CaseList({ herd, layout, spec }: WidgetProps) {
     <section>
       <div className="section-head"><span className="t-side-head">{String(spec.title ?? "Cases")}</span><span className="t-time">{cases.length} OPEN</span></div>
       {cases.map((c) => (
-        <div key={c.id} className="row" style={{ minHeight: 0 }}>
+        <button key={c.id} className="row w-row" onClick={() => go({ caseId: c.id, cow: c.cow, ranch: c.ranch })}>
           <div className="row-text">
             <span className="t-kicker">{c.ranch.toUpperCase()} · COW {c.cow}</span>
             <span className="t-list">{c.title}</span>
             <span className="t-body">{c.next} · opened {c.opened}</span>
           </div>
           <Status level={c.level} variant={c.level === "Severe" ? "filled" : "dot"} label={LEVEL_WORD[c.level]} />
-        </div>
+        </button>
       ))}
     </section>
   );
 }
 
 function DronePanel({ herd }: WidgetProps) {
+  const go = useContext(WebGo);
   const f = herd.lastFlight;
   const v = herd.vision;
   const flagged = herd.cows.filter((c) => LEVEL_RANK[c.level] >= 2).length;
   return (
     <section>
-      <div className="t-side-head" style={{ marginBottom: 8 }}>{v?.source ?? f.drone}</div>
+      <div className="section-head"><span className="t-side-head">{v?.source ?? f.drone}</span><button className="btn-open" onClick={() => go("Map")}>Open the map</button></div>
       <div className="panel-row"><span className="t-label">Last check</span><span>{v?.time ?? f.time}, {v ? `${v.used} seen by the model` : `${f.seen} of ${herd.herdSize} seen`}</span></div>
       <div className="panel-row"><span className="t-label">Flagged</span><span style={flagged ? { color: "var(--orange)" } : undefined}>{flagged ? `${flagged} ${flagged === 1 ? "cow" : "cows"}` : "None"}</span></div>
       <div className="panel-row"><span className="t-label">Battery</span><span>{f.battery}</span></div>

@@ -2,8 +2,9 @@
 // - GET  /api/people            list of people
 // - GET  /api/people/:id        that person's layout spec
 // - GET  /api/herd              current herd dataset
-// - GET  /api/stream?person=id  Server-Sent Events: pushes herd + layout on every change
+// - GET  /api/stream           Server-Sent Events: pushes herd + everyone's layouts on every change
 // - POST /api/observe           {"text":"214 is limping","by":"Wade"} files an observation
+// - POST /api/herd/replace      a whole herd (the sidebar uses this to switch datasets)
 // - POST /api/herd/patch        {"cowId":"214","level":"Severe"} changes a cow
 // - POST /api/vision          a vision-model run (see VISION.md); updates the herd and the layouts
 // Editing any file under data/ also pushes the change to every open screen.
@@ -18,7 +19,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data
 const PORT = Number(process.env.PORT || 4000);
 
 let herd = readJson("herd.json");
-const clients = new Set(); // { res, person }
+const clients = new Set(); // { res }
 
 function readJson(rel) {
   return JSON.parse(fs.readFileSync(path.join(root, rel), "utf8"));
@@ -42,9 +43,9 @@ function listPeople() {
     });
 }
 function send(c) {
-  const person = readPerson(c.person);
-  const layout = person && applyRules(person, herd, readJson("rules.json"));
-  c.res.write(`data: ${JSON.stringify({ herd, layout })}\n\n`);
+  const rules = readJson("rules.json");
+  const layouts = listPeople().map((p) => applyRules(readPerson(p.id), herd, rules));
+  c.res.write(`data: ${JSON.stringify({ herd, layouts })}\n\n`);
 }
 function broadcast() { for (const c of clients) send(c); }
 
@@ -96,9 +97,8 @@ const server = http.createServer(async (req, res) => {
   }
   if (p === "/api/herd") return json(res, 200, herd);
   if (p === "/api/stream") {
-    const person = url.searchParams.get("person") || "carrie";
     res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache", Connection: "keep-alive" });
-    const c = { res, person };
+    const c = { res };
     clients.add(c);
     send(c);
     req.on("close", () => clients.delete(c));
