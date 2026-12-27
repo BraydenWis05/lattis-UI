@@ -25,7 +25,7 @@ npm run simulate   # optional: fake live readings every 3s
 Open `http://localhost:5173`. Everyone's screens (Carrie, Dale, Dr. Ruiz, Wade) are on this one page and share one herd. `?person=dale` opens on a given person.
 
 ## The Controls sidebar
-- **Screen**: switch person and page. Each screen keeps its place while you look at another.
+- **Screen**: switch between the rancher web, rancher phone and vet web screens, and their pages. Each keeps its place while you look at another. To open one person instead, use `?person=wade`.
 - **Dataset**: pick a test herd, or add your own CSV or JSON (button, or drop the file on the sidebar). Added datasets are kept in that browser. "Undo edits" reloads the dataset; "Save a copy" keeps your edits.
 - **Showing on this page**: turn blocks on and off. Choices are kept per screen set, so Dale and Wade share them.
 - **Edit / Edit cows / Make something happen**: change the page's data, change cows, send a note, or run the fake vision model.

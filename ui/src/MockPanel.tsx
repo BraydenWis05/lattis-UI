@@ -17,6 +17,13 @@ const BLOCK_NAMES: Record<string, string> = {
   MightNeedCase: "Might need a case", OpenCases: "Open cases", ClosedLine: "Closed this week", PastureMap: "Pasture map",
   Layers: "Map layers", VistaLink: "Drone line", ReadingCards: "Cow readings", HerdTable: "Herd table", DronePanel: "Drone panel",
 };
+const screenOf = (l: Layout) => l.screenSet ?? l.id;
+/** One button per screen, not per person: people who share a screen set would only see the same thing twice. */
+function screensIn(layouts: Layout[]) {
+  const seen = new Map<string, { id: string; name: string; person: string }>();
+  for (const l of layouts) if (!seen.has(screenOf(l))) seen.set(screenOf(l), { id: screenOf(l), name: `${l.role === "vet" ? "Vet" : "Rancher"} ${l.surface}`, person: l.id });
+  return [...seen.values()];
+}
 export type Hidden = Record<string, string[]>;
 /** Choices belong to the screen, not the person: Dale and Wade share the rancher phone. */
 export const areaKey = (l: Layout, area: string) => `${l.screenSet ?? l.id}/${area}`;
@@ -41,6 +48,7 @@ export function MockPanel({ herd, layout, layouts, page, status, connected, hidd
   // Website pages reuse the data controls of the matching phone page.
   const cowPage = page.match(/cow-.+$/)?.[0];
   const dataPage = layout.surface === "phone" ? page : cowPage && page.startsWith("herd/") ? cowPage : page === "herd" ? "herd" : page === "map" ? "map" : page === "calendar" ? "coming" : `web-${layout.role}`;
+  const screens = screensIn(layouts);
   const [dropping, setDropping] = useState(false);
   const [message, setMessage] = useState<{ bad?: boolean; lines: string[] } | null>(null);
   const addFile = async (file?: File) => {
@@ -62,8 +70,8 @@ export function MockPanel({ herd, layout, layouts, page, status, connected, hidd
 
       <section>
         <h4>Screen</h4>
-        <div className="mock-person">
-          {layouts.map((p) => <button key={p.id} className={p.id === layout.id ? "on" : ""} aria-pressed={p.id === layout.id} onClick={() => onPerson(p.id)}>{p.name}<small>{p.role} {p.surface}</small></button>)}
+        <div className="mock-screens">
+          {screens.map((s) => <button key={s.id} className={s.id === screenOf(layout) ? "on" : ""} aria-pressed={s.id === screenOf(layout)} onClick={() => { if (s.id !== screenOf(layout)) onPerson(s.person); }}>{s.name}</button>)}
         </div>
         {layout.surface === "phone" && <div className="mock-pages">
           {NAV.map(([t, label]) => <button key={t} className={page === t ? "on" : ""} aria-pressed={page === t} onClick={() => onPage(t)}>{label}</button>)}

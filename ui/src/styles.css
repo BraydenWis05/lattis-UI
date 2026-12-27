@@ -398,11 +398,11 @@ body.has-mock .phone-stage, body.has-mock .proto-stage { padding-right: 372px; }
 .pc-row > button { background: none !important; padding: 2px !important; }
 .pc-check { display: flex; gap: 8px; align-items: center; font-size: 13px; }
 .mock input[type=number] { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 7px 10px; width: 100%; }
-.mock-person { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.mock .mock-person button { flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; }
-.mock-person small { font: 11px var(--font-mono); color: var(--grey-4); }
-.mock .mock-person button.on, .mock .mock-pages button.on { background: var(--brown); color: var(--white); }
-.mock-person button.on small { color: inherit; }
+.mock-screens { display: flex; gap: 2px; padding: 3px; background: var(--warm); border-radius: 12px; }
+.mock .mock-screens button { flex: 1; background: none; border-radius: 9px; padding: 8px 4px; white-space: nowrap; }
+.mock .mock-screens button.on { background: var(--brown); color: var(--white); }
+.mock .mock-pages button { background: none; border-radius: 0; padding: 6px 0; color: var(--grey-4); border-bottom: 2px solid transparent; }
+.mock .mock-pages button.on { color: var(--ink); border-bottom-color: var(--brown); }
 .mock-pages { display: flex; gap: 6px; } .mock-pages button { flex: 1; }
 .mock-head .live { display: flex; gap: 6px; align-items: center; font: 11px var(--font-mono); color: var(--grey-4); margin-left: auto; margin-right: 8px; }
 .mock-title { display: flex; justify-content: space-between; align-items: baseline; }
