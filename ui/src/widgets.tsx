@@ -20,7 +20,7 @@ function Greeting({ herd, layout }: WidgetProps) {
     <header>
       <div className="t-date" style={{ marginBottom: 12 }}>{date}</div>
       <h1 className="t-title">
-        {greetingWord()}, {layout.fullName}.{" "}
+        {greetingWord()}{layout.role === "all" ? "" : `, ${layout.fullName}`}.{" "}
         {needs > 0 ? <em>{needs} {noun} a look.</em> : <span>All quiet today.</span>}
       </h1>
     </header>
@@ -29,7 +29,7 @@ function Greeting({ herd, layout }: WidgetProps) {
 
 function AttentionList({ herd, layout, spec }: WidgetProps) {
   const items = herd.entries
-    .filter((e) => e.audience.includes(layout.role))
+    .filter((e) => layout.role === "all" || e.audience.includes(layout.role))
     .sort((a, b) => LEVEL_RANK[b.level] - LEVEL_RANK[a.level]);
   return (
     <section>
@@ -110,7 +110,7 @@ export function HerdTable({ herd }: Part) {
 function CaseList({ herd, layout, spec }: WidgetProps) {
   const go = useContext(WebGo);
   const cases = herd.cases
-    .filter((c) => layout.role === "vet" || c.ranch === herd.ranch)
+    .filter((c) => layout.role !== "rancher" || c.ranch === herd.ranch)
     .sort((a, b) => LEVEL_RANK[b.level] - LEVEL_RANK[a.level]);
   return (
     <section>

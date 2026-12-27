@@ -1,0 +1,10 @@
+{
+  "id": "phone",
+  "name": "Team",
+  "fullName": "Team",
+  "accountLine": "Everyone on this herd",
+  "screens": "rancher-phone",
+  "overrides": {
+    "role": "all"
+  }
+}

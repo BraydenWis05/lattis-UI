@@ -68,13 +68,13 @@ function CalendarPage({ herd, go }: P) {
 function CaseRows({ cases, go }: { cases: OpenCase[]; go: P["go"] }) {
   return <>{cases.map((c) => <button key={c.id} className="row w-row" onClick={() => go({ caseId: c.id, cow: c.cow, ranch: c.ranch })}><div className="row-text"><span className="t-kicker">{c.ranch.toUpperCase()} · COW {c.cow}</span><span className="t-list">{c.title}</span><span className="t-body">{c.note}</span></div><Status level={c.level} variant="dot" /></button>)}</>;
 }
-const visible = (herd: Herd, layout: Layout) => openCases(herd).filter((c) => (layout.role === "vet" ? c.withVet && herd.cases.some((x) => x.id === c.id) : c.ranch === herd.ranch));
+const visible = (herd: Herd, layout: Layout) => openCases(herd).filter((c) => layout.role === "all" || (layout.role === "vet" ? c.withVet && herd.cases.some((x) => x.id === c.id) : c.ranch === herd.ranch));
 
 function CasesPage({ herd, layout, go, ranch }: P & { ranch?: string }) {
   const [show, setShow] = useState("open");
   const vet = layout.role === "vet";
   const cases = visible(herd, layout).filter((c) => !ranch || c.ranch === ranch);
-  const closed = (herd.closed ?? []).filter((c) => (ranch ? c.ranch === ranch : vet || c.ranch === herd.ranch));
+  const closed = (herd.closed ?? []).filter((c) => (ranch ? c.ranch === ranch : layout.role !== "rancher" || c.ranch === herd.ranch));
   const list = show === "vet" ? cases.filter((c) => c.withVet) : show === "home" ? cases.filter((c) => !c.withVet) : show === "urgent" ? cases.filter((c) => c.level === "Severe") : cases;
   return <Page kicker={ranch ? "Ranchers" : vet ? "Cases" : "Care"} title={ranch ?? `${cases.length} open ${cases.length === 1 ? "case" : "cases"}.`} sub={vet ? "Only what ranchers have sent you." : "Dr. Ruiz only sees a case after you send it."}>
     <Filters value={show} onChange={setShow} options={[["open", "Open", cases.length], ...(vet ? [["urgent", "Urgent", cases.filter((c) => c.level === "Severe").length]] : [["vet", "With Dr. Ruiz", cases.filter((c) => c.withVet).length], ["home", "At home", cases.filter((c) => !c.withVet).length]]) as [string, string, number][], ["closed", "Closed", closed.length]]} />
@@ -87,13 +87,14 @@ function CasePage({ herd, layout, go, cow, ranch }: P & { cow: string; ranch: st
   const [text, setText] = useState(""); const [sent, setSent] = useState("");
   const c = visible(herd, layout).find((x) => x.ranch === ranch && sameCow(x.cow, cow));
   const animal = ranch === herd.ranch ? herd.cows.find((x) => sameCow(x.id, cow)) : undefined;
+  const canAnswer = layout.role !== "rancher" && herd.cases.some((x) => x.id === c?.id);
   if (!c) return <Page kicker={ranch} title={`Cow ${cow}.`} sub="This case is closed."><div className="w-bar"><Btn onClick={() => go("Cases")}>See open cases</Btn></div></Page>;
   return <Page kicker={`${ranch} · Cow ${c.cow}`} title={`${c.title}.`} sub={c.note}>
     <div className="w-bar"><Status level={c.level} variant="tint" label={LEVEL_WORD[c.level]} />
-      {layout.role === "rancher" && !c.withVet && <Btn filled icon="send" onClick={() => sendToVet(c.cow)}>Send to Dr. Ruiz</Btn>}
+      {layout.role !== "vet" && !c.withVet && <Btn filled icon="send" onClick={() => sendToVet(c.cow)}>Send to Dr. Ruiz</Btn>}
       {animal && <Btn icon="monitor_heart" onClick={() => go({ cow: animal.id })}>Open Cow {animal.id}</Btn>}
       <Btn icon="inventory_2" onClick={() => closeCase(c.cow, ranch)}>Close this case</Btn></div>
-    {layout.role === "vet" && <Block title="Write back"><form className="w-form" onSubmit={(e) => { e.preventDefault(); if (!text.trim()) return; vetReply(c.id, text.trim(), layout.name); setSent(text.trim()); setText(""); }}><input className="w-input" value={text} onChange={(e) => setText(e.target.value)} placeholder="Keep her penned, I’ll be out at 11:20 AM" aria-label="Write back to the rancher" /><button className="btn-filled">Send to {ranch}</button></form>{sent && <Nothing>Sent: “{sent}”</Nothing>}</Block>}
+    {canAnswer && <Block title={layout.role === "vet" ? "Write back" : "Dr. Ruiz’s answer"}><form className="w-form" onSubmit={(e) => { e.preventDefault(); if (!text.trim()) return; vetReply(c.id, text.trim(), layout.role === "vet" ? layout.name : "Dr. Ruiz"); setSent(text.trim()); setText(""); }}><input className="w-input" value={text} onChange={(e) => setText(e.target.value)} placeholder="Keep her penned, I’ll be out at 11:20 AM" aria-label="Write back to the rancher" /><button className="btn-filled">Send to {ranch}</button></form>{sent && <Nothing>Sent: “{sent}”</Nothing>}</Block>}
     {animal ? <ReadingCards herd={{ ...herd, cows: [animal] }} spec={{ type: "ReadingCards", cow: animal.id }} /> : <Nothing>No readings shared for this cow.</Nothing>}
   </Page>;
 }
@@ -103,7 +104,7 @@ function CowPage({ herd, layout, go, id }: P & { id: string }) {
   const c = herd.cows.find((x) => sameCow(x.id, id));
   const due = herd.calving.due.find((d) => sameCow(d.cow, id));
   const kase = visible(herd, layout).find((x) => x.ranch === herd.ranch && sameCow(x.cow, id));
-  const rancher = layout.role === "rancher";
+  const rancher = layout.role !== "vet";
   if (!c) return <Page kicker="Herd" title={`Cow ${id}.`} sub={due ? `Due to calve ${due.day}. Nothing else needs you.` : "No readings on file for her yet."} />;
   const flagged = LEVEL_RANK[c.level] >= 2;
   return <Page kicker={`Herd · ${c.pasture}`} title={`Cow ${c.id}.`} sub={[c.headline ?? c.issue, c.detail, due && `Due to calve ${due.day}`].filter(Boolean).join(" · ") || "Nothing out of the ordinary."}>
@@ -127,7 +128,7 @@ function EntryPage({ herd, layout, go, id }: P & { id: string }) {
   return <Page kicker={`${e.kicker}${e.time ? ` · ${e.time}` : ""}`} title={/[.?!]$/.test(e.title) ? e.title : `${e.title}.`} sub={e.sub}>
     <div className="w-bar"><Status level={e.level} variant="tint" label={open ? e.statusText : "Checked"} />
       {cow && <Btn filled={!!open} onClick={() => go({ cow })}>Open Cow {cow}</Btn>}
-      {open && layout.role === "rancher" && <Btn icon="check" onClick={() => { checkEntry(e.id); go("back"); }}>Mark as checked</Btn>}</div>
+      {open && layout.role !== "vet" && <Btn icon="check" onClick={() => { checkEntry(e.id); go("back"); }}>Mark as checked</Btn>}</div>
   </Page>;
 }
 
@@ -144,7 +145,7 @@ function TreatmentsPage({ herd, go }: P) {
 }
 
 function RecordsPage({ herd, layout, go }: P) {
-  const mine = (e: Entry) => e.audience.includes(layout.role);
+  const mine = (e: Entry) => layout.role === "all" || e.audience.includes(layout.role);
   const open = herd.entries.filter(mine), done = (herd.checked ?? []).filter(mine);
   return <Page kicker="Records" title={open.length ? `${open.length} to check.` : "All checked."} sub="What hands, Vista and the vet have sent in.">
     <Block title="To check" right={open.length}>{open.map((e) => <ListRow key={e.id} e={e} />)}{!open.length && <Nothing>Nothing waiting.</Nothing>}</Block>
@@ -194,11 +195,11 @@ export function WebApp({ herd, layout, jump, onPage }: { herd: Herd; layout: Lay
   const top = stack[stack.length - 1]; const path = pathOf(top);
   const go = (d: WebDest) => setStack((s) => (d === "back" ? (s.length > 1 ? s.slice(0, -1) : ["Today"]) : typeof d === "string" ? [d] : [...s, d]));
   useEffect(() => { onPage(path); main.current?.closest(".browser-body")?.scrollTo(0, 0); }, [path]);
-  useEffect(() => { if (jump) go(jump.to); }, [jump]);
+  useEffect(() => { if (jump) { const cow = jump.to.match(/^cow-(.+)/)?.[1]; if (cow) setStack(["Herd", { cow }]); else go(jump.to); } }, [jump]);
   const p = { herd, layout, go };
   const base = stack[0] as string;
   const today = top === "Today";
-  const cases = visible(herd, layout).length, records = herd.entries.filter((e) => e.audience.includes(layout.role)).length;
+  const cases = visible(herd, layout).length, records = herd.entries.filter((e) => layout.role === "all" || e.audience.includes(layout.role)).length;
   const page = typeof top !== "string" ? ("caseId" in top ? <CasePage key={path} {...p} cow={top.cow} ranch={top.ranch} /> : "cow" in top ? <CowPage key={path} {...p} id={top.cow} /> : "entry" in top ? <EntryPage {...p} id={top.entry} /> : <CasesPage key={top.ranch} {...p} ranch={top.ranch} />)
     : top === "Herd" ? <HerdPage {...p} /> : top === "Map" ? <MapPage {...p} /> : top === "Calendar" ? <CalendarPage key={herd.asOf.date} {...p} /> : top === "Cases" ? <CasesPage key="cases" {...p} /> : top === "Treatments" ? <TreatmentsPage {...p} />
     : top === "Records" ? <RecordsPage {...p} /> : top === "Reports" ? <ReportsPage {...p} /> : top === "Ranchers" ? <RanchersPage {...p} /> : top === "Settings" ? <SettingsPage {...p} /> : <RenderWidgets specs={layout.main} herd={herd} layout={layout} />;

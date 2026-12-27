@@ -1,0 +1,10 @@
+{
+  "id": "desktop",
+  "name": "Team",
+  "fullName": "Team",
+  "accountLine": "Everyone on this herd",
+  "screens": "lattis-web",
+  "overrides": {
+    "role": "all"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "lattis-web",
+  "role": "all",
+  "surface": "web",
+  "nav": "all",
+  "main": [
+    {
+      "type": "Greeting"
+    },
+    {
+      "type": "AttentionList",
+      "title": "Needs you"
+    },
+    {
+      "type": "ReadingCards",
+      "cow": "214"
+    },
+    {
+      "type": "HerdTable"
+    }
+  ],
+  "rail": [
+    {
+      "type": "DronePanel"
+    },
+    {
+      "type": "CaseList",
+      "title": "Open cases"
+    }
+  ]
+}

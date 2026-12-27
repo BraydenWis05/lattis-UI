@@ -67,10 +67,15 @@ export function ListRow({ e, compact }: { e: Entry; compact?: boolean }) {
   );
 }
 
-const NAV: Record<"rancher" | "vet", { group: string; items: { icon: string; label: string; isNew?: boolean }[] }[]> = {
+const NAV: Record<"rancher" | "vet" | "all", { group: string; items: { icon: string; label: string; isNew?: boolean }[] }[]> = {
   rancher: [
     { group: "MAIN", items: [{ icon: "today", label: "Today" }, { icon: "herd", label: "Herd" }, { icon: "map", label: "Map" }, { icon: "calendar_month", label: "Calendar" }] },
     { group: "CARE", items: [{ icon: "stethoscope", label: "Cases" }, { icon: "vaccines", label: "Treatments" }] },
+    { group: "RECORDS", items: [{ icon: "description", label: "Records", isNew: true }, { icon: "summarize", label: "Reports" }] },
+  ],
+  all: [
+    { group: "MAIN", items: [{ icon: "today", label: "Today" }, { icon: "herd", label: "Herd" }, { icon: "map", label: "Map" }, { icon: "calendar_month", label: "Calendar" }] },
+    { group: "CARE", items: [{ icon: "stethoscope", label: "Cases" }, { icon: "vaccines", label: "Treatments" }, { icon: "groups", label: "Ranchers" }] },
     { group: "RECORDS", items: [{ icon: "description", label: "Records", isNew: true }, { icon: "summarize", label: "Reports" }] },
   ],
   vet: [
@@ -79,10 +84,11 @@ const NAV: Record<"rancher" | "vet", { group: string; items: { icon: string; lab
   ],
 };
 
-export const webPages = (l: Layout) => NAV[l.nav === "vet" ? "vet" : "rancher"].flatMap((g) => g.items.map((i) => i.label));
+const navOf = (l: Layout) => NAV[l.nav === "phone" ? "all" : l.nav];
+export const webPages = (l: Layout) => navOf(l).flatMap((g) => g.items.map((i) => i.label));
 
 export function Sidebar({ layout, active, onGo, counts }: { layout: Layout; active: string; onGo: (d: WebDest) => void; counts: Record<string, string> }) {
-  const groups = NAV[layout.nav === "vet" ? "vet" : "rancher"];
+  const groups = navOf(layout);
   return (
     <nav className="sidebar">
       <button className="wordmark w-plain" onClick={() => onGo("Today")}><img src="./assets/logo-mark.svg" width={15.61} height={15.61} alt="" />Lattis</button>

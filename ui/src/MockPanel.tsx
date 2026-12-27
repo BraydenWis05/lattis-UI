@@ -17,13 +17,6 @@ const BLOCK_NAMES: Record<string, string> = {
   MightNeedCase: "Might need a case", OpenCases: "Open cases", ClosedLine: "Closed this week", PastureMap: "Pasture map",
   Layers: "Map layers", VistaLink: "Drone line", ReadingCards: "Cow readings", HerdTable: "Herd table", DronePanel: "Drone panel",
 };
-const screenOf = (l: Layout) => l.screenSet ?? l.id;
-/** One button per screen, not per person: people who share a screen set would only see the same thing twice. */
-function screensIn(layouts: Layout[]) {
-  const seen = new Map<string, { id: string; name: string; person: string }>();
-  for (const l of layouts) if (!seen.has(screenOf(l))) seen.set(screenOf(l), { id: screenOf(l), name: `${l.role === "vet" ? "Vet" : "Rancher"} ${l.surface}`, person: l.id });
-  return [...seen.values()];
-}
 export type Hidden = Record<string, string[]>;
 /** Choices belong to the screen, not the person: Dale and Wade share the rancher phone. */
 export const areaKey = (l: Layout, area: string) => `${l.screenSet ?? l.id}/${area}`;
@@ -39,16 +32,15 @@ function Fold({ title, children }: { title: string; children: ReactNode }) {
 }
 
 interface PanelProps {
-  herd: Herd; layout: Layout; layouts: Layout[]; page: string; status: string; connected: boolean;
+  herd: Herd; layout: Layout; page: string; status: string; connected: boolean;
   hidden: Hidden; setHidden: (h: Hidden) => void;
-  onPerson: (id: string) => void; onPage: (to: string) => void; onClose: () => void;
+  onDevice: (id: "desktop" | "phone") => void; onPage: (to: string) => void; onClose: () => void;
 }
 
-export function MockPanel({ herd, layout, layouts, page, status, connected, hidden, setHidden, onPerson, onPage, onClose }: PanelProps) {
+export function MockPanel({ herd, layout, page, status, connected, hidden, setHidden, onDevice, onPage, onClose }: PanelProps) {
   // Website pages reuse the data controls of the matching phone page.
   const cowPage = page.match(/cow-.+$/)?.[0];
-  const dataPage = layout.surface === "phone" ? page : cowPage && page.startsWith("herd/") ? cowPage : page === "herd" ? "herd" : page === "map" ? "map" : page === "calendar" ? "coming" : `web-${layout.role}`;
-  const screens = screensIn(layouts);
+  const dataPage = layout.surface === "phone" ? page : cowPage && page.startsWith("herd/") ? cowPage : page === "herd" ? "herd" : page === "map" ? "map" : page === "calendar" ? "coming" : `web-${layout.role === "vet" ? "vet" : "rancher"}`;
   const [dropping, setDropping] = useState(false);
   const [message, setMessage] = useState<{ bad?: boolean; lines: string[] } | null>(null);
   const addFile = async (file?: File) => {
@@ -69,9 +61,9 @@ export function MockPanel({ herd, layout, layouts, page, status, connected, hidd
       <div className="mock-head"><b>Controls</b><span className="live"><span className={`live-dot ${connected ? "" : "off"}`} />{status}</span><button onClick={onClose} aria-label="Collapse" title="Collapse"><span className="icon">keyboard_double_arrow_right</span></button></div>
 
       <section>
-        <h4>Screen</h4>
+        <h4>View on</h4>
         <div className="mock-screens">
-          {screens.map((s) => <button key={s.id} className={s.id === screenOf(layout) ? "on" : ""} aria-pressed={s.id === screenOf(layout)} onClick={() => { if (s.id !== screenOf(layout)) onPerson(s.person); }}>{s.name}</button>)}
+{([["desktop", "Desktop", "web"], ["phone", "Phone", "phone"]] as const).map(([id, label, surface]) => <button key={id} className={layout.surface === surface ? "on" : ""} aria-pressed={layout.surface === surface} onClick={() => onDevice(id)}>{label}</button>)}
         </div>
         {layout.surface === "phone" && <div className="mock-pages">
           {NAV.map(([t, label]) => <button key={t} className={page === t ? "on" : ""} aria-pressed={page === t} onClick={() => onPage(t)}>{label}</button>)}
