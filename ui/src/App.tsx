@@ -23,9 +23,9 @@ function matching(page: string, to: "desktop" | "phone"): string | undefined {
   return to === "desktop" ? pairs.find(([p]) => p === page)?.[1] : pairs.find(([, w]) => w.toLowerCase() === page.split("/")[0])?.[0];
 }
 
-/** One product on one page: the sidebar switches it between desktop and phone. ?person=<id> still opens one person's older screens. */
+/** The rancher's product on one page: the sidebar switches between the desktop and the phone app. ?person=<id> opens one person's screens, such as the vet's. */
 export default function App() {
-  const [person, setPerson] = useState(() => { const q = new URLSearchParams(location.search); return q.get("person") ?? q.get("view") ?? (innerWidth <= 800 ? "phone" : "desktop"); });
+  const [person, setPerson] = useState(() => { const q = new URLSearchParams(location.search); const view = q.get("view"); return q.get("person") ?? (view === "app" ? "phone" : view) ?? (innerWidth <= 800 ? "phone" : "desktop"); });
   const [pages, setPages] = useState<Record<string, string>>({});
   const [jump, setJump] = useState<Record<string, { to: string }>>({});
   const [hidden, setHiddenRaw] = useState(readHidden);
@@ -48,7 +48,7 @@ export default function App() {
   const webFit = Math.min(1, (vw - 48 - side) / 1440, (innerHeight - 48) / 940);
 
   const product = person === "desktop" || person === "phone";
-  useEffect(() => { const q = new URLSearchParams(location.search); q.delete(product ? "person" : "view"); q.set(product ? "view" : "person", person); history.replaceState(null, "", `${location.pathname}?${q}`); }, [person]);
+  useEffect(() => { const q = new URLSearchParams(location.search); q.delete(product ? "person" : "view"); q.set(product ? "view" : "person", person === "phone" ? "app" : person); history.replaceState(null, "", `${location.pathname}?${q}`); }, [person]);
 
   const layout = layouts.find((l) => l.id === person) ?? layouts.find((l) => l.id === "desktop") ?? layouts[0];
   if (!herd || !layout) return <div className="main t-body">Connecting to Lattis data… (is <code>npm run server</code> running?)</div>;
@@ -88,7 +88,7 @@ function Screen({ herd, layout, fit, framed, jump, page, onScreen }: { herd: Her
     return (
       <div className="proto-stage">
         <div className="browser" style={{ ["--fit" as string]: fit }}>
-          <div className="browser-bar"><i /><i /><i /><span>lattis.app/{layout.role === "all" ? "" : layout.role === "vet" ? "vet/" : "ranch/"}{page}</span></div>
+          <div className="browser-bar"><i /><i /><i /><span>lattis.app/{layout.role === "vet" ? "vet/" : "ranch/"}{page}</span></div>
           <div className="browser-body">{web}</div>
         </div>
       </div>

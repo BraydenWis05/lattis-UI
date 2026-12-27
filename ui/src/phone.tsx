@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ComponentT
 import type { Cow, FeedItem, Herd, Layout, WidgetSpec } from "./types";
 import { Icon, LEVEL_RANK } from "./components";
 import { observe } from "./useLive";
-import { askHand, closeCase, cowInTag, dismissFeed, dismissSuggestion, isWithVet, markFine, monthOf, openCase, sameCow, sendToVet, toggleLayer, vetReply } from "./actions";
+import { askHand, closeCase, cowInTag, dismissFeed, dismissSuggestion, isWithVet, markFine, monthOf, openCase, sameCow, sendToVet, toggleLayer } from "./actions";
 
 export type Tab = "today" | "herd" | "vet" | "map";
 export type Dest = Tab | { cow: string } | { item: FeedItem } | { page: "coming" };
@@ -49,7 +49,7 @@ function PhoneHeader({ herd, layout, spec, go }: P) {
   const pastures = herd.pastures.map((p) => `${p.name} ${p.count}`).join(" · ");
   const worst = worstCow(herd);
   const map: Record<string, [string, string, string | undefined, string]> = {
-    today: [herd.asOf.date, layout.role === "all" ? "Morning." : `Morning, ${layout.name}.`, look, herd.asOf.update],
+    today: [herd.asOf.date, !layout.fullName ? "Morning." : `Morning, ${layout.name}.`, look, herd.asOf.update],
     herd: ["Herd", `${herd.herdSize.toLocaleString("en-US")} head.`, n ? `${n} ${n === 1 ? "needs" : "need"} a look.` : undefined, `${pastures} · ${herd.asOf.update}`],
     vet: ["Care", "Cases.", n ? `${n} ${n === 1 ? "needs" : "need"} you right now.` : undefined, vetSummary(herd)],
     map: ["Map", `All ${herd.herdSize.toLocaleString("en-US")} in ${herd.pastures.length === 1 ? "one pasture" : `${["", "one", "two", "three", "four", "five"][herd.pastures.length] ?? herd.pastures.length} pastures`}.`, worst ? `Cow ${worst.id} is in the ${worst.pasture.replace(/ pasture$/i, "")}.` : undefined, `${lastPass(herd)} · ${pastures}`],
@@ -446,7 +446,7 @@ function CowPage({ herd, id, go }: { herd: Herd; id: string; go: (d: Dest) => vo
   );
 }
 
-function ItemPage({ f, herd, all, go }: { f: FeedItem; herd: Herd; all: boolean; go: (d: Dest) => void }) {
+function ItemPage({ f, herd, go }: { f: FeedItem; herd: Herd; go: (d: Dest) => void }) {
   const vetCase = herd.cases.find((c) => c.ranch === herd.ranch && sameCow(c.cow, f.cow ?? cowInTag(f.tag)));
   const back = useContext(BackCtx);
   const cow = f.cow ?? cowInTag(f.tag);
@@ -462,7 +462,6 @@ function ItemPage({ f, herd, all, go }: { f: FeedItem; herd: Herd; all: boolean;
       {f.thumb && <div className="ph-photo ph-media"><img src={f.thumb} alt="" /></div>}
       <div className="ph-actions">
         {kase && (sent ? <p className="ph-row-sub">With Dr. Ruiz{vetCase ? ` · ${vetCase.next}` : ""}</p> : <button className="ph-btn-filled" onClick={() => sendToVet(cow!)}><Icon name="send" size={18} />Send to Dr. Ruiz</button>)}
-        {all && kase && sent && vetCase && <button className="ph-btn-filled" onClick={() => { const t = prompt("What does Dr. Ruiz say?")?.trim(); if (t) vetReply(vetCase.id, t, "Dr. Ruiz"); }}><Icon name="stethoscope" size={18} />Add Dr. Ruiz’s answer</button>}
         {cow && !f.id.startsWith("video-") && <button className="ph-btn-soft" onClick={() => go({ cow })}>Open Cow {cow}</button>}
         {kase ? <button className="ph-btn-soft" onClick={() => { closeCase(cow!, herd.ranch); go("vet"); }}><Icon name="inventory_2" size={18} />Close this case</button>
           : inFeed ? <button className="ph-btn-soft" onClick={() => { dismissFeed(f.id); go("today"); }}><Icon name="check" size={18} />Got it</button>
@@ -529,7 +528,7 @@ export function PhoneApp({ herd, layout, onScreen, jump }: { herd: Herd; layout:
             const W = phoneRegistry[s.type];
             return W ? <W key={`${tab}-${s.type}-${i}`} herd={herd} layout={layout} spec={s} go={go} /> : null;
           }) : "cow" in top ? <CowPage herd={herd} id={top.cow} go={go} />
-            : "item" in top ? <ItemPage f={top.item} herd={herd} all={layout.role === "all"} go={go} /> : <ComingPage herd={herd} go={go} />}
+            : "item" in top ? <ItemPage f={top.item} herd={herd} go={go} /> : <ComingPage herd={herd} go={go} />}
         </div>
       </div>
       <div className="ph-backdrop" />

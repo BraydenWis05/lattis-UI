@@ -61,9 +61,9 @@ export function MockPanel({ herd, layout, page, status, connected, hidden, setHi
       <div className="mock-head"><b>Controls</b><span className="live"><span className={`live-dot ${connected ? "" : "off"}`} />{status}</span><button onClick={onClose} aria-label="Collapse" title="Collapse"><span className="icon">keyboard_double_arrow_right</span></button></div>
 
       <section>
-        <h4>View on</h4>
+        <h4>Screen</h4>
         <div className="mock-screens">
-{([["desktop", "Desktop", "web"], ["phone", "Phone", "phone"]] as const).map(([id, label, surface]) => <button key={id} className={layout.surface === surface ? "on" : ""} aria-pressed={layout.surface === surface} onClick={() => onDevice(id)}>{label}</button>)}
+{([["desktop", "Desktop", "web"], ["phone", "App", "phone"]] as const).map(([id, label, surface]) => <button key={id} className={layout.surface === surface ? "on" : ""} aria-pressed={layout.surface === surface} onClick={() => onDevice(id)}>{label}</button>)}
         </div>
         {layout.surface === "phone" && <div className="mock-pages">
           {NAV.map(([t, label]) => <button key={t} className={page === t ? "on" : ""} aria-pressed={page === t} onClick={() => onPage(t)}>{label}</button>)}

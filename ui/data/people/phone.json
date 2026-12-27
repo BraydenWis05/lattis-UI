@@ -1,10 +1,7 @@
 {
   "id": "phone",
-  "name": "Team",
-  "fullName": "Team",
-  "accountLine": "Everyone on this herd",
-  "screens": "rancher-phone",
-  "overrides": {
-    "role": "all"
-  }
+  "name": "Rancher",
+  "fullName": "",
+  "accountLine": "Kessler Ranch",
+  "screens": "rancher-phone"
 }

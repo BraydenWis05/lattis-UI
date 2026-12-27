@@ -56,11 +56,10 @@ export interface WidgetSpec { type: string; [prop: string]: unknown }
 /** A screen set (data/screens) merged with a person (data/people). */
 export interface Layout {
   id: string; screenSet?: string; name: string; fullName: string;
-  /** "all" is the one product everybody uses; the others are the older single-role screens. */
-  role: "rancher" | "vet" | "all";
+  role: "rancher" | "vet";
   surface: "web" | "phone";
   accountLine: string;
-  nav: "rancher" | "vet" | "phone" | "all";
+  nav: "rancher" | "vet" | "phone";
   main: WidgetSpec[];
   rail: WidgetSpec[];
   /** Phone only: widgets per bottom tab. */

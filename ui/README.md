@@ -22,17 +22,17 @@ npm run dev        # data server on :4000 + web on :5173
 npm run simulate   # optional: fake live readings every 3s
 ```
 
-Open `http://localhost:5173`. Lattis is one product for everyone, shown on desktop or phone. Ranchers and the vet use the same menu and the same herd.
+Open `http://localhost:5173`. It shows the rancher's Lattis two ways: the desktop site and the phone app, sharing one herd.
 
 ## The Controls sidebar
-- **View on**: switch between Desktop and Phone. You stay on the same page (Herd to Herd, Cow 214 to Cow 214). `?view=phone` opens the phone. The older single-role screens still open with `?person=carrie`, `dale`, `wade` or `dr-ruiz`.
+- **Screen**: switch between Desktop and App (the phone). You stay on the same page (Herd to Herd, Cow 214 to Cow 214). `?view=app` opens the app. The vet's screens open with `?person=dr-ruiz`, and one rancher's with `carrie`, `dale` or `wade`.
 - **Dataset**: pick a test herd, or add your own CSV or JSON (button, or drop the file on the sidebar). Added datasets are kept in that browser. "Undo edits" reloads the dataset; "Save a copy" keeps your edits.
 - **Showing on this page**: turn blocks on and off. Choices are kept per screen set, so Dale and Wade share them.
 - **Edit / Edit cows / Make something happen**: change the page's data, change cows, send a note, or run the fake vision model.
 
 CSV columns: `cow` (required), `pasture`, `status` (Normal, Watch, Needs a look, Urgent), `issue`, `movement` (% of her normal), `temp`, `normal temp`, `due`, `sent to vet`. Anything not in the file is worked out from the cows or left empty.
 
-Buttons in the app change the shared herd (`src/actions.ts`), so a case sent on the desktop shows up on the phone, and so does Dr. Ruiz's answer.
+Buttons in the app change the shared herd (`src/actions.ts`), so a case sent on the desktop shows up in the app and on the vet's screen.
 
 ## Design rules
 `DESIGN_RULES.md` lists the rules (R1–R22) every screen follows; `npm run check:rules` checks the ones that can be tested automatically.
