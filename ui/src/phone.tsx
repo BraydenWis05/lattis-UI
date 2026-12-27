@@ -49,7 +49,7 @@ function PhoneHeader({ herd, layout, spec, go }: P) {
   const pastures = herd.pastures.map((p) => `${p.name} ${p.count}`).join(" · ");
   const worst = worstCow(herd);
   const map: Record<string, [string, string, string | undefined, string]> = {
-    today: [herd.asOf.date, `Morning, ${layout.name}.`, look, herd.asOf.update],
+    today: [herd.asOf.date, !layout.fullName ? "Morning." : `Morning, ${layout.name}.`, look, herd.asOf.update],
     herd: ["Herd", `${herd.herdSize.toLocaleString("en-US")} head.`, n ? `${n} ${n === 1 ? "needs" : "need"} a look.` : undefined, `${pastures} · ${herd.asOf.update}`],
     vet: ["Care", "Cases.", n ? `${n} ${n === 1 ? "needs" : "need"} you right now.` : undefined, vetSummary(herd)],
     map: ["Map", `All ${herd.herdSize.toLocaleString("en-US")} in ${herd.pastures.length === 1 ? "one pasture" : `${["", "one", "two", "three", "four", "five"][herd.pastures.length] ?? herd.pastures.length} pastures`}.`, worst ? `Cow ${worst.id} is in the ${worst.pasture.replace(/ pasture$/i, "")}.` : undefined, `${lastPass(herd)} · ${pastures}`],
@@ -447,6 +447,7 @@ function CowPage({ herd, id, go }: { herd: Herd; id: string; go: (d: Dest) => vo
 }
 
 function ItemPage({ f, herd, go }: { f: FeedItem; herd: Herd; go: (d: Dest) => void }) {
+  const vetCase = herd.cases.find((c) => c.ranch === herd.ranch && sameCow(c.cow, f.cow ?? cowInTag(f.tag)));
   const back = useContext(BackCtx);
   const cow = f.cow ?? cowInTag(f.tag);
   const kase = f.kind === "case" && !!cow;
@@ -460,7 +461,7 @@ function ItemPage({ f, herd, go }: { f: FeedItem; herd: Herd; go: (d: Dest) => v
         <p className="ph-sub"><span style={{ color: TAG_COLOR[f.statusColor] ?? "var(--grey-4)" }}>{f.status}</span>{f.status && f.sub ? " · " : ""}{f.sub}</p></div>
       {f.thumb && <div className="ph-photo ph-media"><img src={f.thumb} alt="" /></div>}
       <div className="ph-actions">
-        {kase && (sent ? <p className="ph-row-sub">With Dr. Ruiz</p> : <button className="ph-btn-filled" onClick={() => sendToVet(cow!)}><Icon name="send" size={18} />Send to Dr. Ruiz</button>)}
+        {kase && (sent ? <p className="ph-row-sub">With Dr. Ruiz{vetCase ? ` · ${vetCase.next}` : ""}</p> : <button className="ph-btn-filled" onClick={() => sendToVet(cow!)}><Icon name="send" size={18} />Send to Dr. Ruiz</button>)}
         {cow && !f.id.startsWith("video-") && <button className="ph-btn-soft" onClick={() => go({ cow })}>Open Cow {cow}</button>}
         {kase ? <button className="ph-btn-soft" onClick={() => { closeCase(cow!, herd.ranch); go("vet"); }}><Icon name="inventory_2" size={18} />Close this case</button>
           : inFeed ? <button className="ph-btn-soft" onClick={() => { dismissFeed(f.id); go("today"); }}><Icon name="check" size={18} />Got it</button>
@@ -500,7 +501,7 @@ function ComingPage({ herd, go }: { herd: Herd; go: (d: Dest) => void }) {
 }
 
 /** `jump` lets the sidebar change tabs; a new object each time, so asking for the same tab again still goes there. */
-export function PhoneApp({ herd, layout, onScreen, jump }: { herd: Herd; layout: Layout; onScreen?: (s: string) => void; jump?: { to: Tab } }) {
+export function PhoneApp({ herd, layout, onScreen, jump }: { herd: Herd; layout: Layout; onScreen?: (s: string) => void; jump?: { to: string } }) {
   const scroller = useRef<HTMLDivElement>(null);
   const [tab, setTab] = useState<Tab>("today");
   const [stack, setStack] = useState<Exclude<Dest, Tab>[]>([]);
@@ -514,7 +515,7 @@ export function PhoneApp({ herd, layout, onScreen, jump }: { herd: Herd; layout:
   const specs = layout.tabs?.[tab] ?? layout.main;
   const screen = !top ? tab : "cow" in top ? `cow-${top.cow}` : "item" in top ? `item-${top.item.id}` : top.page;
   useEffect(() => { onScreen?.(screen); }, [screen]);
-  useEffect(() => { if (jump) go(jump.to); }, [jump]);
+  useEffect(() => { if (jump) { const cow = jump.to.match(/^cow-(.+)/)?.[1]; setTab(cow ? "herd" : jump.to === "coming" ? "today" : (jump.to as Tab)); setStack(cow ? [{ cow }] : jump.to === "coming" ? [{ page: "coming" }] : []); } }, [jump]);
   return (
     <Go.Provider value={go}><BackCtx.Provider value={back}><Who.Provider value={layout.name}>
     {/* With the tabs block turned off nobody could change the filter back, so it counts as All. */}

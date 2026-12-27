@@ -1,11 +1,12 @@
 // The one sidebar that runs the prototype: which screen, which data, what shows on it, and what happens next.
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { fakeRun, nextClock } from "../shared/simulate.js";
 import type { Herd, Layout, Level, WidgetSpec } from "./types";
+import { Choice } from "./Choice";
 import { PageControls, pageName } from "./PageControls";
 import { TEMPLATE, readDataset } from "./datasets";
 import { NAV, worthKnowing, type Tab } from "./phone";
-import { webPages } from "./components";
+import { Icon, webPages } from "./components";
 import { bundledPeople, datasetNames, myDatasetNames, observe, patchCow, removeMine, saveMine, sendVision, showDataset, showHerd, updateHerd, visionLabels } from "./useLive";
 import visionRuns from "../data/vision-samples/runs.json";
 
@@ -27,24 +28,27 @@ function download(name: string, text: string, type: string) {
   a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-function Fold({ title, children }: { title: string; children: ReactNode }) {
-  return <details><summary>{title}</summary><section>{children}</section></details>;
-}
+const TABS = [["view", "tune", "View"], ["data", "database", "Data"], ["cows", "herd", "Cows"], ["events", "bolt", "Events"]] as const;
+type PanelTab = (typeof TABS)[number][0];
 
 interface PanelProps {
-  herd: Herd; layout: Layout; layouts: Layout[]; page: string; status: string; connected: boolean;
+  herd: Herd; layout: Layout; page: string; status: string; connected: boolean;
   hidden: Hidden; setHidden: (h: Hidden) => void;
-  onPerson: (id: string) => void; onPage: (to: string) => void; onClose: () => void;
+  onDevice: (id: "desktop" | "phone") => void; onPage: (to: string) => void; onClose: () => void;
 }
 
-export function MockPanel({ herd, layout, layouts, page, status, connected, hidden, setHidden, onPerson, onPage, onClose }: PanelProps) {
+export function MockPanel({ herd, layout, page, status, connected, hidden, setHidden, onDevice, onPage, onClose }: PanelProps) {
   // Website pages reuse the data controls of the matching phone page.
   const cowPage = page.match(/cow-.+$/)?.[0];
-  const dataPage = layout.surface === "phone" ? page : cowPage && page.startsWith("herd/") ? cowPage : page === "herd" ? "herd" : page === "map" ? "map" : page === "calendar" ? "coming" : `web-${layout.role}`;
+  const dataPage = layout.surface === "phone" ? page : cowPage && page.startsWith("herd/") ? cowPage : page === "herd" ? "herd" : page === "map" ? "map" : page === "calendar" ? "coming" : `web-${layout.role === "vet" ? "vet" : "rancher"}`;
+  const [tab, setTabRaw] = useState<PanelTab>(() => TABS.find(([t]) => t === localStorage.getItem("lattis-panel-tab"))?.[0] ?? "view");
+  const setTab = (t: PanelTab) => { localStorage.setItem("lattis-panel-tab", t); setTabRaw(t); };
+  const web = [...webPages(layout), "Settings"];
   const [dropping, setDropping] = useState(false);
   const [message, setMessage] = useState<{ bad?: boolean; lines: string[] } | null>(null);
   const addFile = async (file?: File) => {
     if (!file) return;
+    setTab("data");
     try {
       const { name, herd: next, notes } = readDataset(file.name, await file.text());
       if (myDatasetNames().includes(name) && !confirm(`Replace your dataset "${name}"?`)) return;
@@ -62,23 +66,26 @@ export function MockPanel({ herd, layout, layouts, page, status, connected, hidd
 
       <section>
         <h4>Screen</h4>
-        <div className="mock-person">
-          {layouts.map((p) => <button key={p.id} className={p.id === layout.id ? "on" : ""} aria-pressed={p.id === layout.id} onClick={() => onPerson(p.id)}>{p.name}<small>{p.role} {p.surface}</small></button>)}
+        <div className="mock-screens">
+          {([["desktop", "Desktop", "web"], ["phone", "App", "phone"]] as const).map(([id, label, surface]) => <button key={id} className={layout.surface === surface ? "on" : ""} aria-pressed={layout.surface === surface} onClick={() => onDevice(id)}>{label}</button>)}
         </div>
-        {layout.surface === "phone" && <div className="mock-pages">
-          {NAV.map(([t, label]) => <button key={t} className={page === t ? "on" : ""} aria-pressed={page === t} onClick={() => onPage(t)}>{label}</button>)}
-        </div>}
-        {layout.surface === "web" && <select value={webPages(layout).find((w) => page.split("/")[0] === w.toLowerCase()) ?? "Settings"} onChange={(e) => onPage(e.target.value)} aria-label="Page">
-          {[...webPages(layout), "Settings"].map((w) => <option key={w}>{w}</option>)}
-        </select>}
+        <h4>Page</h4>
+        {layout.surface === "phone"
+          ? <Choice label="Page" value={page} options={NAV.map(([t, label]) => [t, label])} onChange={onPage} />
+          : <Choice label="Page" layout="wrap" value={web.find((w) => page.split("/")[0] === w.toLowerCase()) ?? ""} options={web} onChange={onPage} />}
       </section>
 
-      <DatasetPicker herd={herd} message={message} setMessage={setMessage} addFile={addFile} />
-      <Blocks herd={herd} layout={layout} page={page} hidden={hidden} setHidden={setHidden} />
-
-      <Fold title={`Edit ${pageName(page)}`}><PageControls herd={herd} page={dataPage} /></Fold>
-      <Fold title="Edit cows"><Cows herd={herd} /></Fold>
-      <Fold title="Make something happen"><Happen key={herd.dataset ?? ""} herd={herd} layout={layout} /></Fold>
+      <div className="mock-tabs" role="tablist">
+        {TABS.map(([t, icon, label]) => <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>{icon === "herd" ? <img src="./assets/web-nav-herd.svg" width={20} height={20} alt="" /> : <Icon name={icon} size={20} />}{label}</button>)}
+      </div>
+      {/* All four stay mounted, so an Auto run keeps going while you look at another tab. */}
+      <div role="tabpanel" hidden={tab !== "view"}>
+        <Blocks herd={herd} layout={layout} page={page} hidden={hidden} setHidden={setHidden} />
+        <section><h4>Edit {pageName(page)}</h4><PageControls herd={herd} page={dataPage} /></section>
+      </div>
+      <div role="tabpanel" hidden={tab !== "data"}><DatasetPicker herd={herd} message={message} setMessage={setMessage} addFile={addFile} /></div>
+      <div role="tabpanel" hidden={tab !== "cows"}><section><Cows herd={herd} /></section></div>
+      <div role="tabpanel" hidden={tab !== "events"}><section><Happen key={herd.dataset ?? ""} herd={herd} layout={layout} /></section></div>
     </aside>
   );
 }
@@ -102,14 +109,8 @@ function DatasetPicker({ herd, message, setMessage, addFile }: { herd: Herd; mes
   };
   return (
     <section>
-      <h4>Dataset</h4>
-      <select value={current} onChange={(e) => pick(e.target.value)} aria-label="Dataset">
-        <option value="">Kessler Ranch (default)</option>
-        {mine && !names.includes(mine) && <option value={current}>{mine}</option>}
-        {names.length > 0 && <optgroup label="Yours">{names.map((n) => <option key={n} value={`my:${n}`}>{n}</option>)}</optgroup>}
-        <optgroup label="Test herds">{datasetNames.map((n) => <option key={n} value={n}>{pretty(n)}</option>)}</optgroup>
-      </select>
-      <p className="mock-sub">{herd.herdSize.toLocaleString("en-US")} head · {herd.cows.length} cows on file</p>
+      <h4>On screen now</h4>
+      <p className="mock-now">{mine ?? (current ? pretty(current) : "Kessler Ranch")}<span>{herd.herdSize.toLocaleString("en-US")} head · {herd.cows.length} cows on file</span></p>
       <input ref={file} type="file" accept=".csv,.tsv,.txt,.json" hidden onChange={(e) => { addFile(e.target.files?.[0]); e.target.value = ""; }} />
       <button className="go" onClick={() => file.current?.click()}><span className="icon">upload_file</span>Add a dataset</button>
       {message ? message.lines.map((l) => <p key={l} className={message.bad ? "mock-say" : "mock-sub"} role="status">{l}</p>)
@@ -121,6 +122,10 @@ function DatasetPicker({ herd, message, setMessage, addFile }: { herd: Herd; mes
         <button onClick={() => download("lattis-cows.csv", TEMPLATE, "text/csv")}>Get a CSV to fill in</button>
         {mine && <button onClick={remove}>Remove</button>}
       </div>
+      {(names.length > 0 || mine) && <><h4>Yours</h4>
+        <Choice label="Your datasets" layout="wrap" value={current} onChange={pick} options={[...new Set([...names, ...(mine ? [mine] : [])])].map((n): [string, string] => [`my:${n}`, n])} /></>}
+      <h4>Kessler Ranch and test herds</h4>
+      <Choice label="Dataset" layout="wrap" value={current} onChange={pick} options={[["", "Kessler Ranch"], ...datasetNames.map((n): [string, string] => [n, pretty(n)])]} />
     </section>
   );
 }
@@ -128,7 +133,7 @@ function DatasetPicker({ herd, message, setMessage, addFile }: { herd: Herd; mes
 /** Turn blocks on this page on and off. */
 function Blocks({ herd, layout, page, hidden, setHidden }: { herd: Herd; layout: Layout; page: string; hidden: Hidden; setHidden: (h: Hidden) => void }) {
   const areas = layout.surface === "web" ? (page === "today" ? ["main", "rail"] : []) : layout.tabs && page in layout.tabs ? [page] : [];
-  if (!areas.length) return <section><h4>Showing on this page</h4><p className="mock-sub">{layout.surface === "web" ? "Open Today to choose its blocks." : `${pageName(page)} is a detail page. Pick Today, Herd, Vet or Map to choose its blocks.`}</p></section>;
+  if (!areas.length) return <section><h4>Showing on this page</h4><p className="mock-sub">{layout.surface === "web" ? "Blocks can be turned on and off on Today." : `${pageName(page)} is a detail page. Pick Today, Herd, Vet or Map to choose its blocks.`}</p></section>;
   const listOf = (l: Layout | undefined, a: string): WidgetSpec[] => (a === "main" || a === "rail" ? l?.[a] : l?.tabs?.[a as Tab]) ?? [];
   const home = bundledPeople.find((p) => p.id === layout.id);
   const off = (a: string) => hidden[areaKey(layout, a)] ?? [];
@@ -166,11 +171,9 @@ function Cows({ herd }: { herd: Herd }) {
       {all.slice(0, 40).map((c) => (
         <div key={c.id} className="mock-cow">
           <span>Cow {c.id}</span>
-          <select value={c.level} aria-label={`Cow ${c.id} status`} onChange={(e) => { const fine = e.target.value === "Normal"; const words = fine ? "" : c.issue || "Flagged by hand"; patchCow(c.id, { level: e.target.value as Level, issue: words, herdTitle: words || undefined, headline: words || undefined }); }}>
-            {LEVELS.map(([l, w]) => <option key={l} value={l}>{w}</option>)}
-          </select>
           <label title="Movement vs her normal"><input type="range" min={0} max={150} step={5} value={c.movement.today} onChange={(e) => patchCow(c.id, { movement: { ...c.movement, today: Number(e.target.value) } })} />{c.movement.today}%</label>
           <button aria-label={`Remove Cow ${c.id}`} onClick={() => updateHerd((h) => { h.cows = h.cows.filter((x) => x.id !== c.id); })}><span className="icon">close</span></button>
+          <Choice label={`Cow ${c.id} status`} value={c.level} options={LEVELS} onChange={(v) => { const words = v === "Normal" ? "" : c.issue || "Flagged by hand"; patchCow(c.id, { level: v as Level, issue: words, herdTitle: words || undefined, headline: words || undefined }); }} />
         </div>
       ))}
     </div>
@@ -220,6 +223,7 @@ function Happen({ herd, layout }: { herd: Herd; layout: Layout }) {
 
   return (
     <>
+      <h4>Say what you saw</h4>
       <form className="mock-row" onSubmit={(e) => { e.preventDefault(); if (note.trim()) observe(note, layout.name); setNote(""); }}>
         <input placeholder='"214 is limping"' value={note} onChange={(e) => setNote(e.target.value)} aria-label="Say what you saw" />
         <button className="go" style={{ flex: "none" }}>Send note</button>
@@ -231,12 +235,9 @@ function Happen({ herd, layout }: { herd: Herd; layout: Layout }) {
       </div>
 
       {mode === "auto" && <>
-        <div className="mock-row">
-          <button className="go" onClick={() => setPlaying(!playing)}><span className="icon">{playing ? "pause" : "play_arrow"}</span>{playing ? "Pause" : "Play"}</button>
-          <select value={every} onChange={(e) => setEvery(Number(e.target.value))} aria-label="How often">
-            <option value={2}>Pass every 2 s</option><option value={4}>Every 4 s</option><option value={10}>Every 10 s</option><option value={30}>Every 30 s</option>
-          </select>
-        </div>
+        <button className="go" onClick={() => setPlaying(!playing)}><span className="icon">{playing ? "pause" : "play_arrow"}</span>{playing ? "Pause" : "Play"}</button>
+        <h4>One pass every</h4>
+        <Choice label="How often" value={String(every)} options={[["2", "2 s"], ["4", "4 s"], ["10", "10 s"], ["30", "30 s"]]} onChange={(v) => setEvery(Number(v))} />
         <label className="mock-slider">How eventful<input type="range" min={0} max={3} step={0.5} value={busy} onChange={(e) => setBusy(Number(e.target.value))} /><span>{busy === 0 ? "nothing happens" : busy < 1 ? "quiet" : busy === 1 ? "normal" : busy <= 2 ? "busy" : "chaos"}</span></label>
         <p className="mock-sub">Each pass is 20 minutes of ranch time. Problems start, get better or worse; calves come.</p>
         <div className="mock-feed">
@@ -248,27 +249,23 @@ function Happen({ herd, layout }: { herd: Herd; layout: Layout }) {
       </>}
 
       {mode === "manual" && <>
-        <div className="mock-row">
-          <select value={source} onChange={(e) => setSource(e.target.value)}><option>Vista 1</option><option>Vista 2</option><option>Barn camera</option></select>
-          <input value={time} onChange={(e) => setTime(e.target.value)} aria-label="Time of the pass" />
-        </div>
+        <h4>Send a ready-made pass</h4>
+        <div className="mock-chips">{Object.entries(visionRuns).map(([k, r]) => <button key={k} onClick={() => run(r.run)}>{r.label.replace("Model: ", "")}</button>)}</div>
+        <h4>Or build your own</h4>
+        <Choice label="Source" value={source} options={["Vista 1", "Vista 2", "Barn camera"]} onChange={setSource} />
+        <label className="pc-field"><span>Time of the pass</span><input value={time} onChange={(e) => setTime(e.target.value)} /></label>
         {dets.map((d, i) => (
           <div key={i} className="mock-det">
-            <input list="mock-cows" value={d.cow} onChange={(e) => setDet(i, { cow: e.target.value })} aria-label="Cow" />
-            <select value={d.label} onChange={(e) => setDet(i, { label: e.target.value })} aria-label="What the model saw">
-              {visionLabels.map((l) => <option key={l} value={l}>{l.replace(/_/g, " ")}</option>)}
-            </select>
+            <input value={d.cow} placeholder="Cow" onChange={(e) => setDet(i, { cow: e.target.value })} aria-label="Cow" />
             <label title="Confidence"><input type="range" min={0} max={1} step={0.05} value={d.confidence} onChange={(e) => setDet(i, { confidence: Number(e.target.value) })} />{Math.round(d.confidence * 100)}%</label>
             <button onClick={() => setDets(dets.filter((_, j) => j !== i))} aria-label="Remove"><span className="icon">close</span></button>
+            <Choice label="What the model saw" layout="wrap" value={d.label} options={visionLabels.map((l): [string, string] => [l, l.replace(/_/g, " ")])} onChange={(label) => setDet(i, { label })} />
           </div>
         ))}
-        <datalist id="mock-cows">{herd.cows.map((c) => <option key={c.id} value={c.id} />)}</datalist>
         <div className="mock-row">
           <button onClick={() => setDets([...dets, { cow: "", label: "grazing", confidence: 0.9 }])}>+ Detection</button>
           <button className="go" onClick={() => run({ source, time, detections: dets })}>Run model</button>
         </div>
-        <p className="mock-sub">Presets</p>
-        <div className="mock-chips">{Object.entries(visionRuns).map(([k, r]) => <button key={k} onClick={() => run(r.run)}>{r.label.replace("Model: ", "")}</button>)}</div>
         {v && <p className="mock-sub">Last run used {v.used}, skipped {v.skipped} (low confidence) · saw {v.seen?.join(", ").replace(/_/g, " ")}</p>}
         {log.length > 0 && <ul className="mock-log">{log.map((l, i) => <li key={i}>{l}</li>)}</ul>}
       </>}

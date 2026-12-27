@@ -20,7 +20,7 @@ function Greeting({ herd, layout }: WidgetProps) {
     <header>
       <div className="t-date" style={{ marginBottom: 12 }}>{date}</div>
       <h1 className="t-title">
-        {greetingWord()}, {layout.fullName}.{" "}
+        {greetingWord()}{layout.fullName && `, ${layout.fullName}`}.{" "}
         {needs > 0 ? <em>{needs} {noun} a look.</em> : <span>All quiet today.</span>}
       </h1>
     </header>

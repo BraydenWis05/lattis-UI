@@ -194,7 +194,7 @@ export function WebApp({ herd, layout, jump, onPage }: { herd: Herd; layout: Lay
   const top = stack[stack.length - 1]; const path = pathOf(top);
   const go = (d: WebDest) => setStack((s) => (d === "back" ? (s.length > 1 ? s.slice(0, -1) : ["Today"]) : typeof d === "string" ? [d] : [...s, d]));
   useEffect(() => { onPage(path); main.current?.closest(".browser-body")?.scrollTo(0, 0); }, [path]);
-  useEffect(() => { if (jump) go(jump.to); }, [jump]);
+  useEffect(() => { if (jump) { const cow = jump.to.match(/^cow-(.+)/)?.[1]; if (cow) setStack(["Herd", { cow }]); else go(jump.to); } }, [jump]);
   const p = { herd, layout, go };
   const base = stack[0] as string;
   const today = top === "Today";

@@ -1,15 +1,20 @@
 // Prototype data controls for whatever page is on screen. Each page gets the data that page shows.
 import type { ReactNode } from "react";
+import { Choice } from "./Choice";
 import type { Case, Entry, FeedItem, Herd, Level } from "./types";
 import { updateHerd } from "./useLive";
 
 const LEVELS: [Level, string][] = [["Normal", "Fine"], ["Watch", "Watching"], ["Elevated", "Needs a look"], ["Severe", "Urgent"]];
 const FEED_STATUS: [string, string][] = [["Needs you now", "orange"], ["Needs a look", "orange"], ["To check", "grey"], ["Calving soon", "blue"], ["On treatment", "blue"], ["FYI", "light"]];
-const PHOTOS = ["", "cow214.png", "cow088.png", "cow112.png", "cow61.png", "cow88-limp.png", "case214-wound.png", "cow203-aerial.png"];
+const PHOTOS: [string, string][] = [["", "None"], ["cow214.png", "214"], ["cow088.png", "088"], ["cow112.png", "112"], ["cow61.png", "61"], ["cow88-limp.png", "88 limping"], ["case214-wound.png", "214 wound"], ["cow203-aerial.png", "203 from above"]];
 const set = (fn: (h: Herd) => void) => updateHerd(fn);
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return <label className="pc-field"><span>{label}</span>{children}</label>;
+}
+/** Like Field, for a group of buttons (a label may only wrap one control). */
+function Pick({ label, children }: { label: string; children: ReactNode }) {
+  return <div className="pc-field"><span>{label}</span>{children}</div>;
 }
 function Num({ value, onChange, min = 0, max }: { value: number; onChange: (n: number) => void; min?: number; max?: number }) {
   return <input type="number" value={value} min={min} max={max} onChange={(e) => onChange(Number(e.target.value))} />;
@@ -48,9 +53,7 @@ function Calving({ herd }: { herd: Herd }) {
 function feedRow(list: (h: Herd) => FeedItem[], f: FeedItem, i: number) {
   return <>
     <Txt value={f.title} onChange={(v) => set((h) => { list(h)[i].title = v; })} placeholder="Title" />
-    <select value={f.status} onChange={(e) => set((h) => { const s = FEED_STATUS.find(([w]) => w === e.target.value)!; list(h)[i].status = s[0]; list(h)[i].statusColor = s[1]; })}>
-      {[...new Set([f.status, ...FEED_STATUS.map(([w]) => w)])].map((w) => <option key={w}>{w}</option>)}
-    </select>
+    <Choice label="Status" layout="wrap" value={f.status} options={[...new Set([...FEED_STATUS.map(([w]) => w), f.status])]} onChange={(v) => set((h) => { const s = FEED_STATUS.find(([w]) => w === v); if (s) { list(h)[i].status = s[0]; list(h)[i].statusColor = s[1]; } })} />
   </>;
 }
 const newFeed = (): FeedItem => ({ id: `f${Date.now()}`, icon: "info", tag: "Note", status: "FYI", statusColor: "light", title: "Something new", sub: "Added in prototype data", right: "NOW" });
@@ -62,7 +65,7 @@ export function PageControls({ herd, page }: { herd: Herd; page: string }) {
     <p className="pc-label">Feed</p>
     <Rows items={herd.phoneFeed} addLabel="Feed item" onAdd={() => set((h) => { h.phoneFeed.push(newFeed()); })}
       onRemove={(i) => set((h) => { h.phoneFeed.splice(i, 1); })} render={(f, i) => feedRow((h) => h.phoneFeed, f, i)} />
-    <p className="mock-sub">The big card at the top is the worst cow. Change it under Cows or with the vision model.</p>
+    <p className="mock-sub">The big card at the top is the worst cow. Change it in the Cows or Events tab.</p>
   </>;
 
   if (page === "herd") return <>
@@ -89,7 +92,7 @@ export function PageControls({ herd, page }: { herd: Herd; page: string }) {
   if (page === "map") return <>
     <Pastures herd={herd} />
     <Field label="Drone line"><Txt value={herd.map.vista} onChange={(v) => set((h) => { h.map.vista = v; })} /></Field>
-    <p className="mock-sub">The highlighted cow on the map is the worst one. Change her under Cows.</p>
+    <p className="mock-sub">The highlighted cow on the map is the worst one. Change her in the Cows tab.</p>
   </>;
 
   if (page === "coming") return <>
@@ -108,10 +111,10 @@ export function PageControls({ herd, page }: { herd: Herd; page: string }) {
     const c = herd.cows[i];
     const cow = (fn: (x: Herd["cows"][number]) => void) => set((h) => fn(h.cows[i]));
     return <>
-      <Field label="Status"><select value={c.level} onChange={(e) => cow((x) => { x.level = e.target.value as Level; })}>{LEVELS.map(([l, w]) => <option key={l} value={l}>{w}</option>)}</select></Field>
+      <Pick label="Status"><Choice label="Status" value={c.level} options={LEVELS} onChange={(v) => cow((x) => { x.level = v as Level; })} /></Pick>
       <Field label="What's wrong"><Txt value={c.headline ?? c.issue} onChange={(v) => cow((x) => { x.issue = v; x.headline = v; x.herdTitle = v; })} /></Field>
-      <Field label="Pasture"><select value={c.pasture} onChange={(e) => cow((x) => { x.pasture = e.target.value; })}>{[...new Set([c.pasture, ...herd.pastures.map((p) => `${p.name} pasture`)])].map((p) => <option key={p}>{p}</option>)}</select></Field>
-      <Field label="Photo"><select value={(c.photo ?? "").split("/").pop()} onChange={(e) => cow((x) => { x.photo = e.target.value ? `./assets/img/${e.target.value}` : undefined; })}>{PHOTOS.map((p) => <option key={p} value={p}>{p || "No photo"}</option>)}</select></Field>
+      <Pick label="Pasture"><Choice label="Pasture" layout="wrap" value={c.pasture} options={[...new Set([...herd.pastures.map((p) => `${p.name} pasture`), c.pasture])].map((p): [string, string] => [p, p.replace(/ pasture$/, "")])} onChange={(v) => cow((x) => { x.pasture = v; })} /></Pick>
+      <Pick label="Photo"><Choice label="Photo" layout="wrap" value={(c.photo ?? "").split("/").pop() ?? ""} options={PHOTOS} onChange={(v) => cow((x) => { x.photo = v ? `./assets/img/${v}` : undefined; })} /></Pick>
       <Field label={`Movement today: ${c.movement.today}% of normal`}><input type="range" min={0} max={150} step={5} value={c.movement.today} onChange={(e) => cow((x) => { x.movement.today = Number(e.target.value); })} /></Field>
       <Field label="Her normal temperature °F"><Num value={c.temp.normal} min={95} max={110} onChange={(n) => cow((x) => { x.temp.normal = n; })} /></Field>
       <p className="pc-label">Temperature scans</p>
@@ -130,7 +133,7 @@ export function PageControls({ herd, page }: { herd: Herd; page: string }) {
       onRemove={(i) => set((h) => { h.entries.splice(i, 1); })}
       render={(e, i) => <>
         <Txt value={e.title} onChange={(v) => set((h) => { h.entries[i].title = v; })} />
-        <select value={e.level} onChange={(ev) => set((h) => { h.entries[i].level = ev.target.value as Level; h.entries[i].statusText = LEVELS.find(([l]) => l === ev.target.value)![1]; })}>{LEVELS.map(([l, w]) => <option key={l} value={l}>{w}</option>)}</select>
+        <Choice label="Status" value={e.level} options={LEVELS} onChange={(v) => set((h) => { h.entries[i].level = v as Level; h.entries[i].statusText = LEVELS.find(([l]) => l === v)![1]; })} />
       </>} />
     <p className="pc-label">Coming up</p>
     <CaseRows herd={herd} />
@@ -151,7 +154,7 @@ function CaseRows({ herd }: { herd: Herd }) {
     render={(c, i) => <>
       <Txt value={c.cow} onChange={(v) => set((h) => { h.cases[i].cow = v; })} placeholder="Cow" />
       <Txt value={c.title} onChange={(v) => set((h) => { h.cases[i].title = v; })} />
-      <select value={c.level} onChange={(e) => set((h) => { h.cases[i].level = e.target.value as Level; })}>{LEVELS.map(([l, w]) => <option key={l} value={l}>{w}</option>)}</select>
+      <Choice label="Status" value={c.level} options={LEVELS} onChange={(v) => set((h) => { h.cases[i].level = v as Level; })} />
     </>} />;
 }
 
