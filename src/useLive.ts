@@ -13,47 +13,79 @@ type PersonFile = { id: string; name: string; fullName: string; accountLine: str
 const screens = Object.fromEntries(Object.values(screenFiles).map((s) => [s.id, s]));
 export const bundledPeople: Layout[] = Object.values(peopleFiles).map(({ overrides = {}, ...who }) => ({ ...screens[who.screens], ...who, ...overrides, screenSet: who.screens } as Layout));
 
-type State = { herd: Herd; layout: Layout };
+type State = { herd: Herd; layouts: Layout[] };
 let offlineHerd: Herd = structuredClone(herdSnapshot) as unknown as Herd;
 const offlineListeners = new Set<() => void>();
-// ?data=<name> loads a test dataset from data/stress/ (used for stress tests and screenshots).
+
+// Built-in test datasets live in data/stress/; ones people add are kept in this browser.
 const stressFiles = import.meta.glob("../data/stress/*.json", { eager: true, import: "default" }) as Record<string, Herd>;
-export const datasetNames = Object.keys(stressFiles).map((k) => k.split("/").pop()!.replace(".json", "")).sort();
+const builtIn: Record<string, Herd> = Object.fromEntries(Object.entries(stressFiles).map(([k, h]) => [k.split("/").pop()!.replace(".json", ""), h]));
+export const datasetNames = Object.keys(builtIn).sort();
+const MINE = "lattis-datasets";
+function readMine(): Record<string, Herd> {
+  try { return JSON.parse(localStorage.getItem(MINE) ?? "{}"); } catch { return {}; }
+}
+export const myDatasetNames = () => Object.keys(readMine()).sort();
+/** Keeps a dataset in this browser. False when there is no room for it. */
+export function saveMine(name: string, herd: Herd) {
+  try { localStorage.setItem(MINE, JSON.stringify({ ...readMine(), [name]: { ...herd, dataset: `my:${name}` } })); return true; } catch { return false; }
+}
+export function removeMine(name: string) {
+  const all = readMine(); delete all[name];
+  localStorage.setItem(MINE, JSON.stringify(all));
+}
+/** "" is the default ranch, "my:<name>" an added one, anything else a file in data/stress. */
+function findDataset(key: string): Herd | undefined {
+  const h = !key ? (herdSnapshot as unknown as Herd) : key.startsWith("my:") ? readMine()[key.slice(3)] : builtIn[key];
+  return h && { ...structuredClone(h), dataset: key };
+}
 export const visionLabels = Object.keys(visionConfig.labels);
+
+// ?data=<name> opens straight on a dataset, without the server (used for stress tests and screenshots).
 const wanted = new URLSearchParams(location.search).get("data");
-const stress = wanted ? Object.entries(stressFiles).find(([k]) => k.endsWith(`/${wanted}.json`))?.[1] : undefined;
-if (stress) offlineHerd = structuredClone(stress);
-let offline = !!stress;
+const linked = wanted ? findDataset(wanted) : undefined;
+if (linked) offlineHerd = linked;
+let offline = !!linked;
 let lastHerd: Herd | null = null;
 
-/** Subscribes to the data server. Falls back to the bundled data if there is no server. */
-export function useLive(person: string) {
+/** Subscribes to the data server: one herd, and every person's layout for it. Falls back to the bundled data if there is no server. */
+export function useLive() {
   const [state, setState] = useState<State | null>(null);
   const [connected, setConnected] = useState(false);
   const [, tick] = useState(0);
   useEffect(() => {
-    if (offline) return useOffline();
+    const l = () => tick((n) => n + 1);
+    offlineListeners.add(l);
+    const stop = () => { offlineListeners.delete(l); };
+    if (offline) return stop;
     let got = false;
-    const es = new EventSource(`/api/stream?person=${encodeURIComponent(person)}`);
+    const es = new EventSource("/api/stream");
     es.onopen = () => setConnected(true);
     es.onmessage = (e) => { got = true; setState(JSON.parse(e.data)); };
     es.onerror = () => {
       setConnected(false);
-      if (!got) { es.close(); offline = true; useOffline(); }
+      if (!got) { es.close(); offline = true; l(); }
     };
-    function useOffline() {
-      const l = () => tick((n) => n + 1);
-      offlineListeners.add(l); l();
-      return () => { offlineListeners.delete(l); };
-    }
-    return () => es.close();
-  }, [person]);
-  if (offline) {
-    const layout = bundledPeople.find((p) => p.id === person) ?? bundledPeople[0];
-    return { herd: offlineHerd, layout: applyRules(layout, offlineHerd, rulesFile) as Layout, connected: false, offline: true };
-  }
+    return () => { es.close(); stop(); };
+  }, []);
+  if (offline) return { herd: offlineHerd, layouts: bundledPeople.map((p) => applyRules(p, offlineHerd, rulesFile) as Layout), connected: false, offline: true };
   if (state?.herd) lastHerd = state.herd;
-  return { ...state, connected, offline: false };
+  return { herd: state?.herd, layouts: state?.layouts ?? [], connected, offline: false };
+}
+
+/** Swaps the whole herd on every screen. */
+export function showHerd(h: Herd) {
+  if (!offline) return fetch("/api/herd/replace", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(h) });
+  offlineHerd = h; changed();
+  // Without a server the address remembers the dataset, so a reload or a shared link opens the same one.
+  const q = new URLSearchParams(location.search);
+  if (h.dataset) q.set("data", h.dataset); else q.delete("data");
+  history.replaceState(null, "", `${location.pathname}?${q}`);
+  return Promise.resolve();
+}
+export function showDataset(key: string) {
+  const h = findDataset(key);
+  return h ? showHerd(h) : Promise.resolve();
 }
 
 function changed() { offlineHerd = { ...offlineHerd }; offlineListeners.forEach((l) => l()); }
@@ -69,23 +101,6 @@ export function observe(text: string, by: string) {
     statusText: severe ? "Urgent" : "Needs a look", title: text, sub: "Filed from a voice note",
     time: new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }), level, audience: ["rancher", "vet"] });
   changed();
-  return Promise.resolve();
-}
-
-export function setScenario(mode: "fine" | "problem") {
-  if (!offline) return fetch("/api/scenario", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode }) });
-  const h: Herd = structuredClone(herdSnapshot) as unknown as Herd;
-  if (mode === "fine") {
-    h.cows.forEach((c) => { if (c.level === "Elevated" || c.level === "Severe") { c.level = "Normal"; c.issue = ""; } });
-    h.activity.items = h.activity.items.filter((i) => !i.alert);
-    h.activity.noteAlert = ""; h.activity.note = "Same as a usual morning.";
-    h.suggestions = []; h.phoneCases.featured = null;
-    h.phoneCases.openCount = h.phoneCases.rows.length;
-    h.phoneCases.summary = `${h.phoneCases.rows.length} open · nothing new from Vista 1 at 5:50 AM`;
-    h.entries = h.entries.filter((e) => e.level !== "Elevated" && e.level !== "Severe");
-    h.cases = h.cases.filter((c) => c.level !== "Elevated" && c.level !== "Severe");
-  }
-  h.scenario = mode; offlineHerd = h; changed();
   return Promise.resolve();
 }
 

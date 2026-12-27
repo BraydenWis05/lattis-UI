@@ -1,9 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { Entry, Layout, Level } from "./types";
 
 export const Icon = ({ name, size }: { name: string; size?: number }) => (
   <span className="icon" style={size ? { fontSize: size } : undefined} aria-hidden>{name}</span>
 );
+
+/** Where a click on the website goes: a menu item, "back", or one cow, entry, case or ranch. */
+export type WebDest = string | { cow: string } | { entry: string } | { caseId: string; cow: string; ranch: string } | { ranch: string };
+export const WebGo = createContext<(d: WebDest) => void>(() => {});
 
 /** Plain words, never icons, for problems. */
 export const LEVEL_WORD: Record<Level, string> = {
@@ -42,6 +46,7 @@ function useFlash(key: string) {
 
 export function ListRow({ e, compact }: { e: Entry; compact?: boolean }) {
   const flash = useFlash(e.title + e.level);
+  const go = useContext(WebGo);
   return (
     <div className={`row ${flash ? "flash" : ""}`}>
       <div className={`row-tile lv-${e.level}`}><Icon name={e.icon} size={19.2} /></div>
@@ -56,17 +61,17 @@ export function ListRow({ e, compact }: { e: Entry; compact?: boolean }) {
       </div>
       <div className="row-right">
         <span className="t-time">{e.time}</span>
-        {!compact && <OpenButton />}
+        {!compact && <OpenButton onClick={() => go({ entry: e.id })} />}
       </div>
     </div>
   );
 }
 
-const NAV: Record<"rancher" | "vet", { group: string; items: { icon: string; label: string; count?: string; isNew?: boolean }[] }[]> = {
+const NAV: Record<"rancher" | "vet", { group: string; items: { icon: string; label: string; isNew?: boolean }[] }[]> = {
   rancher: [
     { group: "MAIN", items: [{ icon: "today", label: "Today" }, { icon: "herd", label: "Herd" }, { icon: "map", label: "Map" }, { icon: "calendar_month", label: "Calendar" }] },
-    { group: "CARE", items: [{ icon: "stethoscope", label: "Cases", count: "4 OPEN" }, { icon: "vaccines", label: "Treatments" }] },
-    { group: "RECORDS", items: [{ icon: "description", label: "Records", count: "3 NEW", isNew: true }, { icon: "summarize", label: "Reports" }] },
+    { group: "CARE", items: [{ icon: "stethoscope", label: "Cases" }, { icon: "vaccines", label: "Treatments" }] },
+    { group: "RECORDS", items: [{ icon: "description", label: "Records", isNew: true }, { icon: "summarize", label: "Reports" }] },
   ],
   vet: [
     { group: "MAIN", items: [{ icon: "today", label: "Today" }, { icon: "stethoscope", label: "Cases" }, { icon: "groups", label: "Ranchers" }, { icon: "calendar_month", label: "Calendar" }] },
@@ -74,25 +79,26 @@ const NAV: Record<"rancher" | "vet", { group: string; items: { icon: string; lab
   ],
 };
 
-export function Sidebar({ layout }: { layout: Layout }) {
-  const [active, setActive] = useState("Today");
+export const webPages = (l: Layout) => NAV[l.nav === "vet" ? "vet" : "rancher"].flatMap((g) => g.items.map((i) => i.label));
+
+export function Sidebar({ layout, active, onGo, counts }: { layout: Layout; active: string; onGo: (d: WebDest) => void; counts: Record<string, string> }) {
   const groups = NAV[layout.nav === "vet" ? "vet" : "rancher"];
   return (
     <nav className="sidebar">
-      <div className="wordmark"><img src="./assets/logo-mark.svg" width={15.61} height={15.61} alt="" />Lattis</div>
+      <button className="wordmark w-plain" onClick={() => onGo("Today")}><img src="./assets/logo-mark.svg" width={15.61} height={15.61} alt="" />Lattis</button>
       {groups.map((g) => (
         <div key={g.group}>
           <div className="menu-group t-group">{g.group}</div>
           {g.items.map((it) => (
-            <button key={it.label} className={`menu-item ${active === it.label ? "active" : ""}`} onClick={() => setActive(it.label)}>
+            <button key={it.label} className={`menu-item ${active === it.label ? "active" : ""}`} onClick={() => onGo(it.label)}>
               {it.icon === "herd" ? <img src="./assets/web-nav-herd.svg" width={20} height={20} alt="" /> : <Icon name={it.icon} />}<span>{it.label}</span>
-              {it.count && <span className={`menu-count ${it.isNew ? "new" : ""}`}>{it.count}</span>}
+              {counts[it.label] && <span className={`menu-count ${it.isNew ? "new" : ""}`}>{counts[it.label]}</span>}
             </button>
           ))}
         </div>
       ))}
       <div style={{ flex: 1 }} />
-      <button className="menu-item"><Icon name="settings" /><span>Settings</span></button>
+      <button className={`menu-item ${active === "Settings" ? "active" : ""}`} onClick={() => onGo("Settings")}><Icon name="settings" /><span>Settings</span></button>
       <div className="account">
         <div className="avatar">{layout.name[0]}</div>
         <div><div style={{ fontSize: 14, color: "var(--brown)" }}>{layout.name}</div><div className="t-small">{layout.accountLine}</div></div>

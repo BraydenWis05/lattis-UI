@@ -20,6 +20,8 @@ export interface Case {
 export interface FeedItem {
   id: string; icon?: string; thumb?: string; tag: string; status: string;
   statusColor: string; title: string; sub: string; right?: string; kind?: string;
+  /** The cow this row opens, when it isn't a note. */
+  cow?: string;
 }
 export interface Herd {
   ranch: string; herdSize: number;
@@ -31,6 +33,11 @@ export interface Herd {
   featured: string;
   vision?: { source?: string; time?: string; seen?: string[]; used?: number; skipped?: number };
   scenario?: "fine" | "problem";
+  /** Which dataset this came from: a file name in data/stress, `my:<name>` for an added one, empty for the default. */
+  dataset?: string;
+  /** Calendar entries for the month in asOf.date. */
+  events?: { id: string; day: number; title: string }[];
+  checked?: Entry[]; closed?: Case[];
   suggestions: { id: string; photo: string; source: string; title: string; alert: string; detail: string }[];
   phoneCases: {
     summary: string; tabs: [string, number | null][];

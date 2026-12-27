@@ -156,7 +156,10 @@ function CaseRows({ herd }: { herd: Herd }) {
 }
 
 export function pageName(page: string) {
-  if (page.startsWith("cow-")) return `Cow ${page.slice(4)}`;
+  const cow = page.match(/cow-(.+)$/)?.[1];
+  if (cow) return page.startsWith("cases/") ? `Cow ${cow}'s case` : `Cow ${cow}`;
+  if (page === "records/entry") return "Entry";
+  if (page === "ranchers/cases") return "One ranch";
   if (page.startsWith("item-")) return "Tapped item";
-  return ({ today: "Today", herd: "Herd", vet: "Vet", map: "Map", coming: "Coming up", "web-rancher": "Rancher website", "web-vet": "Vet website" } as Record<string, string>)[page] ?? page;
+  return ({ today: "Today", herd: "Herd", vet: "Vet", map: "Map", coming: "Coming up", "web-rancher": "Rancher website", "web-vet": "Vet website" } as Record<string, string>)[page] ?? page[0].toUpperCase() + page.slice(1);
 }
