@@ -16,9 +16,9 @@
     <style>
       :root { --cream: #faf9f5; --brown: #463437; --grey: #736466; --orange: #b35e37; --blue: #8db9e3; --serif: "Fraunces", Georgia, serif; }
       * { box-sizing: border-box; }
-      html, body { min-height: 100%; margin: 0; background: var(--cream); }
+      html, body { height: 100%; margin: 0; overflow: hidden; background: var(--cream); }
       body {
-        min-height: 100dvh; padding: clamp(24px, 5vmin, 56px); color: var(--brown);
+        height: 100dvh; padding: clamp(24px, 5vmin, 56px); color: var(--brown);
         display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 4vw;
         font: 400 clamp(16px, 2.3vmin, 21px)/1.45 "Roboto Flex", system-ui, sans-serif;
       }
@@ -31,16 +31,12 @@
       nav a { padding: 10px 0; color: var(--brown); text-decoration: underline dashed 1px; text-underline-offset: 7px; }
       nav a:hover { color: #9e512d; }
       nav a:focus-visible { outline: 2px solid var(--brown); outline-offset: 4px; }
-      nav + nav { margin-top: 20px; }
-      h2 { flex: 0 0 100%; margin: 0; font: inherit; color: var(--grey); }
-      nav[aria-labelledby] { flex-direction: column; align-items: flex-start; gap: 0; }
-      .art { grid-area: 1 / 2 / 3 / 3; align-self: center; width: 100%; height: auto; max-height: calc(100dvh - 2 * clamp(24px, 5vmin, 56px)); }
+      .art { grid-area: 1 / 2 / 3 / 3; width: 100%; height: 100%; min-height: 0; }
       @media (max-aspect-ratio: 1/1) {
         body { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); row-gap: 24px; }
-        .art { grid-area: 2 / 1; max-height: 48dvh; }
+        .art { grid-area: 2 / 1; }
         main { grid-row: 3; }
         p { margin-bottom: 1em; }
-        nav + nav { margin-top: 8px; }
       }
     </style>
   </head>
@@ -66,12 +62,6 @@
     <main>
       <h1>More to come.</h1>
       <p>A cattle health and monitoring system that links ranchers closer to their herd.</p>
-      <nav aria-labelledby="games">
-        <h2 id="games">Play while you wait</h2>
-        <a href="games/cow-quiz/">What type of cow are you?</a>
-        <a href="games/kessler-ranch/">Real Housewives of Kessler Ranch</a>
-        <a href="games/night-watch/">Night watch</a>
-      </nav>
       <nav aria-label="Follow Lattis">
         <a href="https://www.instagram.com/lattis.on.ranch">Instagram</a>
         <!-- LinkedIn goes here once we have the page address:
