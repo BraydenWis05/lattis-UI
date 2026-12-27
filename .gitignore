@@ -1,4 +1,7 @@
 node_modules
 dist
-public/fonts/
+ui/public/fonts/
 *.tsbuildinfo
+.DS_Store
+.env
+.env.*

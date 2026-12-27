@@ -401,7 +401,7 @@ function card(){const c=CAST[game.you],w=$('words');w.replaceChildren();riff(ORD
  const sv=b('save','Save the poster',async()=>{if(!saver||!shot)return;try{await saver.save({filename:'kessler-ranch-'+game.you+'.png',data:shot});sv.textContent='Saved'}catch(e){if(e?.code!='declined'&&e?.code!='rate_limited'){sv.hidden=true;hint.hidden=false}}},true);sv.hidden=!saver;
  b('again','Play episode '+((game.ep+1)%EPS.length+1),()=>{game.ep=(game.ep+1)%EPS.length;go('title')},!saver);
  const cp=b('copy','Copy my tagline',async()=>{try{await navigator.clipboard.writeText('“'+c.line+'” I got '+c.n+' on the Real Housewives of Kessler Ranch.');cp.textContent='Copied'}catch{cp.textContent='Couldn’t copy'}});
- const l=elt('div','',w,'links'),a=elt('a','See what Lattis is',l);a.href='https://braydenwis05.github.io/lattis/';a.target='_blank';a.rel='noopener';scrollTo(0,0);repaint()}
+ const l=elt('div','',w,'links'),a=elt('a','See what Lattis is',l);a.href='../../';a.target='_blank';a.rel='noopener';scrollTo(0,0);repaint()}
 
 /* ---------- input ---------- */
 const keys=new Set(),aim=(x,y)=>{cam.tx=x;cam.ty=y},at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/S,(e.clientY-r.top)/S]};

@@ -1,49 +1,53 @@
-# Lattis UI
+# Lattis
 
-One set of components from the Lattis Figma design system, arranged differently for each person and kept live by the data server.
+A cattle health and monitoring system that links ranchers with their own vet. This repo holds the whole project.
 
-```
-data/herd.json            the shared dataset (cows, entries, cases)
-data/screens/<set>.json   shared screen sets: rancher-phone, rancher-web, vet-web
-data/people/<id>.json     a person: name, account line, which screen set, optional overrides
-server/index.js           live data server (SSE), no dependencies
-src/widgets.tsx           widget registry: name -> component
-```
+| Folder | What goes in it |
+|---|---|
+| `site/` | The public home page |
+| `ui/` | The screens: rancher phone app, rancher web, vet web |
+| `vista/` | The drone |
+| `sonora/` | The on-rancher monitoring device |
+| `service/` | On-the-ground service design and the Demo Day booth |
+| `brand/` | Logo, color, type, social |
+| `research/` | Findings that are fine to publish |
+| `presentations/` | Exported decks and posters |
 
-## Run
+Most folders start with just a README. Add to them as work comes in.
+
+## Rules
+
+This repo is the team's home base. Anyone on the team can add work or a page, and nothing goes live until Brayden approves it.
+
+1. **Never push to the default branch.** It publishes the live site.
+2. **One branch for each piece of work**, named `yourname/what-it-is`, like `finley/booth-page`.
+3. **Open a pull request** when it's ready. Brayden approves it. Nobody merges their own.
+4. **One folder for each page**, inside `site/`. Everything in there is public.
+5. **Stay in your area.** Ask before you change someone else's work.
+6. **Keep team-only things out.** No private notes or links, passwords, raw interviews, participant details or Orbikular font files.
+7. **Log it in the team Google Doc.** Read the doc before you start, and log what you changed before you finish.
+
+These apply to Claude and other AI agents too. Who owns which folder and how to add a page: `CONTRIBUTING.md`.
+
+## Run the screens
 
 ```bash
 npm install
-npm run dev        # data server on :4000 + web on :5173
-npm run simulate   # optional: fake live readings every 3s
+npm run dev
 ```
 
-Open `http://localhost:5173/?person=dale` (rancher phone, matches the Final Flows screens), `?person=carrie` (rancher web) or `?person=dr-ruiz` (vet web). The dev bar's second menu flips between "Something needs you" and "All fine"; see `GRID.md`. The bar at the bottom switches person and files a voice-style note ("214 is limping"), which shows up live on every screen.
+Then open `http://localhost:5173/?person=dale`. More in `ui/README.md`.
 
-## Design rules
-`DESIGN_RULES.md` lists the rules (R1–R22) every screen follows; `npm run check:rules` checks the ones that can be tested automatically.
+## Publishing
 
-## Online preview
-Every push to this branch builds and publishes the app to GitHub Pages: https://braydenwis05.github.io/lattis-UI/?person=dale (without the data server it runs on the bundled data and the bar says PREVIEW).
+`npm run build` puts the home page and the app together in `dist/`. Every push to the default branch publishes it:
 
-## Games
-Each game is one self-contained page in `public/games/<name>/index.html`, published at `lattis.farm/games/<name>`:
-- `cow-quiz`: What type of cow are you? Edit `games-src/cow-quiz/page-template.html`, then run `python3 games-src/cow-quiz/build.py`.
-- `kessler-ranch`: Real Housewives of Kessler Ranch
-- `night-watch`: Night watch
+- Home page: https://lattis.farm/
+- App: https://lattis.farm/app/?person=dale
+- Games: https://lattis.farm/games/cow-quiz/, https://lattis.farm/games/kessler-ranch/ and https://lattis.farm/games/night-watch/
 
-## Screens and people
-Screens are not tied to a person. Each set in `data/screens/` defines the blocks for one role and device; a person file just picks a set (`"screens": "rancher-phone"`) and fills in their name. To change everyone's rancher phone, edit `data/screens/rancher-phone.json`. To change one person only, add an `overrides` object to their file (e.g. a different `tabs` or `main` list).
+Each game is one self-contained page in `site/games/<name>/index.html`. For the cow quiz, edit `games-src/cow-quiz/page-template.html`, then run `python3 games-src/cow-quiz/build.py`.
 
-## Sizes
-On a computer, the phone app shows in a phone frame and the websites in a browser-window frame, both scaled to fit the window. On a real phone the app fills the screen, and the websites reflow (the side panel drops below, the sidebar becomes a scrolling top bar).
+## This repo is public
 
-## Change the layout Saving any file in `data/` updates open screens immediately. A rules engine or AI can write these files too; it can only use widgets that exist in the registry, so the result stays on-brand.
-
-## Feed in real data
-Replace `data/herd.json`, or POST to `/api/herd/patch` and `/api/observe` from the drone, phone app or a database job.
-
-## Known gaps
-- Orbikular TRIAL isn't bundled; Fraunces stands in.
-- Phone: the four tab screens are built; detail screens (Cow 214, case flow, calving night, mic flow) are next.
-- Web: only Today is built; other sidebar items are stubs.
+Keep out passwords, keys, raw interviews, participant details and licensed font files. Keep very large files (video, raw CAD) in Drive or Figma and link to them.

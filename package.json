@@ -1,28 +1,17 @@
 {
-  "name": "lattis-ui",
+  "name": "lattis",
   "private": true,
-  "version": "0.1.0",
   "type": "module",
+  "version": "0.1.0",
+  "workspaces": ["ui"],
   "scripts": {
-    "dev": "concurrently -k -n data,web \"node server/index.js\" \"vite\"",
-    "server": "node server/index.js",
-    "web": "vite",
-    "simulate": "node server/simulate.js",
-    "build": "tsc -b && vite build",
-    "typecheck": "tsc -b",
-    "check:rules": "node scripts/check-rules.js",
-    "vision": "node scripts/vision-demo.js"
-  },
-  "dependencies": {
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
-  },
-  "devDependencies": {
-    "@types/react": "^18.3.3",
-    "@types/react-dom": "^18.3.0",
-    "@vitejs/plugin-react": "^4.3.1",
-    "concurrently": "^9.0.1",
-    "typescript": "^5.5.4",
-    "vite": "^5.4.2"
+    "dev": "npm run dev -w ui",
+    "server": "npm run server -w ui",
+    "web": "npm run web -w ui",
+    "simulate": "npm run simulate -w ui",
+    "build": "npm run build -w ui && node scripts/build-pages.js",
+    "typecheck": "npm run typecheck -w ui",
+    "check:rules": "npm run check:rules -w ui",
+    "vision": "npm run vision -w ui --"
   }
 }

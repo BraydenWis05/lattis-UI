@@ -357,7 +357,7 @@ async function card(){const b=BREEDS[(game.m-1)%4],w=$('words');
  const sv=mkb('save','Save the picture',async()=>{if(!saver||!shot)return;try{await saver.save({filename:'night-watch-'+b.c+'.png',data:shot});sv.textContent='Saved'}catch(e){if(e?.code!='declined'&&e?.code!='rate_limited'){sv.hidden=true;hint.hidden=false}}},true);sv.hidden=!saver;
  const cp=mkb('copy','Copy a caption',async()=>{try{await navigator.clipboard.writeText(`${b.n}. ${SHORT[b.c]} Which cow are you? ${TAGUS}`);cp.textContent='Copied'}catch{cp.textContent='Couldn’t copy'}});
  mkb('again','Watch another night',()=>{herd=[];go('intro');build()});
- const l=add('div','');l.className='links';const link=(t,u)=>{const a=add('a',t,l);a.href=u;a.target='_blank';a.rel='noopener'};link('Open Instagram','https://www.instagram.com/'+(HANDLE?HANDLE+'/':''));link('See what Lattis is','https://braydenwis05.github.io/lattis/');
+ const l=add('div','');l.className='links';const link=(t,u)=>{const a=add('a',t,l);a.href=u;a.target='_blank';a.rel='noopener'};link('Open Instagram','https://www.instagram.com/'+(HANDLE?HANDLE+'/':''));link('See what Lattis is','../../');
  scrollTo(0,0);
  const o=await picture(b);$('face').src=o.toDataURL('image/png');$('face').alt=b.n+'. '+SHORT[b.c]+' A pixel cow at sunrise.';shot=null;o.toBlob(v=>{shot=v},'image/png');
  tone(392,0,.1);tone(494,.1,.1);tone(587,.2,.22)}

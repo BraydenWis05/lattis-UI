@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lattis · More to come</title>
+    <meta name="description" content="Lattis is a cattle health and monitoring system that links ranchers closer to their herd. More to come." />
+    <link rel="icon" href="logo-mark.svg" type="image/svg+xml" />
+    <script>
+      // Old app links (/?person=dale) keep working now that the app lives in app/.
+      if (/[?&](person|data)=/.test(location.search)) location.replace("app/" + location.search + location.hash);
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400&family=Roboto+Mono:wght@400&family=Fraunces:opsz@9..144&display=swap" rel="stylesheet" />
+    <style>
+      :root { --cream: #faf9f5; --brown: #463437; --grey: #736466; --orange: #b35e37; --blue: #8db9e3; --serif: "Fraunces", Georgia, serif; }
+      * { box-sizing: border-box; }
+      html, body { min-height: 100%; margin: 0; background: var(--cream); }
+      body {
+        min-height: 100dvh; padding: clamp(24px, 5vmin, 56px); color: var(--brown);
+        display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 4vw;
+        font: 400 clamp(16px, 2.3vmin, 21px)/1.45 "Roboto Flex", system-ui, sans-serif;
+      }
+      .wordmark { display: flex; align-items: center; gap: 8px; font: 400 28px/1 var(--serif); }
+      .wordmark img { width: 19px; height: 19px; }
+      main { grid-row: 2; align-self: end; }
+      h1 { margin: 0 0 .3em; font: 400 clamp(44px, min(7vw, 12.5vmin), 120px)/1.02 var(--serif); letter-spacing: -.015em; }
+      p { margin: 0 0 1.8em; max-width: 32ch; color: var(--grey); }
+      nav { display: flex; flex-wrap: wrap; gap: 12px 28px; font: 400 15px/24px "Roboto Mono", ui-monospace, monospace; }
+      nav a { padding: 10px 0; color: var(--brown); text-decoration: underline dashed 1px; text-underline-offset: 7px; }
+      nav a:hover { color: #9e512d; }
+      nav a:focus-visible { outline: 2px solid var(--brown); outline-offset: 4px; }
+      nav + nav { margin-top: 20px; }
+      h2 { flex: 0 0 100%; margin: 0; font: inherit; color: var(--grey); }
+      nav[aria-labelledby] { flex-direction: column; align-items: flex-start; gap: 0; }
+      .art { grid-area: 1 / 2 / 3 / 3; align-self: center; width: 100%; height: auto; max-height: calc(100dvh - 2 * clamp(24px, 5vmin, 56px)); }
+      @media (max-aspect-ratio: 1/1) {
+        body { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); row-gap: 24px; }
+        .art { grid-area: 2 / 1; max-height: 48dvh; }
+        main { grid-row: 3; }
+        p { margin-bottom: 1em; }
+        nav + nav { margin-top: 8px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wordmark"><img src="logo-mark.svg" alt="" />Lattis</div>
+
+    <!-- Same composition as the "What does this look like in action?" slide in the FINAL deck. -->
+    <svg class="art" viewBox="905 165 880 870" role="img" aria-label="A rancher on horseback moving a cow and calf across a green hillside">
+      <defs>
+        <clipPath id="focus"><rect x="1170" y="235" width="424" height="659" /></clipPath>
+        <pattern id="grid" x="1424" y="833" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#b35e37" stroke-width="3" /></pattern>
+      </defs>
+      <image href="ranch.jpg" x="927" y="173" width="853" height="788" opacity=".5" />
+      <image href="ranch.jpg" x="927" y="173" width="853" height="788" clip-path="url(#focus)" />
+      <path fill="#faf9f5" d="M1674 853h108v110h-108zM925 171h110v110H925zM1035 281h107v108h-107zM925 745h110v218H925z" />
+      <rect x="1424" y="833" width="321" height="201" fill="url(#grid)" />
+      <path d="M1744 833v201M1424 1033h321" stroke="#b35e37" stroke-width="2" />
+      <rect x="1170" y="235" width="424" height="659" fill="none" stroke="#8db9e3" stroke-width="5" stroke-dasharray="48 46" />
+      <path d="M1529 237h122M1592 179v122M1109 892h122M1172 833v122" stroke="#b35e37" stroke-width="4" />
+      <path d="M1584 229h16v16h-16zM1164 884h16v16h-16z" fill="#b35e37" />
+    </svg>
+
+    <main>
+      <h1>More to come.</h1>
+      <p>A cattle health and monitoring system that links ranchers closer to their herd.</p>
+      <nav aria-labelledby="games">
+        <h2 id="games">Play while you wait</h2>
+        <a href="games/cow-quiz/">What type of cow are you?</a>
+        <a href="games/kessler-ranch/">Real Housewives of Kessler Ranch</a>
+        <a href="games/night-watch/">Night watch</a>
+      </nav>
+      <nav aria-label="Follow Lattis">
+        <a href="https://www.instagram.com/lattis.on.ranch">Instagram</a>
+        <!-- LinkedIn goes here once we have the page address:
+        <a href="https://www.linkedin.com/company/...">LinkedIn</a> -->
+      </nav>
+    </main>
+  </body>
+</html>
