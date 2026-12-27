@@ -46,6 +46,8 @@ Then open `http://localhost:5173/?person=dale`. More in `ui/README.md`.
 - App: https://lattis.farm/app/?person=dale
 - Games: https://lattis.farm/games/cow-quiz/, https://lattis.farm/games/kessler-ranch/ and https://lattis.farm/games/night-watch/
 
+The picture each link shows when it is shared (1200 x 630) is in `site/share/`.
+
 Each game is one self-contained page in `site/games/<name>/index.html`. For the cow quiz, edit `games-src/cow-quiz/page-template.html`, then run `python3 games-src/cow-quiz/build.py`.
 
 ## This repo is public
