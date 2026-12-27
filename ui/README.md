@@ -25,10 +25,13 @@ npm run simulate   # optional: fake live readings every 3s
 Open `http://localhost:5173`. It shows the rancher's Lattis two ways: the desktop site and the phone app, sharing one herd.
 
 ## The Controls sidebar
-- **Screen**: switch between Desktop and App (the phone). You stay on the same page (Herd to Herd, Cow 214 to Cow 214). `?view=app` opens the app. The vet's screens open with `?person=dr-ruiz`, and one rancher's with `carrie`, `dale` or `wade`.
-- **Dataset**: pick a test herd, or add your own CSV or JSON (button, or drop the file on the sidebar). Added datasets are kept in that browser. "Undo edits" reloads the dataset; "Save a copy" keeps your edits.
-- **Showing on this page**: turn blocks on and off. Choices are kept per screen set, so Dale and Wade share them.
-- **Edit / Edit cows / Make something happen**: change the page's data, change cows, send a note, or run the fake vision model.
+- **Screen**: switch between Desktop and App (the phone). You stay on the same page (Herd to Herd, Cow 214 to Cow 214). `?view=app` opens the app. The vet's screens open with `?person=dr-ruiz`, and one rancher's with `carrie`, `dale` or `wade`. The page buttons under it open any page.
+- **Data** tab: pick a test herd, or add your own CSV or JSON (button, or drop the file on the sidebar). Added datasets are kept in that browser. "Undo edits" reloads the dataset; "Save a copy" keeps your edits.
+- **View** tab: turn blocks on and off (kept per screen set, so Dale and Wade share them), and edit what the open page shows.
+- **Cows** tab: find, add, change or remove cows.
+- **Events** tab: send a note, or run the fake vision model by hand or on Auto.
+
+The sidebar has no dropdowns or folded sections. Use `src/Choice.tsx` for a set of options.
 
 CSV columns: `cow` (required), `pasture`, `status` (Normal, Watch, Needs a look, Urgent), `issue`, `movement` (% of her normal), `temp`, `normal temp`, `due`, `sent to vet`. Anything not in the file is worked out from the cows or left empty.
 
