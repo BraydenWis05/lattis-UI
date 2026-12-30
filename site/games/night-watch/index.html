@@ -12,7 +12,7 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="A pixel-art herd at night under a half moon" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="claude:search" content="A short pixel-art browser game about watching cows overnight in calving season. The player picks a favorite day of the week, sweeps a drone's light over a dark pasture to count the herd, spots the one cow acting differently, looks her over, decides whether to call the vet, and gets a small reading at sunrise. Drawn in a few flat colors, dark brown, cream, pale blue and burnt orange, with line work, dot shading and an ornamental frame. A cozy point-and-click cow watching game.">
+<meta name="claude:search" content="A short pixel-art browser game about watching cows overnight in calving season. The player sweeps a drone's light over a dark pasture to count the herd, spots the one cow acting differently, looks her over, decides whether to call the vet, and gets a small reading at sunrise. Drawn in a few flat colors, dark brown, cream, pale blue and burnt orange, with line work, dot shading and an ornamental frame. A cozy point-and-click cow watching game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400;500&family=Roboto+Mono:wght@400;500;600&display=swap">
 <style>
@@ -46,15 +46,9 @@ button:focus-visible{outline:0;box-shadow:inset 0 0 0 4px var(--blue)}
 #panel h2{margin:0;font-size:19px;line-height:1.25;font-weight:600;text-wrap:balance}
 #panel p{margin:4px 0 0;text-wrap:balance}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:end}
-/* the opening question sits in the middle of the screen; build() sets its top */
-.intro #panel{bottom:auto;max-width:560px;padding:26px 28px 28px;text-align:center}
-.intro .row{justify-content:center;margin-top:18px}
-#da{flex:0 1 210px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px}
-#da svg{flex:none}#da[aria-expanded=true] svg{transform:scaleY(-1)}
-#days{position:absolute;z-index:2;margin:0;padding:var(--px);list-style:none;background:var(--angus)}
-#days div{background:var(--cream);padding:4px}
-#days li{display:flex;align-items:center;height:var(--row,38px);padding:0 14px;font:500 16px "Roboto Mono",ui-monospace,monospace;color:var(--angus);cursor:pointer}
-#days li.on{background:#e9e3dc}#days li[aria-selected=true]{background:var(--angus);color:var(--cream)}#days li.on[aria-selected=true]{box-shadow:inset 0 0 0 2px var(--blue)}
+/* opening screen: just the start button, in the middle; build() sets its top */
+.intro #panel{bottom:auto;left:0;right:0;width:max-content;padding:0;background:none}
+#start{min-height:60px;padding:0 34px;font-size:18px;background:var(--cream);color:var(--angus)}#start:hover{background:#e9e3dc}
 #reading{min-height:100%;display:grid;place-items:center;padding:32px 24px;background:var(--page,#8DB9E3)}
 #sheet{--cw:min(48vw,560px,calc((100vh - 64px)*.8));display:grid;grid-template-columns:var(--cw) minmax(0,400px);gap:32px clamp(32px,5vw,72px);align-items:center}
 #face{width:100%;display:block;background:var(--angus);aspect-ratio:4/5;box-shadow:12px 12px 0 var(--angus);-webkit-touch-callout:default}
@@ -71,7 +65,7 @@ button:focus-visible{outline:0;box-shadow:inset 0 0 0 4px var(--blue)}
 #again{background:none!important;padding:0;margin-top:10px;font-size:15px;text-decoration:underline;text-underline-offset:4px}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:600px){#panel{padding:14px 16px}.intro #panel{padding:20px 16px}#da{flex-basis:100%}#sheet{grid-template-columns:minmax(0,1fr);width:100%;max-width:400px;gap:30px}#reading{padding:20px 20px 28px}#face{width:calc(100% - 8px);box-shadow:8px 8px 0 var(--angus)}#why{font-size:18px}#share{gap:8px;margin-top:8px}#share button{gap:6px;font-size:14px}.row button{flex:1 1 auto;padding-inline:8px;font-size:14px}}
+@media(max-width:600px){#panel{padding:14px 16px}#sheet{grid-template-columns:minmax(0,1fr);width:100%;max-width:400px;gap:30px}#reading{padding:20px 20px 28px}#face{width:calc(100% - 8px);box-shadow:8px 8px 0 var(--angus)}#why{font-size:18px}#share{gap:8px;margin-top:8px}#share button{gap:6px;font-size:14px}.row button{flex:1 1 auto;padding-inline:8px;font-size:14px}}
 @media(max-width:380px){#share button{flex-direction:column;padding:10px 0;gap:6px;font-size:13px}}
 @media(orientation:portrait){#title{top:48px}}
 </style></head>
@@ -82,7 +76,6 @@ button:focus-visible{outline:0;box-shadow:inset 0 0 0 4px var(--blue)}
 <div id="title"><h1 class="sr">Night watch</h1><img id="ttl" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALYAAAAfCAYAAABK4zciAAAEfklEQVR4AeybuW4VURBEwQEE/P+nEkACPs8qqVTuu8zqtwyi6K16uT2N5MRv30768/fP73/CkS3Vw+WR/a7a+27Av5v0NR3elJxypljmuO35+Hu2x7bo2WdLrSv3/A3s+f3efvz89b16wpYmrZpVnz199AV71rxqnbcBvh3Yo+PtR5FWsdFxkwd8kLQ99gz6aCfP8MZneMPtsPd6SOuo8QP6IAH6WnBcjrV1rrxlG9DOl2V9DXt42Dxmr9G2HjRzVPNUPrh746w+y+Y+h/1ob/902NXx3dujmBGc80k/utzbDj6mOuffR3z7p8NmVUccDctx0KcF56XuOcwpuL+lZy3ZLT7+iiOfS7gtOK/SPa+KyzfDc4505VdSnEqKnzH5XSZHtnNSF2dWZr7sKr887IpIkco/8pEHRjzFZ7gzHNWT7OUQA+JKVj7Flkj+8y3hz3BnajI/6NVrxVv+Xi2PkQ/cl/oo7vwelxhwfvOwq8Vlshdq6VWdFjfrk+vwvOR6LPUlXM9Vb/ehy+8Sfw9wM44PuD9tYvgAuiN9bvub8Se8jnPld758kh6Trhgy64kjCUdIrvwuZzjOR28eNkEGQZ6BHL7qnb7Mac1JXoUW/yz/7PwzPN7XmrvKT37FadXr+bNO9unltmLUqNDi4+8eNoREDp7xI+2jax/9Nj7OzBtmeTO1Xonj32942NWSvcAjL6562yO9R99h9I5RfK83ax7Vm+k7w1G9lL3c4WFTrFeA+IX5DeQu8xioNOuD2wJ9hIpT9ah4R/g0F/KI+tScOmyIib0XM/PI7DmTk3O/us0OwbPvYfqwqyM6ckFZO+1n/TB6Z7Vvf/Msjxy4AjYY1YfzyJg+bB5ZLYOFEdsDWZ/agteHB9z3SHrOzhur+Wd5VS4+6gJ0gZpA9snytHaLDvu0qd4b5fKxhffw9fd9A+zjXZR/7+Ggc4Zy0IOciw+7t8ytM2oR6oEUttZ+hPx8f2tm8Wbj7LDFfVb/4sNmEUcsavSx6PtMyB223j/Lu4fd5KzM1HoXMTCKw1mDVYe9ptGSHB47wpJ6W7n5wZjNa2ID963Vs1erziyP/Gq2ygd3KagDlFfN5XHxkC0/sa24HbY3QAejwtUDRjl7xpkRZM3KlxzZS7jKkSRXwLdmH7M5szzmABVfs0rCS/RizhUP6f6eDjcBP2eFg38GPe7tl3mrIr0k8XMo+SWpAWS7xA/kG9USL6XXcN15+EH63JYOD8iW7M1XxpT4RbI3EzEhx8M/4xMHPpCNxAboPSSn2jv5+AG6kLb7id1+mZcGFUTuSc9LnsdauufAcXupTn4PXq/HI+Zc6fgrKL5GZr1WjVme52eO7B7HY64rN6VzUk9u2lv4WSvt248i2eArbP6XAfXOQd0WR9Lz5Lvka2/gLg47D5Mj7n2WjKfdy71ir7GBuzjs11j19cozN3Ad9pnbvnqdtoE9Dnv3YfNHE29ADMh3/RiiTVzSN3AXh81xAh+M463gnMzx2KW/9gbu4rD1CThUQT6Xikl67NKvDfgG/gMAAP//ic2CSwAAAAZJREFUAwBmCTv+wUnIHQAAAABJRU5ErkJggg=="><p>One night in calving season. Somebody has to stay up with the cows.</p></div>
 <section id="panel" class="px" aria-live="polite"></section>
 </div></main>
-<div id="days" class="px" role="listbox" aria-label="Favorite day" hidden></div>
 <img id="mark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFcAAAAPCAYAAACRFVP2AAAB20lEQVR4AeTSwXITQQyEYcgBDrz/o3KAC9R3aFdHaOO1g1OBpOovSd3SzKzip58/vv/Cp+WPHtjJRfUZ9IYz/f9Sz7XvesrHaEw+45ev3z7TEuVnuWfm7Nnvve+yXA+dC94WQ4P+I5wTjno2/Z6Z7Zx7tEfc/Wy5HuUScYMXph9d5PkHQN7ww9RTbz4vuqiGPKiRWlRD3tACvfOu6eqGNtn8y3K3RcwDtjqH8voMOq2ZWtc9K0fP3pJnNjH3qOGsaPKGj2jpo4EeTY6j+rJcTWE2R8/hqTvGS2wvOS9EuyWanf2bdvT+OXutzjnbHT3LD9HNPluuhjaTv8fo8d6VKG/6W+TgH/XzzuAcnOl9tlwDZwf1Iv0eHVqX/01yX58Zzf2td85Dett7VP7Hcvsij+n6pdyjm5d6H+nNN6vhTu8T34p1ubc8Ig9/qwf3Pe7e3rppPTfza/3u6ZlZt9f5ZblzYLuwezp3oHoSXQRfbI60Tc/c9rZN09+6M0FH52rQIN9mea3ro4mTJ41hmlNPnTj7Z+3S9CamJ7W4aa3H78jHNY2v7wg+pk/D1NV0yIMaqcXLL5dxK5aXGYc10T9yfNVyLXNbXpZ+5G8z/6P2quVaSBZooYEG/kfmNwAAAP//muF6igAAAAZJREFUAwANYNvKFaJP6QAAAABJRU5ErkJggg==" alt="" hidden>
 <section id="reading" hidden><div id="sheet"><img id="face" alt=""><div id="words"></div></div></section>
 <script>
@@ -217,8 +210,8 @@ function build(){
  cv.width=W;cv.height=H;cv.style.width=W*S+'px';cv.style.height=H*S+'px';document.documentElement.style.setProperty('--px',Math.min(S,4)+'px');
  const dp=devicePixelRatio||1,ts=Math.max(1,Math.floor(Math.min(S,vw>620?vw*.6/182:(vw-64)/182)*dp)/dp);$('ttl').style.width=182*ts+'px';
  cache.clear();hy=Math.round(H*(H>W?.4:.42));rail=H-Math.round((panelH+34)/S);
- /* opening screen: the question in the middle, hills just above it, pasture all the way down */
- if(game.stage=='intro'){const top=Math.round(Math.max($('title').offsetTop+$('title').offsetHeight+20,(vh-panelH)/2));P.style.top=top+'px';hy=Math.round(top/S)+3;rail=H-Math.round(38/S);menu(false)}else P.style.top='';
+ /* opening screen: the start button in the middle, pasture all the way down */
+ if(game.stage=='intro'){const top=Math.round(Math.max($('title').offsetTop+$('title').offsetHeight+20,(vh-panelH)/2));P.style.top=top+'px';rail=H-Math.round(38/S)}else P.style.top='';
  night=paint(NIGHT);day=paint(DAY);over=mk(W,H);
  const R=Math.round(clamp(Math.min(W,H)*.19,22,40));light={R,x:light?clamp(light.x,8,W-8):W/2,y:light?clamp(light.y,hy+8,rail-4):(hy+rail)/2,tx:W/2,ty:(hy+rail)/2};
  lm=mk(R*2+1,R*2+1);const m=lm.getContext('2d');for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const e=Math.hypot(i,j*1.35)/R;if(e<.82||e<1&&bay(i+R,j+R)>(e-.82)/.18){m.fillStyle='#fff';m.fillRect(i+R,j+R,1,1)}}
@@ -237,14 +230,11 @@ const STORIES={
   call:['Dr. Ruiz agrees with you','Probably close, not in trouble. Good call to ask. Vista will look at her more often until morning.'],
   wait:['You let her be','She wanted some quiet, that’s all. Off isn’t always sick. Vista will look at her more often until morning.'],q:'117 left the herd on her own.'}};
 const FINE=['Head down, eating. She’s fine.','Chewing. Thinking about nothing.','Watching you watch her.','Asleep standing up. Fine.','Following the grass. She’s fine.','Swatting at a fly that left an hour ago.'];
-const game={stage:'intro',phase:.3,m:0,d:0,odd:'088',seen:0,misses:0,help:0,secs:0,note:'',sel:null,spots:[],choice:'',dawn:0,dawnTo:0,bubble:0};
+const game={stage:'intro',phase:.3,last:'',odd:'088',seen:0,misses:0,help:0,secs:0,note:'',sel:null,spots:[],choice:'',dawn:0,dawnTo:0,bubble:0};
 let herd=[];
 function place(){const old=herd,wide=W>H,cols=wide?5:3,rows=wide?2:3;seed=33;
- const top=hy+Math.max(24,(rail-hy)*.27),bot=rail-6,slots=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)slots.push([(c+.5+(r%2?.18:-.1))/cols*W*.94+W*.03,rows>1?lerp(top,bot,r/(rows-1)):bot]);
- if(game.stage=='intro'){/* stand clear of the question */const under=(P.offsetTop+panelH)/S+26,deep=Math.min(3,1+Math.max(0,Math.floor((bot-under)/20)));slots.length=0;
-  if(wide)slots.push([W*.13,lerp(top,bot,.1)],[W*.89,lerp(top,bot,.04)],[W*.08,lerp(top,bot,.56)],[W*.93,lerp(top,bot,.52)],...[.2,.36,.52,.68,.84].map((f,i)=>[W*f,Math.max(under,bot-(i%2?5:0))]));
-  else for(let i=0;i<deep*3;i++)slots.push([((i%3)+.5+(i>2&&i<6?.12:-.06))/3*W*.94+W*.03,deep>1?lerp(under,bot,(i/3|0)/(deep-1)):bot])}
- const order=[6,0,2,3,4,5,1,7,8];herd=IDS.filter((_,i)=>game.stage!='intro'||order.indexOf(i)<slots.length).map((id,i)=>{let [x,y]=slots[order.indexOf(IDS.indexOf(id))];x+=(rnd()-.5)*10;y+=(rnd()-.5)*4;const s=lerp(.8,1.22,clamp((y-hy)/(rail-hy),0,1))*(W<220?.84:1.1);
+ const top=Math.max(hy+Math.max(24,(rail-hy)*.27),game.stage=='intro'?(P.offsetTop+panelH)/S+36:0),bot=rail-6,slots=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)slots.push([(c+.5+(r%2?.18:-.1))/cols*W*.94+W*.03,rows>1?lerp(top,bot,r/(rows-1)):bot]);
+ const order=[6,0,2,3,4,5,1,7,8];herd=IDS.map((id,i)=>{let [x,y]=slots[order.indexOf(IDS.indexOf(id))];x+=(rnd()-.5)*10;y+=(rnd()-.5)*4;const s=lerp(.8,1.22,clamp((y-hy)/(rail-hy),0,1))*(W<220?.84:1.1);
   if(id=='117'&&game.odd=='117'){x=tree[0]+(wide?20:0);y=tree[1]+7}
   x=clamp(x,30,W-31);const o=old.find(c=>c.id==id)||{};return{id,coat:NAMES[IDS.indexOf(id)],hx:x,hy:y,x,y,s,flip:rnd()<.5,pose:rnd()<.6?'graze':'up',leg:0,tail:0,t:rnd()*4,seen:o.seen||false,dwell:0,to:null,ph:rnd()*9}})}
 function think(c,dt,now){
@@ -314,26 +304,10 @@ const P=$('panel');
 function panel(h,p,acts=[],split=true){P.className='px'+(split?' split':'');P.replaceChildren();const t=document.createElement('div'),a=document.createElement('h2');a.textContent=h;t.append(a);if(p){const b=document.createElement('p');b.textContent=p;t.append(b)}P.append(t);if(acts.length){const r=document.createElement('div');r.className='row';for(const [id,label,fn,main] of acts){const b=document.createElement('button');b.id=id;b.textContent=label;b.className='px'+(main?' main':'');b.onclick=fn;r.append(b)}P.append(r)}}
 const say=(h,p)=>{P.querySelector('h2').textContent=h;const q=P.querySelector('p');if(q)q.textContent=p};
 function clock(t,sub=''){$('clock').textContent=t;$('tally').textContent=sub}
-/* the day picker: a button and a list drawn in the game's own style, with the keys a normal dropdown has */
-const WEEK=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];let picked=1,on7=1;
-function menu(show){const b=$('da'),l=$('days');l.hidden=!show;if(!b)return;b.setAttribute('aria-expanded',show);b.removeAttribute('aria-activedescendant');if(!show)return;
- const r=b.getBoundingClientRect(),y=r.bottom+6;l.style.left=r.left+scrollX+'px';l.style.width=r.width+'px';const room=innerHeight-10-y;l.style.setProperty('--row',clamp(Math.floor((room-16)/7),34,38)+'px');l.style.top=Math.min(y,innerHeight-10-l.offsetHeight)+scrollY+'px';mark(picked)}
-function mark(n){on7=clamp(n,1,7);for(const o of $('days').querySelectorAll('li')){const v=+o.dataset.v;o.classList.toggle('on',v==on7);o.setAttribute('aria-selected',v==picked)}$('da').setAttribute('aria-activedescendant','day'+on7)}
-function pickDay(n){picked=n;$('da').firstChild.textContent=WEEK[n-1];menu(false)}
-function dayPicker(n){const b=$('da'),l=$('days');l.innerHTML='<div role="presentation">'+WEEK.map((w,i)=>`<li role="option" id="day${i+1}" data-v="${i+1}">${w}</li>`).join('')+'</div>';pickDay(n);
- l.onpointerdown=e=>e.preventDefault();l.onpointermove=e=>{const o=e.target.closest('li');if(o&&+o.dataset.v!=on7)mark(+o.dataset.v)};l.onclick=e=>{const o=e.target.closest('li');if(o)pickDay(+o.dataset.v)};
- b.onclick=()=>{b.focus();menu(l.hidden)};b.onblur=()=>menu(false);
- b.onkeydown=e=>{const k=e.key,open=!l.hidden,step={ArrowDown:1,ArrowUp:-1}[k],i=k.length==1&&k!=' '?WEEK.findIndex((w,j)=>w[0]==k.toUpperCase()&&j+1>(open?on7:picked)):-1,j=i<0&&k.length==1&&k!=' '?WEEK.findIndex(w=>w[0]==k.toUpperCase()):i;
-  if(step){e.preventDefault();open?mark(on7+step):menu(true)}
-  else if(open&&(k=='Home'||k=='End')){e.preventDefault();mark(k=='Home'?1:7)}
-  else if(open&&(k=='Enter'||k==' ')){e.preventDefault();pickDay(on7)}
-  else if(open&&k=='Escape'){e.preventDefault();menu(false)}
-  else if(j>=0&&!e.metaKey&&!e.ctrlKey&&!e.altKey)open?mark(j+1):pickDay(j+1)}}
-function setNight(){const {m,d}=game;game.phase=((d-1)/7+.12)%1;game.odd=['088','091','117'][(m+d)%3]}
+/* every night is different: a random moon, and a random one of the three stories, never the same story twice running */
+function setNight(){const s=Object.keys(STORIES).filter(k=>k!=game.last);game.odd=game.last=s[Math.random()*s.length|0]}
 function go(st){game.stage=st;document.body.className=st;$('title').hidden=st!='intro';$('reading').hidden=st!='card';$('play').hidden=st=='card';P.hidden=st=='card';$('hud').style.visibility=st=='intro'?'hidden':'visible';const s=STORIES[game.odd];
- if(st=='intro'){game.dawn=game.dawnTo=0;P.className='px';P.innerHTML='<h2>What’s your favorite day of the week?</h2><p>It sets the night and the moon. How you keep watch decides which cow you are.</p><form class="row" id="f"><button type="button" class="px" id="da" role="combobox" aria-label="Favorite day" aria-haspopup="listbox" aria-expanded="false" aria-controls="days"><span></span><svg width="14" height="8" viewBox="0 0 7 4" fill="currentColor" aria-hidden="true"><path d="M0 0h1v1H0zM6 0h1v1H6zM1 1h1v1H1zM5 1h1v1H5zM2 2h1v1H2zM4 2h1v1H4zM3 3h1v1H3z"/></svg></button><button class="px main" id="start">Start the watch</button></form>';
-  dayPicker(game.d>=1&&game.d<=7?game.d:1);
-  $('f').onsubmit=e=>{e.preventDefault();menu(false);game.d=picked;game.m=(game.d-1)%4+1;begin()}}
+ if(st=='intro'){game.dawn=game.dawnTo=0;game.phase=.12+Math.random()*.76;P.className='';P.innerHTML='<button class="px" id="start">Start the watch</button>';$('start').onclick=begin}
  if(st=='count'){clock('1:45 AM','0 of 9 counted');panel('Count the herd','Hold Vista’s light on each cow until you can read her tag.',[['auto','Let Vista find one',()=>{game.help++;const c=herd.filter(c=>!c.seen).sort((a,b)=>dist(a)-dist(b))[0];if(c)aim(c.x,c.y-6)}]])}
  if(st=='find'){clock('1:52 AM','All 9 here');panel('One of these is off',s.hint+' Watch them for a bit, then tap her.',[['auto','Ask Vista',()=>{game.help++;const c=herd.find(c=>c.id==game.odd);aim(c.x,c.y-6);game.sel=c;say('Vista thinks it’s '+c.id,s.tell+' You make the call: tap her if you agree.')}]])}
  if(st=='look'){clock('2:10 AM','With '+game.odd);game.spots=s.spots.map(([k,note])=>({k,note,dwell:0,done:false}));light.x=light.tx=W/2;light.y=light.ty=rail*.3;panel('Look her over','Hold the light on each of the three marks.',[['auto','Next mark',()=>{const p=game.spots.find(p=>!p.done);if(p)aim(...spotPos(p.k))}]])}
@@ -435,7 +409,7 @@ async function picture(b){
  y.font=`600 ${fs+2}px "Roboto Mono",monospace`;y.fillText(b.n,540,L.length>1?138:156);
  y.font='500 28px "Roboto Mono",monospace';y.textAlign='left';y.fillText('Night watch',72,1284);y.textAlign='right';y.fillText(HANDLE?TAGUS:'by Lattis',1008,1284);
  return o}
-/* Which cow you are comes from how you kept watch, never from the day you picked.
+/* Which cow you are comes from how you kept watch, never from chance.
    help: times you asked Vista to count or find for you. secs: how long the count took. misses: wrong cows tapped. choice: call the vet or keep watching. */
 function breedFor({help,secs,misses,choice}){const p={angus:0,highland:0,holstein:0,hereford:0},wait=choice=='wait';
  if(help<=1){p.angus+=2;p.highland+=1}else if(help>=5)p.hereford+=3;else p.holstein+=1,p.hereford+=1;
@@ -478,9 +452,9 @@ addEventListener('keydown',e=>{if(e.target.closest?.('button,a'))return;if(e.key
 addEventListener('keyup',e=>keys.delete(e.key));addEventListener('blur',()=>keys.clear());
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{build();},120)});
 let last=0;function loop(t){const now=t/1000,dt=Math.min(.05,now-last);last=now;step(dt,now);draw(now);requestAnimationFrame(loop)}
-function boot(d){d=d||{};if(d.m){game.m=d.m;game.d=d.d;setNight()}build();
- if(d.stage&&d.stage!='intro'&&d.m){game.misses=d.misses||0;game.help=d.help||0;game.secs=d.secs||0;game.choice=d.choice||'wait';if(d.stage!='count')herd.forEach(c=>c.seen=true);go(d.stage=='pause'?'find':d.stage)}else go('intro');requestAnimationFrame(loop)}
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({m:game.m,d:game.d,stage:game.stage,misses:game.misses,help:game.help,secs:game.secs,choice:game.choice}));
+function boot(d){d=d||{};if(d.odd){game.odd=game.last=d.odd;game.phase=d.phase}build();
+ if(d.stage&&d.stage!='intro'&&d.odd){game.misses=d.misses||0;game.help=d.help||0;game.secs=d.secs||0;game.choice=d.choice||'wait';if(d.stage!='count')herd.forEach(c=>c.seen=true);go(d.stage=='pause'?'find':d.stage)}else go('intro');requestAnimationFrame(loop)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({odd:game.odd,phase:game.phase,stage:game.stage,misses:game.misses,help:game.help,secs:game.secs,choice:game.choice}));
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 }
 </script></body></html>
