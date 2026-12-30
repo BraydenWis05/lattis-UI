@@ -143,7 +143,7 @@ function cow(coat,pose,leg,tail,s,blink,look='lit',id='',on=false){
  if(coat=='holstein'){const q='#3b2b2f';el(q,-9,-15+dy,4.6,4.6,.3);el(q,1.5,-10.5+dy,3.6,4.4,-.4);el(q,10,-16+dy,4,6.5)}
  if(coat=='hereford')el('#f3ead9',8,-5+dy,6,2.4);
  x.fillStyle=coat=='holstein'?k.d:k.d;x.globalAlpha=1;x.beginPath();x.moveTo(-16,-8.4+dy);x.quadraticCurveTo(-2,-6.2+dy,13,-9.4+dy);x.lineTo(13,0+dy);x.lineTo(-16,0+dy);x.fill();
- x.strokeStyle=k.l;x.lineWidth=1.5;x.beginPath();x.moveTo(-13.5,-17.8+dy);x.quadraticCurveTo(-3,-18.6+dy,8,-18.3+dy);x.stroke();
+ x.strokeStyle=k.l;x.lineWidth=1.5;x.beginPath();x.moveTo(-13.5,-17.8+dy);if(pose=='back')x.quadraticCurveTo(-8,-18.5+dy,-3,-18.2+dy);else x.quadraticCurveTo(-3,-18.6+dy,8,-18.3+dy);x.stroke();
  if(s>2&&coat!='holstein'){x.strokeStyle=k.d;x.lineWidth=.45;x.beginPath();x.moveTo(-10,-16+dy);x.quadraticCurveTo(-6,-13+dy,-8.4,-8+dy);x.moveTo(6.4,-15.5+dy);x.quadraticCurveTo(4.4,-12+dy,6.6,-8.6+dy);x.stroke()}
  x.restore();
  if(coat=='highland'){x.fillStyle=k.d;for(let i=-13;i<10;i+=2.1){x.beginPath();x.moveTo(i,-7.5+dy);x.lineTo(i+2.2,-7.5+dy);x.lineTo(i+.8,Math.min(-3.6+dy,0));x.fill()}}
@@ -162,8 +162,9 @@ function cow(coat,pose,leg,tail,s,blink,look='lit',id='',on=false){
  if(s>2){el(HOOF,6.8,2,.42,.34);x.strokeStyle=HOOF;x.lineWidth=.35;x.beginPath();x.moveTo(6.4,3.6);x.quadraticCurveTo(4.8,3.6,3.8,2.9);x.stroke()}
  if(coat=='highland')fill(k.l,[[-2,-3.6],[2.6,-3.8],[4,-.8],[2.6,1],[1,-.4],[-1,.6]]);
  else if(blink){x.fillStyle=k.d;x.fillRect(1.8,-.4,1.7,.5)}else{x.fillStyle=coat=='angus'||coat=='holstein'?'#f3eee3':EYE;const e=s>2?.62:.5;el(x.fillStyle,2.5,-.5,e*1.15,e);if(s>2){el(EYE,2.7,-.4,.44,.44)}}
+ snap(c,[k.c,k.d,k.l,k.face,k.nose,HOOF,EYE,'#f3eee3',...coat=='highland'?[HORN]:[],...coat=='holstein'?['#3b2b2f']:[]]);
  {const t=x.getTransform().transformPoint(new DOMPoint(-3.2,0)),a=s>2?Math.max(15,Math.round(1.5*s)*2+1):s>.9?5:3;x.save();x.resetTransform();earTag(x,Math.round(t.x),Math.round(t.y-(s>2?2:1)),a,TAG,HOOF,id);x.restore()}
- snap(c,[k.c,k.d,k.l,k.face,k.nose,HOOF,TAG,EYE,HORN,'#3b2b2f','#f3eee3']);ink(c,coat,look,on);
+ ink(c,coat,look,on);
  cache.set(key,c);if(cache.size>1500)cache.delete(cache.keys().next().value);return c}
 /* ---------- the look: a few flat brand colours, line work, and dots for shade ---------- */
 const G='#463437',N='#736466',M='#a89a98',C='#FAF9F5',O='#B35E37',U='#8DB9E3',TAGY='#F5C542';
@@ -173,6 +174,8 @@ const LOOK={
  lit:{angus:{c:['#2b1f22'],d:['#1d1416'],l:[N],face:['#2b1f22'],nose:[M]},hereford:{c:[O],d:[O,G],l:[O],face:[C],nose:[M]},highland:{c:[O],d:[O,G],l:[C,O],face:[O],nose:[C]},holstein:{c:[C],d:[C,M],l:[C],face:[G],nose:[M]},x:{hoof:[G],tag:[TAGY],horn:[C],udder:[M],patch:[G],white:[C]},o:C},
  dim:{angus:{c:['#2b1f22'],d:['#1d1416'],l:[N],face:['#2b1f22'],nose:[N]},hereford:{c:['#7c3d22'],d:['#5a2c1a'],l:['#8f4a2b'],face:[M],nose:[N]},highland:{c:['#8c4929'],d:['#5f301c'],l:['#a55a36'],face:['#8c4929'],nose:[M]},holstein:{c:[M],d:[N],l:['#c4b8b5'],face:['#2b1f22'],nose:[N]},x:{hoof:['#1d1416'],tag:['#7d6a3a'],horn:[M],udder:[N],patch:['#2b1f22'],white:[M]},o:'#1d1416'},
  day:{angus:{c:[G],d:[G,N],l:[N],face:[G],nose:[M]},hereford:{c:[O],d:[O,G],l:[O],face:[C],nose:[M]},highland:{c:[O],d:[O,G],l:[C,O],face:[O],nose:[C]},holstein:{c:[C],d:[C,M],l:[C],face:[G],nose:[M]},x:{hoof:[G],tag:[TAGY],horn:[G],udder:[M],patch:[G],white:[C]},o:G}};
+/* up close: flat shades only, so the light's dots are the one pattern on her */
+LOOK.near={...LOOK.lit,angus:{...LOOK.lit.angus,c:['#33262a'],face:['#33262a'],nose:[M]},hereford:{...LOOK.lit.hereford,d:['#8f4a2b']},x:{...LOOK.lit.x,hoof:['#1d1416']}};
 LOOK.post={...LOOK.lit,angus:{c:[G],d:[G,N],l:[N],face:[G],nose:[M]}};
 function ink(c,coat,look,on){const k=COATS[coat],L=LOOK[look],m=new Map(),set=(h,v)=>{const q=hex(h),n=q[0]<<16|q[1]<<8|q[2];if(!m.has(n))m.set(n,v.map(hex))};
  for(const r of ['c','d','l','face','nose'])set(k[r],L[coat][r]);set(HOOF,L.x.hoof);set(EYE,L.x.hoof);set(TAG,on?[TAGY]:L.x.tag);set(HORN,L.x.horn);set('#3b2b2f',L.x.patch);set('#f3eee3',L.x.white);
@@ -194,7 +197,7 @@ function leaf(x,c,px,py,f){x.fillStyle=c;LEAF.forEach((r,j)=>[...r].forEach((q,i
 function branch(x,c,px,py,dx,dy,n){for(let i=0;i<n;i++){const s=9+rnd()*5,nx=px+dx*s+(rnd()-.5)*5,ny=py+dy*s+(rnd()-.3)*5;line(x,c,px,py,nx,ny);leaf(x,c,nx+3,ny-3,false);leaf(x,c,nx-3,ny+3,rnd()<.5);if(i>0&&rnd()<.55){const ex=px+(rnd()-.5)*6,ey=py+9+rnd()*8;line(x,c,px,py,ex,ey);leaf(x,c,ex,ey+2,rnd()<.5)}px=nx;py=ny}}
 /* one stem of prairie grass gone to seed */
 function stem(x,c,px,py,h,lean){let q=px;for(let i=0;i<h;i++){q=px+lean*(i/h)**2;box(x,c,q,py-i,1,1);if(i>h*.55&&i%3==0){box(x,c,q-2,py-i-1,1,2);box(x,c,q+2,py-i-2,1,2)}else if(i==Math.round(h*.25))line(x,c,q,py-i,q+lean*.5+3,py-i-6)}box(x,c,q,py-h-2,1,3)}
-function moon(x,mx,my,r,ph,p){for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(i*i+j*j>r*r+r*.6)continue;const e=Math.sqrt(Math.max(0,r*r-j*j)),t=Math.cos(ph*2*Math.PI)*e,lit=ph<.5?i>t:i<-t,rim=i*i+j*j>(r-1)**2;const cr=(i+2)**2+(j+2)**2<r*r*.09||(i-3)**2+(j-3)**2<r*r*.06;if(lit)box(x,cr&&(i+j)&1?p.mid:p.ln,mx+i,my+j,1,1);else if(rim)box(x,p.mid,mx+i,my+j,1,1)}}
+function moon(x,mx,my,r,ph,p){for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(i*i+j*j>r*r+r*.6)continue;const e=Math.sqrt(Math.max(0,r*r-j*j)),t=Math.cos(ph*2*Math.PI)*e,lit=ph<.5?i>t:i<-t,rim=i*i+j*j>(r-1)**2;const cr=ph>.36&&ph<.64&&((i+2)**2+(j+2)**2<r*r*.09||(i-3)**2+(j-3)**2<r*r*.06);if(lit)box(x,cr&&(i+j)&1?p.mid:p.ln,mx+i,my+j,1,1);else if(rim)box(x,p.mid,mx+i,my+j,1,1)}}
 /* the frame around everything, with an ear tag in each corner */
 function frame(x,w,h,p){const a=p.mid,b=p.ln;box(x,p.bg,0,0,w,7);box(x,p.bg,0,h-7,w,7);box(x,p.bg,0,0,7,h);box(x,p.bg,w-7,0,7,h);
  for(const [o,c] of [[0,a],[5,a]]){box(x,c,o,o,w-2*o,1);box(x,c,o,h-1-o,w-2*o,1);box(x,c,o,o,1,h-2*o);box(x,c,w-1-o,o,1,h-2*o)}
@@ -277,8 +280,10 @@ function think(c,dt,now){
 
 /* ---------- drawing ---------- */
 const DR=mk(27,11);{const x=DR.getContext('2d'),r=(c,a,b,w,h)=>box(x,c,a,b,w,h);r(G,0,3,27,4);r(G,9,1,9,9);r(C,1,4,25,2);r(C,10,2,7,6);r(M,11,6,5,2);r(U,12,3,3,2);r(C,5,2,1,2);r(C,21,2,1,2);r(C,12,8,3,1)}
+/* the light's dots sit on one fixed grid, in the beam and in the pool, so they always meet */
+const grid=(i,j)=>!(i&1)&&!(j&1)&&((i>>1)+(j>>1)&1);
 function drone(now){const X=Math.round(light.x),Y=Math.round(light.y-light.R*.62-20+Math.sin(now*2)*1.5),n=light.y-Y-light.R*.62-2;
- for(let j=0;j<n;j+=2){const q=Math.round(2+j/n*light.R*.5);for(let i=-q;i<=q;i++)if((X+i&1)==0&&((X+i>>1)+(j>>1)&1))box(g,U,X+i,Y+7+j,1,1)}
+ for(let j=0;j<n;j++){const q=Math.round(2+j/n*light.R*.5);for(let i=-q;i<=q;i++)if(grid(X+i,Y+7+j))box(g,U,X+i,Y+7+j,1,1)}
  g.drawImage(DR,X-13,Y-4);const b=calm?0:(now*20|0)%2;box(g,U,X-13+(b?0:3),Y-3,b?11:5,1);box(g,U,X+(b?3:6),Y-3,b?11:5,1)}
 function lantern(x,lx,ly,p,now){if(!p.day)dots(x,O,lx+4,ly-7,19,17);
  const w=(c,a,b,d,e)=>box(x,c,lx+a,ly+b,d,e);w(p.bg,-1,-15,11,15);w(p.ln,0,-3,9,3);w(p.ln,1,-13,7,1);w(p.ln,2,-15,5,2);w(p.ln,0,-12,1,9);w(p.ln,8,-12,1,9);w(p.mid,1,-2,7,1);w(p.mid,1,-20,1,5);w(p.mid,7,-20,1,5);w(p.mid,2,-21,5,1);
@@ -289,9 +294,9 @@ function front(x,p,now){const Y=rail,l=p.day?C:G;box(x,G,0,Y,W,H-Y);
  seed=61;const sg=(a,d,n)=>{for(let i=0;i<n;i++)stem(x,i%2?p.mid:p.ln,a+d*(i*3.4),Y+1,(game.stage=='intro'?34:15)-i*(game.stage=='intro'?3:1)+rnd()*7,d*(4+i*2))};sg(9,1,W>200?4:2);sg(W-10,-1,W>200?5:3);
  if(!p.day)box(x,C,0,Y,W,1)}
 const lookS=()=>Math.min(W/(H>W?52:62),(rail-18)/(H>W?40:34)),lookAt=()=>[Math.round(W/2-1.5*lookS()),Math.round(H>W?rail*.7:rail-7)];
-function spotPos(k){const s=lookS(),[x,y]=lookAt(),lie=game.odd=='117',dy=lie?7.2:0,calve=game.odd=='088';const p=k=='up'?(calve?[7,-22]:[16,-21+dy]):k=='side'?[-2,-13+dy]:lie?[9,-1.6]:calve?[10,-4]:[-11,-4];return[x+p[0]*s,y+p[1]*s]}
+function spotPos(k){const s=lookS(),[x,y]=lookAt(),lie=game.odd=='117',dy=lie?7.2:0,calve=game.odd=='088';const p=k=='up'?(calve?[5.5,-22]:[16,-21+dy]):k=='side'?[-2,-13+dy]:lie?[9,-1.6]:calve?[8.2,-4]:[-11,-4];return[x+p[0]*s,y+p[1]*s]}
 function big(x,look,now){const s=lookS(),[cx,cy]=lookAt(),c=herd.find(h=>h.id==game.odd),pose=c.id=='117'?'lie':c.id=='088'?'back':'up',tail=(now*.8%4)<.5?1:0;
- put(x,cow(c.coat,pose,c.id=='091'?3:0,tail,s,(now%3.4)<.16,look,c.id,true),cx,cy+(calm?0:Math.round(Math.sin(now*1.6)*.6)),s,false);}
+ put(x,cow(c.coat,pose,c.id=='091'?3:0,tail,s,(now%3.4)<.16,look=='lit'?'near':look,c.id,true),cx,cy+(calm?0:Math.round(Math.sin(now*1.6)*.6)),s,false);}
 function cows(x,look){for(const c of [...herd].sort((a,b)=>a.y-b.y)){const s=c.s;if(look!='lit'){const f=look=='day'?M:N;for(let j=0;j<4;j+=2)for(let i=-14*s|0;i<14*s;i+=2)box(x,f,c.x+i+(j?1:0),c.y+j,1,1)}
   put(x,cow(c.coat,c.pose,c.leg,c.tail,s,c.blink,look,'',c.seen||game.stage=='intro'),c.x,c.y-(c.hop||0),s,c.flip);
   if(c.id=='088'&&game.odd=='088'&&morning()){const q=s*.56;put(x,cow('angus','up',(T0*1.5|0)%4==1?1:0,(T0*3|0)%2,q,false,look),c.x-21*s,c.y+2,q,false)}}}
@@ -307,8 +312,9 @@ function draw(now){T0=now;if(game.stage=='card')return;const look=game.stage=='l
  world(g,a>=1?DAY:NIGHT,look,now);
  if(a>0&&a<1){const o=over.getContext('2d');o.globalCompositeOperation='source-over';world(o,DAY,false,now);o.globalCompositeOperation='destination-in';o.fillStyle=pattern(o,a);o.fillRect(0,0,W,H);g.drawImage(over,0,0)}
  if(game.stage!='intro'&&!a0&&a==0){const R=light.R,X=Math.round(light.x)-R,Y=Math.round(light.y)-R,t=mk(R*2+1,R*2+1),q=t.getContext('2d');
-  q.translate(-X,-Y);box(q,G,X,Y,2*R+1,2*R+1);q.fillStyle=U;for(let j=Y;j<=Y+2*R;j++)for(let i=X;i<=X+2*R;i++)if(!(j&1)&&!(i&1)&&((i>>1)+(j>>1)&1))q.fillRect(i,j,1,1);
-  if(look)big(q,'lit',now);else cows(q,'lit');q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='destination-in';q.drawImage(lm,0,0);g.save();g.beginPath();g.rect(0,0,W,rail);g.clip();g.drawImage(t,X,Y);g.restore()}
+  const grain=()=>{/* never over her tag, her outline or the white of her eye */const w=2*R+1,d=look?q.getImageData(0,0,w,w).data:null,is=(c,i,j)=>{i-=X;j-=Y;if(i<0||j<0||i>=w||j>=w)return false;const k=(j*w+i)*4;return d[k]==c[0]&&d[k+1]==c[1]&&d[k+2]==c[2]},y=hex(TAGY),e=hex(C);
+   q.fillStyle=U;for(let j=Y;j<=Y+2*R;j++)for(let i=X;i<=X+2*R;i++)if(grid(i,j)&&!(d&&(is(e,i,j)||is(y,i,j)||[1,2,3,4].some(n=>is(y,i-n,j))&&[1,2,3,4].some(n=>is(y,i+n,j)))))q.fillRect(i,j,1,1)};
+  q.translate(-X,-Y);box(q,G,X,Y,2*R+1,2*R+1);if(look){big(q,'lit',now);grain()}else{grain();cows(q,'lit')}q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='destination-in';q.drawImage(lm,0,0);g.save();g.beginPath();g.rect(0,0,W,rail);g.clip();g.drawImage(t,X,Y);g.restore()}
  if(game.stage=='count'||game.stage=='find'||game.stage=='pause'||game.stage=='story'&&!look)for(const c of herd){const Y=Math.round(c.y-27*c.s),X=Math.round(c.x);
   if(c.seen){box(g,G,X-10,Y-6,19,11);box(g,TAGY,X-9,Y-5,17,9);num(g,c.id,X-6,Y-3,G)}
   else if(c.dwell>0){box(g,G,X-9,Y-3,18,5);box(g,N,X-8,Y-2,16,3);box(g,TAGY,X-8,Y-2,16*c.dwell/.6,3)}
