@@ -16,10 +16,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400;500&family=Roboto+Mono:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light;--angus:#463437;--orange:#B35E37;--blue:#8DB9E3;--cream:#FAF9F5;--neutral:#736466;--night:#463437;--px:4px}
+:root{color-scheme:light;--angus:#463437;--orange:#B35E37;--blue:#8DB9E3;--cream:#FAF9F5;--beige:#EDE3D3;--neutral:#736466;--night:#463437;--px:4px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--cream);color:var(--angus);font:16px/1.5 "Roboto Flex",system-ui,sans-serif}
+body{background:var(--beige);color:var(--angus);font:16px/1.5 "Roboto Flex",system-ui,sans-serif}
 html,body{margin:0;padding:0}
 #play{min-height:100vh;min-height:100dvh;display:grid;place-items:center}
 #stage{position:relative;overflow:hidden;background:var(--angus)}
@@ -46,10 +46,16 @@ button:focus-visible{outline:0;box-shadow:inset 0 0 0 4px var(--blue)}
 #panel h2{margin:0;font-size:19px;line-height:1.25;font-weight:600;text-wrap:balance}
 #panel p{margin:4px 0 0;text-wrap:balance}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:end}
+/* the short film before the first night: captions, a progress line and a way out */
+.story #panel{background:var(--angus);color:var(--cream);text-align:center;padding:14px 22px 16px}
+.story #panel h2{min-height:2.5em;display:grid;place-items:center}
+.story #panel .row{justify-content:center;margin-top:8px}
+.story #skip{flex:none;background:none;color:var(--cream);text-decoration:underline;text-underline-offset:4px}
+#film{height:4px;background:var(--neutral)}#film i{display:block;height:100%;width:0;background:#F5C542}
 /* opening screen: just the start button, in the middle; build() sets its top */
 .intro #panel{bottom:auto;left:0;right:0;width:max-content;padding:0;background:none}
 #start{min-height:60px;padding:0 34px;font-size:18px;background:var(--cream);color:var(--angus)}#start:hover{background:#e9e3dc}
-#reading{min-height:100%;display:grid;place-items:center;padding:32px 24px;background:var(--page,#8DB9E3)}
+#reading{min-height:100%;display:grid;place-items:center;padding:32px 24px;background:var(--beige)}
 #sheet{--cw:min(48vw,560px,calc((100vh - 64px)*.8));display:grid;grid-template-columns:var(--cw) minmax(0,400px);gap:32px clamp(32px,5vw,72px);align-items:center}
 #face{width:100%;display:block;background:var(--angus);aspect-ratio:4/5;box-shadow:12px 12px 0 var(--angus);-webkit-touch-callout:default}
 #words p{margin:0}
@@ -100,9 +106,14 @@ function snap(c,pal){const x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.h
  x.putImageData(d,0,0);return c}
 function curve(x,p){x.beginPath();const n=p.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let s=m(p[n-1],p[0]);x.moveTo(...s);for(let i=0;i<n;i++){const e=m(p[i],p[(i+1)%n]);x.quadraticCurveTo(...p[i],...e)}x.closePath()}
 const cache=new Map();
+/* a real ear tag: button and neck at the top, sloping shoulders, wide flat body. cx,y is the top; w is odd. Tags 15 wide and up carry her number. */
+function earTag(x,cx,y,w,col,ink,id){const h=Math.round(w*1.35),m=w>>1,b=w>13?Math.round(w*.2):w>4?1:0;x.fillStyle=col;
+ for(let j=0;j<h;j++){const t=j/(h-1);let q=t<.24?b:t<.46?Math.round(b+(m-b)*Math.sin((t-.24)/.22*1.571)):m;if(w>13&&(j==0||j==h-1))q--;x.fillRect(cx-q,y+j,q*2+1,1)}
+ x.fillStyle=ink;if(w>13){x.fillRect(cx-1,y+1,3,3);x.fillStyle=col;x.fillRect(cx,y+2,1,1)}else if(w>4)x.fillRect(cx,y+1,1,1);
+ if(w>13&&id)num(x,id,cx-5,y+h-7,ink)}
 /* pose: up graze lie back ; leg: 0 still, 1/2 walking, 3 hind lifted ; tail 0-2 (3 = raised) */
-function cow(coat,pose,leg,tail,s,blink,look='lit'){
- const key=[coat,pose,leg,tail,s.toFixed(2),blink,look].join();if(cache.has(key))return cache.get(key);
+function cow(coat,pose,leg,tail,s,blink,look='lit',id='',on=false){
+ const key=[coat,pose,leg,tail,s.toFixed(2),blink,look,id,on].join();if(cache.has(key))return cache.get(key);
  const k=COATS[coat],w=48*s,h=34*s,c=mk(w,h),x=c.getContext('2d'),lie=pose=='lie',dy=lie?7.2:0;
  x.setTransform(s,0,0,s,23*s,30*s);
  const fill=(col,p)=>{x.fillStyle=col;curve(x,p);x.fill()},el=(col,a,b,r,q,t=0)=>{x.fillStyle=col;x.beginPath();x.ellipse(a,b,r,q,t,0,7);x.fill()};
@@ -140,8 +151,8 @@ function cow(coat,pose,leg,tail,s,blink,look='lit'){
  if(s>2){el(HOOF,6.8,2,.42,.34);x.strokeStyle=HOOF;x.lineWidth=.35;x.beginPath();x.moveTo(6.4,3.6);x.quadraticCurveTo(4.8,3.6,3.8,2.9);x.stroke()}
  if(coat=='highland')fill(k.l,[[-2,-3.6],[2.6,-3.8],[4,-.8],[2.6,1],[1,-.4],[-1,.6]]);
  else if(blink){x.fillStyle=k.d;x.fillRect(1.8,-.4,1.7,.5)}else{x.fillStyle=coat=='angus'||coat=='holstein'?'#f3eee3':EYE;const e=s>2?.62:.5;el(x.fillStyle,2.5,-.5,e*1.15,e);if(s>2){el(EYE,2.7,-.4,.44,.44)}}
- {const t=x.getTransform().transformPoint(new DOMPoint(-3.2,0)),a=Math.max(2,Math.round(2.4*s));x.save();x.resetTransform();x.fillStyle=TAG;x.fillRect(Math.round(t.x-a/2),Math.round(t.y-a/2),a,a);x.restore()}
- snap(c,[k.c,k.d,k.l,k.face,k.nose,HOOF,TAG,EYE,HORN,UDDER,'#3b2b2f','#f3eee3']);ink(c,coat,look);
+ {const t=x.getTransform().transformPoint(new DOMPoint(-3.2,0)),a=s>2?Math.max(15,Math.round(1.5*s)*2+1):s>.9?5:3;x.save();x.resetTransform();earTag(x,Math.round(t.x),Math.round(t.y-(s>2?2:1)),a,TAG,HOOF,id);x.restore()}
+ snap(c,[k.c,k.d,k.l,k.face,k.nose,HOOF,TAG,EYE,HORN,UDDER,'#3b2b2f','#f3eee3']);ink(c,coat,look,on);
  cache.set(key,c);if(cache.size>1500)cache.delete(cache.keys().next().value);return c}
 /* ---------- the look: a few flat brand colours, line work, and dots for shade ---------- */
 const G='#463437',N='#736466',M='#a89a98',C='#FAF9F5',O='#B35E37',U='#8DB9E3',TAGY='#F5C542';
@@ -149,11 +160,11 @@ const NIGHT={bg:G,ln:C,mid:M,dim:N,day:false},DAY={bg:C,ln:G,mid:M,dim:'#ddd5cf'
 /* what each drawn colour becomes: [flat] or [a,b] dotted together */
 const LOOK={
  lit:{angus:{c:['#2b1f22'],d:['#1d1416'],l:[N],face:['#2b1f22'],nose:[M]},hereford:{c:[O],d:[O,G],l:[O],face:[C],nose:[M]},highland:{c:[O],d:[O,G],l:[C,O],face:[O],nose:[C]},holstein:{c:[C],d:[C,M],l:[C],face:[G],nose:[M]},x:{hoof:[G],tag:[TAGY],horn:[C],udder:[M],patch:[G],white:[C]},o:C},
- dim:{angus:{c:['#2b1f22'],d:['#1d1416'],l:[N],face:['#2b1f22'],nose:[N]},hereford:{c:['#7c3d22'],d:['#5a2c1a'],l:['#8f4a2b'],face:[M],nose:[N]},highland:{c:['#8c4929'],d:['#5f301c'],l:['#a55a36'],face:['#8c4929'],nose:[M]},holstein:{c:[M],d:[N],l:['#c4b8b5'],face:['#2b1f22'],nose:[N]},x:{hoof:['#1d1416'],tag:['#c79a2e'],horn:[M],udder:[N],patch:['#2b1f22'],white:[M]},o:'#1d1416'},
+ dim:{angus:{c:['#2b1f22'],d:['#1d1416'],l:[N],face:['#2b1f22'],nose:[N]},hereford:{c:['#7c3d22'],d:['#5a2c1a'],l:['#8f4a2b'],face:[M],nose:[N]},highland:{c:['#8c4929'],d:['#5f301c'],l:['#a55a36'],face:['#8c4929'],nose:[M]},holstein:{c:[M],d:[N],l:['#c4b8b5'],face:['#2b1f22'],nose:[N]},x:{hoof:['#1d1416'],tag:['#7d6a3a'],horn:[M],udder:[N],patch:['#2b1f22'],white:[M]},o:'#1d1416'},
  day:{angus:{c:[G],d:[G,N],l:[N],face:[G],nose:[M]},hereford:{c:[O],d:[O,G],l:[O],face:[C],nose:[M]},highland:{c:[O],d:[O,G],l:[C,O],face:[O],nose:[C]},holstein:{c:[C],d:[C,M],l:[C],face:[G],nose:[M]},x:{hoof:[G],tag:[TAGY],horn:[G],udder:[M],patch:[G],white:[C]},o:G}};
 LOOK.post={...LOOK.lit,angus:{c:[G],d:[G,N],l:[N],face:[G],nose:[M]}};
-function ink(c,coat,look){const k=COATS[coat],L=LOOK[look],m=new Map(),set=(h,v)=>{const q=hex(h),n=q[0]<<16|q[1]<<8|q[2];if(!m.has(n))m.set(n,v.map(hex))};
- for(const r of ['c','d','l','face','nose'])set(k[r],L[coat][r]);set(HOOF,L.x.hoof);set(EYE,L.x.hoof);set(TAG,L.x.tag);set(HORN,L.x.horn);set(UDDER,L.x.udder);set('#3b2b2f',L.x.patch);set('#f3eee3',L.x.white);
+function ink(c,coat,look,on){const k=COATS[coat],L=LOOK[look],m=new Map(),set=(h,v)=>{const q=hex(h),n=q[0]<<16|q[1]<<8|q[2];if(!m.has(n))m.set(n,v.map(hex))};
+ for(const r of ['c','d','l','face','nose'])set(k[r],L[coat][r]);set(HOOF,L.x.hoof);set(EYE,L.x.hoof);set(TAG,on?[TAGY]:L.x.tag);set(HORN,L.x.horn);set(UDDER,L.x.udder);set('#3b2b2f',L.x.patch);set('#f3eee3',L.x.white);
  const x=c.getContext('2d'),w=c.width,h=c.height,d=x.getImageData(0,0,w,h),a=d.data,o=hex(L.o),solid=new Uint8Array(w*h);
  for(let i=0;i<w*h;i++)solid[i]=a[i*4+3]?1:0;
  for(let i=0;i<w*h;i++){const X=i%w,Y=i/w|0,j=i*4;if(solid[i]){const v=m.get(a[j]<<16|a[j+1]<<8|a[j+2])||[o],q=v[v.length>1&&(X+Y)%2?1:0];a[j]=q[0];a[j+1]=q[1];a[j+2]=q[2]}
@@ -177,7 +188,7 @@ function moon(x,mx,my,r,ph,p){for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(i*
 function frame(x,w,h,p){const a=p.mid,b=p.ln;box(x,p.bg,0,0,w,7);box(x,p.bg,0,h-7,w,7);box(x,p.bg,0,0,7,h);box(x,p.bg,w-7,0,7,h);
  for(const [o,c] of [[0,a],[5,a]]){box(x,c,o,o,w-2*o,1);box(x,c,o,h-1-o,w-2*o,1);box(x,c,o,o,1,h-2*o);box(x,c,w-1-o,o,1,h-2*o)}
  for(let i=12;i<w-12;i+=6){box(x,b,i,2,3,2);box(x,b,i,h-4,3,2);box(x,a,i+4,3,1,1);box(x,a,i+4,h-4,1,1)}for(let i=12;i<h-12;i+=6){box(x,b,2,i,2,3);box(x,b,w-4,i,2,3);box(x,a,3,i+4,1,1);box(x,a,w-4,i+4,1,1)}
- for(const X of [0,w-11])for(const Y of [0,h-11]){box(x,a,X,Y,11,11);box(x,p.bg,X+1,Y+1,9,9);box(x,U,X+4,Y+2,3,2);box(x,U,X+3,Y+4,5,5);box(x,p.bg,X+5,Y+3,1,1)}}
+ for(const X of [0,w-11])for(const Y of [0,h-11]){box(x,a,X,Y,11,11);box(x,p.bg,X+1,Y+1,9,9);box(x,TAGY,X+4,Y+2,3,2);box(x,TAGY,X+3,Y+4,5,5);box(x,p.bg,X+5,Y+3,1,1)}}
 
 /* ---------- scene ---------- */
 let W,H,S,hy,rail,night,day,over,light,lm,panelH=170;
@@ -264,25 +275,25 @@ function front(x,p,now){const Y=rail,l=p.day?C:G;box(x,G,0,Y,W,H-Y);
 const lookS=()=>Math.min(W/(H>W?52:62),(rail-18)/(H>W?40:34)),lookAt=()=>[Math.round(W/2-1.5*lookS()),Math.round(H>W?rail*.7:rail-7)];
 function spotPos(k){const s=lookS(),[x,y]=lookAt(),lie=game.odd=='117',dy=lie?7.2:0,calve=game.odd=='088';const p=k=='up'?(calve?[7,-22]:[16,-21+dy]):k=='side'?[-2,-13+dy]:lie?[9,-1.6]:calve?[-13,-9]:[-11,-4];return[x+p[0]*s,y+p[1]*s]}
 function big(x,look,now){const s=lookS(),[cx,cy]=lookAt(),c=herd.find(h=>h.id==game.odd),pose=c.id=='117'?'lie':c.id=='088'?'back':'up',tail=c.id=='088'?3:((now*.8%4)<.5?1:0);
- put(x,cow(c.coat,pose,c.id=='091'?3:0,tail,s,(now%3.4)<.16,look),cx,cy+(calm?0:Math.round(Math.sin(now*1.6)*.6)),s,false);
+ put(x,cow(c.coat,pose,c.id=='091'?3:0,tail,s,(now%3.4)<.16,look,c.id,true),cx,cy+(calm?0:Math.round(Math.sin(now*1.6)*.6)),s,false);
  if(c.id=='088'){const f=look=='dim'?M:C,bx=Math.round(cx-14.6*s),by=Math.round(cy-10*s),q=Math.max(2,Math.ceil(s*.9));for(const [o,h] of [[0,2.6],[q+1,2.1]]){box(x,G,bx+o-1,by-1,q+2,s*h+2);box(x,f,bx+o,by,q,s*h);box(x,N,bx+o,by+s*h-Math.ceil(s*.7),q,Math.ceil(s*.7))}}}
 function cows(x,look){for(const c of [...herd].sort((a,b)=>a.y-b.y)){const s=c.s;if(look!='lit'){const f=look=='day'?M:N;for(let j=0;j<4;j+=2)for(let i=-14*s|0;i<14*s;i+=2)box(x,f,c.x+i+(j?1:0),c.y+j,1,1)}
-  put(x,cow(c.coat,c.pose,c.leg,c.tail,s,c.blink,look),c.x,c.y-(c.hop||0),s,c.flip);
+  put(x,cow(c.coat,c.pose,c.leg,c.tail,s,c.blink,look,'',c.seen||game.stage=='intro'),c.x,c.y-(c.hop||0),s,c.flip);
   if(c.id=='088'&&game.odd=='088'&&game.dawn>.5){const q=s*.56;put(x,cow('angus','up',(T0*1.5|0)%4==1?1:0,(T0*3|0)%2,q,false,look),c.x-21*s,c.y+2,q,false)}}}
 let T0=0;
 function world(x,p,look,now){
  if(look){const [cx,cy]=lookAt(),s=lookS();box(x,G,0,0,W,H);x.drawImage(night,0,0,W,hy-34,0,0,W,hy-34);const l=Math.round(cy-4*s);box(x,G,0,hy-34,W,H);box(x,M,0,l,W,1);box(x,C,0,l+2,W,1);dots(x,N,cx,cy,20*s,3.4*s);big(x,'dim',now)}
  else{x.drawImage(p.day?day:night,0,0);cows(x,p.day?'day':'dim')}
  front(x,p,now)}
-function draw(now){T0=now;if(game.stage=='card')return;const look=game.stage=='look'||game.stage=='decide',a=game.dawn;
+function draw(now){T0=now;if(game.stage=='card')return;const look=game.stage=='look'||game.stage=='decide'||game.stage=='story'&&game.beat>2,a=game.dawn;
  world(g,a>=1?DAY:NIGHT,look,now);
  if(a>0&&a<1){const o=over.getContext('2d');o.globalCompositeOperation='source-over';world(o,DAY,false,now);o.globalCompositeOperation='destination-in';o.fillStyle=pattern(o,a);o.fillRect(0,0,W,H);g.drawImage(over,0,0)}
  if(game.stage!='intro'&&a==0){const R=light.R,X=Math.round(light.x)-R,Y=Math.round(light.y)-R,t=mk(R*2+1,R*2+1),q=t.getContext('2d');
   q.translate(-X,-Y);box(q,G,X,Y,2*R+1,2*R+1);q.fillStyle=U;for(let j=Y;j<=Y+2*R;j++)for(let i=X;i<=X+2*R;i++)if(!(j&1)&&!(i&1)&&((i>>1)+(j>>1)&1))q.fillRect(i,j,1,1);
   if(look)big(q,'lit',now);else cows(q,'lit');q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='destination-in';q.drawImage(lm,0,0);g.save();g.beginPath();g.rect(0,0,W,rail);g.clip();g.drawImage(t,X,Y);g.restore()}
- if(game.stage=='count'||game.stage=='find'||game.stage=='pause')for(const c of herd){const Y=Math.round(c.y-27*c.s),X=Math.round(c.x);
+ if(game.stage=='count'||game.stage=='find'||game.stage=='pause'||game.stage=='story'&&!look)for(const c of herd){const Y=Math.round(c.y-27*c.s),X=Math.round(c.x);
   if(c.seen){box(g,G,X-10,Y-6,19,11);box(g,TAGY,X-9,Y-5,17,9);num(g,c.id,X-6,Y-3,G)}
-  else if(c.dwell>0){box(g,G,X-9,Y-3,18,5);box(g,N,X-8,Y-2,16,3);box(g,U,X-8,Y-2,16*c.dwell/.6,3)}
+  else if(c.dwell>0){box(g,G,X-9,Y-3,18,5);box(g,N,X-8,Y-2,16,3);box(g,TAGY,X-8,Y-2,16*c.dwell/.6,3)}
   if(game.sel==c){g.fillStyle=C;brack(X,Math.round(c.y-10*c.s),Math.round(20*c.s),Math.round(14*c.s))}}
  if(look)for(const p of game.spots){const [X,Y]=spotPos(p.k).map(Math.round),r=8+(p.done||calm?0:Math.round(Math.sin(now*4)));g.fillStyle=p.done?U:C;brack(X,Y,r,r);if(p.done){box(g,U,X+r-1,Y-r-5,6,6);g.fillStyle=G;g.fillRect(X+r,Y-r-2,1,1);g.fillRect(X+r+1,Y-r-1,1,1);g.fillRect(X+r+2,Y-r-2,1,1);g.fillRect(X+r+3,Y-r-3,1,1)}else if(p.dwell>0)g.fillRect(X-r,Y+r+3,Math.round(r*2*p.dwell/.7),2)}
  if(game.stage!='intro'&&a==0)drone(now);
@@ -306,7 +317,7 @@ const say=(h,p)=>{P.querySelector('h2').textContent=h;const q=P.querySelector('p
 function clock(t,sub=''){$('clock').textContent=t;$('tally').textContent=sub}
 /* every night is different: a random moon, and a random one of the three stories, never the same story twice running */
 function setNight(){const s=Object.keys(STORIES).filter(k=>k!=game.last);game.odd=game.last=s[Math.random()*s.length|0]}
-function go(st){game.stage=st;document.body.className=st;$('title').hidden=st!='intro';$('reading').hidden=st!='card';$('play').hidden=st=='card';P.hidden=st=='card';$('hud').style.visibility=st=='intro'?'hidden':'visible';const s=STORIES[game.odd];
+function go(st){game.stage=st;document.body.className=st;$('title').hidden=st!='intro';$('reading').hidden=st!='card';$('play').hidden=st=='card';P.hidden=st=='card';P.classList.toggle('px',st!='intro');$('hud').style.visibility=st=='intro'?'hidden':'visible';const s=STORIES[game.odd];
  if(st=='intro'){game.dawn=game.dawnTo=0;game.phase=.12+Math.random()*.76;P.className='';P.innerHTML='<button class="px" id="start">Start the watch</button>';$('start').onclick=begin}
  if(st=='count'){clock('1:45 AM','0 of 9 counted');panel('Count the herd','Hold Vista’s light on each cow until you can read her tag.',[['auto','Let Vista find one',()=>{game.help++;const c=herd.filter(c=>!c.seen).sort((a,b)=>dist(a)-dist(b))[0];if(c)aim(c.x,c.y-6)}]])}
  if(st=='find'){clock('1:52 AM','All 9 here');panel('One of these is off',s.hint+' Watch them for a bit, then tap her.',[['auto','Ask Vista',()=>{game.help++;const c=herd.find(c=>c.id==game.odd);aim(c.x,c.y-6);game.sel=c;say('Vista thinks it’s '+c.id,s.tell+' You make the call: tap her if you agree.')}]])}
@@ -316,14 +327,29 @@ function go(st){game.stage=st;document.body.className=st;$('title').hidden=st!='
  if(st=='card'){clock('5:30 AM','');game.dawn=game.dawnTo=1;card()}
  if(st=='intro'||st!='card'&&Math.abs(P.offsetHeight-panelH)>6)build();
  light.held=false}
-function begin(){wake();setNight();game.misses=game.help=game.secs=0;game.sel=null;game.dawn=game.dawnTo=0;herd=[];game.stage='count';build();light.x=light.tx=W/2;light.y=light.ty=(hy+rail)/2;go('count');tone(330,0,.08);tone(494,.09,.12);cv.focus({preventScroll:true})}
+/* The film plays the game for them once, on a different cow than the one they will get. Times are seconds from the start. */
+const FILM=[[0,'1:45 in the morning. Nine cows, one drone, and you.'],[3.8,'Hold Vista’s light on a cow to count her.'],[7.6,'Count all nine. Then find the one who’s acting off.'],[12.2,'Look her over, one mark at a time.'],[17,'Then it’s your call: keep watching, or call the vet.']],FILMEND=20.5;
+function film(){game.filmed=true;setNight();game.t=0;game.beat=-1;game.sel=null;game.spots=[];herd=[];game.stage='story';build();light.x=light.tx=W*.2;light.y=light.ty=(hy+rail)/2;
+ clock('1:45 AM','How it works');panel(FILM[0][1],'',[['skip','Skip',night1]]);const f=document.createElement('div');f.id='film';f.append(document.createElement('i'));P.append(f);go('story')}
+function filmStep(dt){const t=game.t+=dt,b=FILM.findLastIndex(q=>t>=q[0]),odd=herd.find(c=>c.id==game.odd),one=herd.filter(c=>c!=odd).sort((a,b)=>Math.abs(a.hx-W*.6)+Math.abs(a.hy-rail)-Math.abs(b.hx-W*.6)-Math.abs(b.hy-rail))[0];
+ $('film').firstChild.style.width=Math.min(100,t/FILMEND*100)+'%';
+ if(b!=game.beat){game.beat=b;say(FILM[b][1]);if(b==3){clock('2:10 AM','With '+game.odd);game.sel=null;game.spots=STORIES[game.odd].spots.map(([k])=>({k,dwell:0,done:false}));light.x=light.tx=W/2;light.y=light.ty=rail*.3}}
+ if(b==0)aim(W*(.2+.6*Math.min(1,t/3.6)),(hy+rail)/2);
+ if(b==1){aim(one.x,one.y-6);if(!one.seen&&dist(one)<15&&(one.dwell+=dt*.5)>.6)tick(one)}
+ if(b==2){if(t<9.4){const n=herd.filter(c=>c.seen).length;if(n<9&&t>7.9+(n-1)*.16)tick(herd.find(c=>!c.seen))}else{aim(odd.x,odd.y-6);if(t>10.8&&!game.sel){game.sel=odd;tone(494,0,.08);tone(740,.09,.12)}}}
+ if(b==3){const p=game.spots.find(p=>!p.done);if(p){const [x,y]=spotPos(p.k);aim(x,y);if(Math.hypot(x-light.x,y-light.y)<13&&(p.dwell+=dt)>.7){p.done=true;tone(620,0,.07);tone(830,.07,.1)}}}
+ if(t>FILMEND)night1()}
+function tick(c){c.seen=true;const n=herd.filter(c=>c.seen).length;tone(520+n*45,0,.07);tone(700+n*45,.07,.09)}
+function begin(){wake();game.filmed?night1():film()}
+function night1(){setNight();game.spots=[];game.misses=game.help=game.secs=0;game.sel=null;game.dawn=game.dawnTo=0;herd=[];game.stage='count';build();light.x=light.tx=W/2;light.y=light.ty=(hy+rail)/2;go('count');tone(330,0,.08);tone(494,.09,.12);cv.focus({preventScroll:true})}
 function decide(c){game.choice=c;tone(494,0,.08);tone(660,.09,.16);go('dawn')}
 const dist=c=>Math.hypot(c.x-light.x,(c.y-8-light.y)*1.3);
 const aim=(x,y)=>{light.tx=clamp(x,4,W-4);light.ty=clamp(y,game.stage=='look'?10:hy+4,rail)};
 function pick(c){game.sel=c;aim(c.x,c.y-6);if(c.id==game.odd){tone(440,0,.08);tone(660,.09,.14);say('You saw it',STORIES[game.odd].tell);game.stage='pause';setTimeout(()=>{if(game.stage=='pause')go('look')},2300)}else{game.misses++;moo(.9+Math.random()*.3);say(c.id+' is all right',FINE[(+c.id+game.misses)%FINE.length]+' Keep looking.')}}
 function step(dt,now){
  for(const c of herd)think(c,dt,now);
- if(keys.size){const v=dt*95;aim(light.tx+((keys.has('ArrowRight')?1:0)-(keys.has('ArrowLeft')?1:0))*v,light.ty+((keys.has('ArrowDown')?1:0)-(keys.has('ArrowUp')?1:0))*v)}
+ if(game.stage=='story')filmStep(dt);
+ if(keys.size&&game.stage!='story'){const v=dt*95;aim(light.tx+((keys.has('ArrowRight')?1:0)-(keys.has('ArrowLeft')?1:0))*v,light.ty+((keys.has('ArrowDown')?1:0)-(keys.has('ArrowUp')?1:0))*v)}
  const k=1-Math.exp(-dt*7);light.x+=(light.tx-light.x)*k;light.y+=(light.ty-light.y)*k;
  if(game.dawn!=game.dawnTo)game.dawn=game.dawnTo>game.dawn?Math.min(game.dawnTo,game.dawn+dt/(calm?.5:3.2)):game.dawnTo;
  if(game.stage=='count'){game.secs+=dt;const near=herd.filter(c=>!c.seen).sort((a,b)=>dist(a)-dist(b))[0];for(const c of herd)if(!c.seen){if(c==near&&dist(c)<15){c.dwell+=dt;if(c.dwell>.6){c.seen=true;const n=herd.filter(c=>c.seen).length;$('tally').textContent=n+' of 9 counted';tone(520+n*45,0,.07);tone(700+n*45,.07,.09);if(n==9){game.stage='pause';setTimeout(()=>{if(game.stage=='pause')go('find')},900)}}}else c.dwell=Math.max(0,c.dwell-dt*2)}}
@@ -342,8 +368,6 @@ const webSaver={async save({filename,data}){const f=new File([data],filename,{ty
 let saver=window.claude?null:webSaver,shot=null;window.claude?.use?.('downloads').then(d=>{saver=d;if(d&&$('save')){$('save').hidden=false;$('hint').hidden=true}}).catch(()=>{});
 /* what is behind her on the card: [sun, its shade], picked so each coat stands out */
 const SUN={angus:['#f3dcb8','#d98c56'],highland:['#FAF9F5','#e9dcc0'],holstein:['#d98c56','#B35E37'],hereford:['#8DB9E3','#a9cbea']};
-/* the page behind the card */
-const PAGE={angus:'#d98c56',highland:'#8DB9E3',holstein:'#f3dcb8',hereford:'#d98c56'};
 /* her picture on the card: the face-on pixel cow from the cow quiz's opening screen (games-src/cow-quiz/page-template.html). Feet at 0,0, about 46 tall. */
 const cardCow=(()=>{const INK='#2b1f22',OR=O,NE=N,CR=C,TN='#d9c2b0',UW=74,UH=60,OX=37,OY=56,done=new Map(),
 LOOK={angus:{c:INK,d:'#150e10',f:INK,n:NE,line:NE,eye:CR},hereford:{c:OR,d:'#7c3d22',f:CR,n:TN,line:0,eye:INK},highland:{c:OR,d:'#7c3d22',f:OR,n:TN,line:0,eye:INK},holstein:{c:CR,d:NE,f:INK,n:TN,line:0,eye:CR}};
@@ -382,8 +406,6 @@ function cardCow(kind,s,leg=0,blink=false,ear=0,part='all'){
  if(kind!='highland')for(const i of[-1,1]){const r=kind=='jersey'?1.75:1.35;if(blink)lay(line(.7,i*4.4-1.5,-34.4,i*4.4,-33.4,i*4.4+1.5,-34.4),k.eye);else{lay(el(i*4.4,-34.6,r,r*1.05),k.eye);if(k.eye==CR){if(s>2)lay(el(i*4.4,-34.4,r*.62,r*.72),INK)}else lay(el(i*4.4+.5,-35.2,.52,.52),CR)}}
  if(kind=='highland')lay(poly([[-7.4,-41],[-3,-45.4],[3,-45.4],[7.4,-41],[8,-31],[6.4,-34],[5,-28.6],[3.4,-33],[1.6,-27.6],[0,-32.6],[-2,-28],[-3.6,-33],[-5.4,-29.4],[-6.4,-34],[-8.2,-31.6]]),'#c9764c',OR,0,-37,8,-.1);
  else if(kind!='longhorn'&&kind!='brahman')lay(poly([[-3.4,-43],[-1.6,-45.2],[-.4,-43.6],[1,-45.6],[2,-43.4],[3.4,-44.4],[3.2,-40.6],[1.6,-39.4],[.4,-40.6],[-1,-39],[-2.6,-40.6]]),k.f==CR?CR:k.c==CR?INK:k.c,k.f==CR?OR:0,0,-42,4,.1);
- // Lattis ear tag
- {const a=11.4,b=-34+ear;lay(poly([[a-2.2,b-2.2],[a+2.2,b-2.2],[a+2.2,b+2.2],[a-2.2,b+2.2]]),TAGY);lay(el(a,b-1.2,.5,.5),INK)}
  x.putImageData(out,0,0);
  // dark cows get a one-pixel edge so they read against the ground
  if(k.line){const o=mk(w,h),q=o.getContext('2d');for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]])q.drawImage(c,a,b);q.globalCompositeOperation='source-in';q.fillStyle=NE;q.fillRect(0,0,w,h);q.globalCompositeOperation='source-over';q.drawImage(c,0,0);x.clearRect(0,0,w,h);x.drawImage(o,0,0)}
@@ -399,7 +421,7 @@ async function picture(b){
  box(q,C,6,gy,168,1);seed=5;for(let y=gy+5;y<205;y+=6)for(let a=6+rnd()*14;a<170;){const n=8+rnd()*22;box(q,N,a,y,Math.min(n,173-a),1);a+=n+6+rnd()*18}
  seed=61;for(let i=0;i<5;i++){stem(q,i%2?M:C,10+i*3.4,gy+1,26-i*3+rnd()*6,4+i*2);stem(q,i%2?M:C,170-i*3.4,gy+1,30-i*4+rnd()*6,-4-i*2)}
  const s=2.75,cw=cardCow(b.c,s);for(let j=-3;j<=3;j++){const r=17*s*Math.sqrt(1-(j/4)**2);box(q,'#2b1f22',cx-r,195+j,r*2,1)}
- q.drawImage(cw,Math.round(cx-37*s),Math.round(195-56*s));x.drawImage(v,0,0,360,412);
+ q.drawImage(cw,Math.round(cx-37*s),Math.round(195-56*s));earTag(q,Math.round(cx+11.6*s),Math.round(195-37.4*s),17,TAGY,'#2b1f22',game.odd);x.drawImage(v,0,0,360,412);
  box(x,G,12,412,w-24,26);box(x,O,12,411,w-24,1);box(x,O,24,22,w-48,66);box(x,G,25,23,w-50,64);frame(x,w,h,NIGHT);
  const o=mk(1080,1350),y=o.getContext('2d');y.imageSmoothingEnabled=false;y.drawImage(c,0,0,1080,1350);
  y.fillStyle=C;y.textAlign='center';let fs=64;do{y.font=`600 ${fs}px "Roboto Mono",monospace`;fs-=2}while(y.measureText(b.n).width>880);
@@ -430,7 +452,7 @@ async function share(to,c){const text=post(c,to),note=$('note'),file=shot&&new F
  open(to=='x'?'https://x.com/intent/post?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(LINK):to=='linkedin'?'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(LINK):'https://www.instagram.com/','_blank','noopener');
  const pic=saved?'add the picture we just saved.':'add your saved picture.';
  if(to=='x')note.textContent='Your post is filled in. Just '+pic;else if(await copied)note.textContent='Your post is copied. Paste it and '+pic;else note.textContent=text}
-async function card(){const b=BREEDS.find(b=>b.c==breedFor(game)),w=$('words');$('reading').style.setProperty('--page',PAGE[b.c]);
+async function card(){const b=BREEDS.find(b=>b.c==breedFor(game)),w=$('words');
  w.replaceChildren();const add=(t,x,id,p=w)=>{const e=document.createElement(t);e.textContent=x;if(id)e.id=id;p.append(e);return e},btn=(id,t,f,p)=>{const e=add('button',t,id,p);e.className='px';e.onclick=f;return e};
  add('h2',b.n).className='sr';add('p',whyLine(),'why');
  const sv=btn('save','Save the picture',async()=>{if(!saver||!shot)return;try{await saver.save({filename:'night-watch-'+b.c+'.png',data:shot});sv.textContent='Saved'}catch(e){if(e?.code!='declined'&&e?.code!='rate_limited'){sv.hidden=true;hint.hidden=false}}});sv.className='px main';sv.hidden=!saver;
@@ -443,8 +465,8 @@ async function card(){const b=BREEDS.find(b=>b.c==breedFor(game)),w=$('words');$
 
 /* ---------- input ---------- */
 const keys=new Set(),at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/S,(e.clientY-r.top)/S]};let down=null;
-cv.addEventListener('pointermove',e=>{if(game.stage!='intro'&&(e.pointerType=='mouse'||down))aim(...at(e))});
-cv.addEventListener('pointerdown',e=>{down=at(e);if(e.pointerType!='mouse')try{cv.setPointerCapture(e.pointerId)}catch{};aim(...down)});
+cv.addEventListener('pointermove',e=>{if(game.stage!='intro'&&game.stage!='story'&&(e.pointerType=='mouse'||down))aim(...at(e))});
+cv.addEventListener('pointerdown',e=>{down=at(e);if(e.pointerType!='mouse')try{cv.setPointerCapture(e.pointerId)}catch{};if(game.stage!='story')aim(...down)});
 cv.addEventListener('pointerup',e=>{const p=at(e);if(down&&game.stage=='find'&&Math.hypot(p[0]-down[0],p[1]-down[1])<6)choose(p[0],p[1],24);down=null});
 cv.addEventListener('pointercancel',()=>{down=null});
 function choose(x,y,r){const c=[...herd].map(c=>[Math.hypot(c.x-x,c.y-10*c.s-y),c]).sort((a,b)=>a[0]-b[0])[0];if(c&&c[0]<r)pick(c[1])}
@@ -453,7 +475,7 @@ addEventListener('keyup',e=>keys.delete(e.key));addEventListener('blur',()=>keys
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{build();},120)});
 let last=0;function loop(t){const now=t/1000,dt=Math.min(.05,now-last);last=now;step(dt,now);draw(now);requestAnimationFrame(loop)}
 function boot(d){d=d||{};if(d.odd){game.odd=game.last=d.odd;game.phase=d.phase}build();
- if(d.stage&&d.stage!='intro'&&d.odd){game.misses=d.misses||0;game.help=d.help||0;game.secs=d.secs||0;game.choice=d.choice||'wait';if(d.stage!='count')herd.forEach(c=>c.seen=true);go(d.stage=='pause'?'find':d.stage)}else go('intro');requestAnimationFrame(loop)}
+ if(d.stage&&d.stage!='intro'&&d.stage!='story'&&d.odd){game.misses=d.misses||0;game.help=d.help||0;game.secs=d.secs||0;game.choice=d.choice||'wait';if(d.stage!='count')herd.forEach(c=>c.seen=true);go(d.stage=='pause'?'find':d.stage)}else go('intro');requestAnimationFrame(loop)}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({odd:game.odd,phase:game.phase,stage:game.stage,misses:game.misses,help:game.help,secs:game.secs,choice:game.choice}));
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 }
