@@ -7,10 +7,10 @@
 <meta property="og:title" content="Night watch" />
 <meta property="og:description" content="One night in calving season. Somebody has to stay up with the cows." />
 <meta property="og:url" content="https://lattis.farm/games/night-watch/" />
-<meta property="og:image" content="https://lattis.farm/share/night-watch.png" />
+<meta property="og:image" content="https://lattis.farm/share/night-watch.png?v=2" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="A pixel-art herd at night under a half moon" />
+<meta property="og:image:alt" content="A pixel-art herd in a sunny pasture, each cow with a yellow ear tag" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="claude:search" content="A short pixel-art browser game about watching cows overnight in calving season. The player sweeps a drone's light over a dark pasture to count the herd, spots the one cow acting differently, looks her over, decides whether to call the vet, and gets a small reading at sunrise. Drawn in a few flat colors, dark brown, cream, pale blue and burnt orange, with line work, dot shading and an ornamental frame. A cozy point-and-click cow watching game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -332,7 +332,10 @@ $('snd').onclick=()=>{on=!on;$('wav').style.display=on?'':'none';$('snd').setAtt
 const P=$('panel');
 function panel(h,p,acts=[],split=true){P.className='px'+(split?' split':'');P.replaceChildren();const t=document.createElement('div'),a=document.createElement('h2');a.textContent=h;t.append(a);if(p){const b=document.createElement('p');b.textContent=p;t.append(b)}P.append(t);if(acts.length){const r=document.createElement('div');r.className='row';for(const [id,label,fn,main] of acts){const b=document.createElement('button');b.id=id;b.textContent=label;b.className='px'+(main?' main':'');b.onclick=fn;r.append(b)}P.append(r)}}
 const say=(h,p)=>{P.querySelector('h2').textContent=h;const q=P.querySelector('p');if(q)q.textContent=p};
-function clock(t,sub=''){$('clock').textContent=t;$('tally').textContent=sub}
+function clock(t,sub=''){game.run=null;$('clock').textContent=t;$('tally').textContent=sub}
+/* while the sky changes the clock runs with it, five minutes at a time. a and b are minutes since midnight. */
+const EVENING=[1120,1545],SUNUP=[139,330];
+function runClock(){const [a,b]=game.run,t=game.dawnTo?game.dawn:1-game.dawn,m=t>=1?b:Math.min(b,a+Math.floor((b-a)*t/5)*5),h=Math.floor(m/60)%24;$('clock').textContent=(h%12||12)+':'+String(m%60).padStart(2,'0')+(h<12?' AM':' PM');if(t>=1)game.run=null}
 /* every night is different: a random moon, and a random one of the three stories, never the same story twice running */
 function setNight(){const s=Object.keys(STORIES).filter(k=>k!=game.last);game.odd=game.last=s[Math.random()*s.length|0]}
 function go(st){game.stage=st;document.body.className=st;$('title').hidden=st!='intro';$('reading').hidden=st!='card';$('play').hidden=st=='card';P.hidden=st=='card';P.classList.toggle('px',st!='intro');$('hud').style.visibility=st=='intro'?'hidden':'visible';const s=STORIES[game.odd];
@@ -341,7 +344,7 @@ function go(st){game.stage=st;document.body.className=st;$('title').hidden=st!='
  if(st=='find'){clock('1:52 AM','All 9 here');panel('One of these is off',s.hint+' Watch them for a bit, then tap her.',[['auto','Ask Vista',()=>{game.help++;const c=herd.find(c=>c.id==game.odd);aim(c.x,c.y-6);game.sel=c;say('Vista thinks it’s '+c.id,s.tell+' You make the call: tap her if you agree.')}]])}
  if(st=='look'){clock('2:10 AM','With '+game.odd);game.spots=s.spots.map(([k,note])=>({k,note,dwell:0,done:false}));light.x=light.tx=W/2;light.y=light.ty=rail*.3;panel('Look her over','Hold the light on each of the three marks.',[['auto','Next mark',()=>{const p=game.spots.find(p=>!p.done);if(p)aim(...spotPos(p.k))}]])}
  if(st=='decide'){clock('2:19 AM','With '+game.odd);panel(s.q,'Vista can’t decide this one. What do you want to do?',[['wait','Keep watching',()=>decide('wait')],['call','Call Dr. Ruiz',()=>decide('call'),true]])}
- if(st=='dawn'){clock('5:30 AM','Morning');game.dawnTo=1;day=paint(DAY);game.sel=null;const o=s[game.choice];panel(o[0],o[1],[['read','Read my morning',()=>go('card'),true]]);setTimeout(()=>moo(game.odd=='088'?1.9:1),900)}
+ if(st=='dawn'){clock('2:19 AM','Morning');game.run=SUNUP;game.dawnTo=1;day=paint(DAY);game.sel=null;const o=s[game.choice];panel(o[0],o[1],[['read','Read my morning',()=>go('card'),true]]);setTimeout(()=>moo(game.odd=='088'?1.9:1),900)}
  if(st=='card'){clock('5:30 AM','');game.dawn=game.dawnTo=1;card()}
  if(st=='intro'||st!='card'&&Math.abs(P.offsetHeight-panelH)>6)build();
  light.held=false}
@@ -355,7 +358,7 @@ let bigT;async function bigWords(t,ms){const e=$('big'),n=bigWords.n=(bigWords.n
  const d=x.getImageData(0,0,c.width,c.height),a=d.data,o=hex(C);for(let i=0;i<a.length;i+=4){const on=a[i+3]>110;a[i]=o[0];a[i+1]=o[1];a[i+2]=o[2];a[i+3]=on?255:0}x.putImageData(d,0,0);
  c.style.width=c.width*S+'px';c.setAttribute('role','img');c.setAttribute('aria-label',t);e.replaceChildren(c);e.hidden=false;bigT=setTimeout(()=>{e.hidden=true},ms)}
 function film(){game.filmed=true;game.dawn=1;game.dawnTo=0;game.hold=.3;setNight();game.t=0;game.beat=-1;game.sel=null;game.spots=[];herd=[];game.stage='story';build();light.x=light.tx=W*.2;light.y=light.ty=(hy+rail)/2;
- clock('6:40 PM','How it works');panel(FILM[0][1],'',[['skip','Skip',yourTurn]]);const f=document.createElement('div');f.id='film';f.append(document.createElement('i'));P.append(f);go('story');}
+ clock('6:40 PM','How it works');game.run=EVENING;panel(FILM[0][1],'',[['skip','Skip',yourTurn]]);const f=document.createElement('div');f.id='film';f.append(document.createElement('i'));P.append(f);go('story');}
 function filmStep(dt){const t=game.t+=dt,b=FILM.findLastIndex(q=>t>=q[0]),odd=herd.find(c=>c.id==game.odd),one=herd.filter(c=>c!=odd).sort((a,b)=>Math.abs(a.hx-W*.6)+Math.abs(a.hy-rail)-Math.abs(b.hx-W*.6)-Math.abs(b.hy-rail))[0];
  $('film').firstChild.style.width=Math.min(100,t/FILMEND*100)+'%';
  if(b!=game.beat){game.beat=b;say(FILM[b][1]);if(b==1)clock('1:45 AM','How it works');if(b==4){clock('2:10 AM','With '+game.odd);game.sel=null;game.spots=STORIES[game.odd].spots.map(([k])=>({k,dwell:0,done:false}));light.x=light.tx=W/2;light.y=light.ty=rail*.3}}
@@ -367,7 +370,7 @@ function filmStep(dt){const t=game.t+=dt,b=FILM.findLastIndex(q=>t>=q[0]),odd=he
 function tick(c){c.seen=true;const n=herd.filter(c=>c.seen).length;tone(520+n*45,0,.07);tone(700+n*45,.07,.09)}
 function yourTurn(){night1();game.wait=1.8;bigWords('Your turn.',1800);tone(494,.1,.1);tone(740,.22,.2)}
 function begin(){wake();game.filmed?night1():film()}
-function night1(){const from=game.stage=='intro';bigWords.n=(bigWords.n||0)+1;$('big').hidden=true;game.wait=0;setNight();game.spots=[];game.misses=game.help=game.secs=0;game.sel=null;game.dawn=from?1:0;game.dawnTo=0;game.hold=0;game.wait=from?3:0;herd=[];game.stage='count';build();light.x=light.tx=W/2;light.y=light.ty=(hy+rail)/2;go('count');tone(330,0,.08);tone(494,.09,.12);cv.focus({preventScroll:true})}
+function night1(){const from=game.stage=='intro';bigWords.n=(bigWords.n||0)+1;$('big').hidden=true;game.wait=0;setNight();game.spots=[];game.misses=game.help=game.secs=0;game.sel=null;game.dawn=from?1:0;game.dawnTo=0;game.hold=0;game.wait=from?3:0;herd=[];game.stage='count';build();light.x=light.tx=W/2;light.y=light.ty=(hy+rail)/2;go('count');if(from){clock('6:40 PM','0 of 9 counted');game.run=EVENING}tone(330,0,.08);tone(494,.09,.12);cv.focus({preventScroll:true})}
 function decide(c){game.choice=c;tone(494,0,.08);tone(660,.09,.16);go('dawn')}
 const dist=c=>Math.hypot(c.x-light.x,(c.y-8-light.y)*1.3);
 const aim=(x,y)=>{light.tx=clamp(x,4,W-4);light.ty=clamp(y,game.stage=='look'?10:hy+4,rail)};
@@ -379,6 +382,7 @@ function step(dt,now){
  const k=1-Math.exp(-dt*7);light.x+=(light.tx-light.x)*k;light.y+=(light.ty-light.y)*k;
  if(game.dawn!=game.dawnTo&&!(game.hold>0&&(game.hold-=dt)>0))game.dawn=game.dawnTo>game.dawn?Math.min(1,game.dawn+dt/(calm?.5:3.2)):Math.max(0,game.dawn-dt/(calm?.5:3));
  document.documentElement.classList.toggle('day',game.dawn>.5&&game.stage!='card');
+ if(game.run)runClock();
  if(game.stage=='count'){if(game.wait>0)game.wait-=dt;else game.secs+=dt;const near=herd.filter(c=>!c.seen).sort((a,b)=>dist(a)-dist(b))[0];for(const c of herd)if(!c.seen){if(c==near&&game.dawn==0&&dist(c)<15){c.dwell+=dt;if(c.dwell>.6){c.seen=true;const n=herd.filter(c=>c.seen).length;$('tally').textContent=n+' of 9 counted';tone(520+n*45,0,.07);tone(700+n*45,.07,.09);if(n==9){game.stage='pause';setTimeout(()=>{if(game.stage=='pause')go('find')},900)}}}else c.dwell=Math.max(0,c.dwell-dt*2)}}
  if(game.stage=='look')for(const p of game.spots)if(!p.done){const [x,y]=spotPos(p.k);if(Math.hypot(x-light.x,y-light.y)<13){p.dwell+=dt;if(p.dwell>.7){p.done=true;tone(620,0,.07);tone(830,.07,.1);const left=game.spots.filter(p=>!p.done).length;say(p.note,left?left+(left>1?' marks':' mark')+' to go.':'That’s everything you can see from here.');if(!left)P.querySelector('.row').replaceChildren(Object.assign(document.createElement('button'),{id:'on',className:'px main',textContent:'Decide what to do',onclick:()=>go('decide')}))}}else p.dwell=Math.max(0,p.dwell-dt*2)}}
 
