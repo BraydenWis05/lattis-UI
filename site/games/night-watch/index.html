@@ -209,9 +209,9 @@ let tree=[0,0];
 /* The sun and moon move, so they are drawn between two still pictures: the sky, and the land in front of it. sun and orb: [picture, x, resting y, radius] */
 let sun,orb;
 function paint(p){const land=mk(W,H),c=mk(W,H),k0=c.getContext('2d'),tall=H>W;let x=k0;seed=91;box(x,p.bg,0,0,W,H);
- const mr=Math.round(clamp(W/24,7,11)),intro=game.stage=='intro',mx=Math.round(W*(intro?tall?.5:.84:tall?.56:.68)),my=intro&&tall&&P.offsetTop-$('title').offsetTop-$('title').offsetHeight<90?-99:Math.round(hy*(intro?tall?.8:.76:.3));
+ const mr=Math.round(clamp(W/24,7,11)),intro=game.stage=='intro',mx=Math.round(W*(intro?tall?.5:.84:tall?.56:.68)),my=intro&&tall&&P.offsetTop-$('title').offsetTop-$('title').offsetHeight<90?-99:intro&&tall?Math.round(Math.min(hy+2,Math.max(hy*.8,($('title').offsetTop+$('title').offsetHeight)/S+(mr+1)*2.2+2))):Math.round(hy*(intro?.76:.3));
  if(p.day){const am=game.stage=='dawn'||game.stage=='card',r=am?mr+4:mr+1,d=Math.ceil(r*2.6),k=mk(d*2+1,d*2+1),q=k.getContext('2d');dots(q,O,d,d,r*2.6,r*2.2);for(let j=-r;j<=r;j++){const e=Math.round(Math.sqrt(r*r+r*.6-j*j));box(q,O,d-e,d+j,e*2+1,1)}
-  sun=[k,Math.round(W*(am?.3:tall?.5:.84)),am?hy-4:intro?my:Math.round(hy*(tall?.8:.76)),r];
+  sun=[k,Math.round(W*(am?.3:tall?.5:.84)),am?hy-4:intro?my:game.sunY>0?game.sunY:Math.round(hy*(tall?.8:.76)),r];if(intro)game.sunY=my;
   if(intro){if(!tall){dots(x,U,W*.13,hy*.42,W*.08,5);dots(x,U,W*.9,hy*.26,W*.06,4)}}else{dots(x,U,W*.72,hy*.42,W*.2,6);dots(x,U,W*.45,hy*.66,W*.13,4)}}
  else{for(let i=0;i<W*hy/330;i++){const a=8+rnd()*(W-16)|0,b=8+rnd()*(hy*.85-8)|0,k=rnd();if(Math.hypot(a-mx,b-my)<mr*2||intro&&Math.abs(a-W/2)<W*.46&&b>(tall?36:16)&&b<(tall?92:80))continue;box(x,k<.3?p.ln:p.dim,a,b,1,1);if(k<.05){box(x,p.mid,a-1,b,3,1);box(x,p.mid,a,b-1,1,3)}}const d=Math.ceil(mr*2.1),k=mk(d*2+1,d*2+1),z=k.getContext('2d');dots(z,p.dim,d,d,mr*2.1,mr*2.1);for(let j=-mr;j<=mr;j++){const q=Math.round(Math.sqrt(mr*mr+mr*.6-j*j));box(z,p.bg,d-q,d+j,q*2+1,1)}moon(z,d,d,mr,game.phase,p);orb=[k,mx,my,mr]}
  x=land.getContext('2d');
