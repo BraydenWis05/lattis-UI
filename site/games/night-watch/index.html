@@ -69,22 +69,21 @@ button:focus-visible{outline:0;box-shadow:inset 0 0 0 4px var(--blue)}
 #start svg{animation:nudge 1s steps(2) infinite}@keyframes nudge{50%{transform:translateX(4px)}}@media(prefers-reduced-motion:reduce){#start svg{animation:none}}
 #reading{min-height:100%;display:grid;place-items:center;padding:32px 24px;background:var(--cream)}
 #sheet{--cw:min(48vw,560px,calc((100vh - 64px)*.8));display:grid;grid-template-columns:var(--cw) minmax(0,400px);gap:32px clamp(32px,5vw,72px);align-items:center}
-#face{width:100%;display:block;background:var(--angus);aspect-ratio:4/5;box-shadow:12px 12px 0 var(--angus);-webkit-touch-callout:default}
+#face{width:100%;display:block;background:var(--angus);min-height:200px;image-rendering:pixelated;justify-self:end;box-shadow:12px 12px 0 var(--angus);-webkit-touch-callout:default}
 #words p{margin:0}
 #why{font:500 21px/1.4 "Roboto Mono",ui-monospace,monospace;text-wrap:pretty}
 /* one thickness throughout: 56px buttons, 12px gaps, 2px icon lines, medium type */
 #words .main,#share button{min-height:56px;font-size:15px;font-weight:500}
 #words .main{width:100%;margin-top:24px}
 #share{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-#share button{display:flex;align-items:center;justify-content:center;gap:9px;padding:0 4px;background:#EFEAE3}
-#share svg{flex:none}
+#share button{padding:0 4px;background:#EFEAE3}
 #share button:hover{background:#E2DBD2}
 #words #note{margin-top:14px;font-size:15px}#words #note:empty{margin:0}
 #again{background:none!important;padding:0;margin-top:10px;font-size:15px;text-decoration:underline;text-underline-offset:4px}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:600px){#panel{padding:14px 16px}#sheet{grid-template-columns:minmax(0,1fr);width:100%;max-width:400px;gap:30px}#reading{padding:20px 20px 28px}#face{width:calc(100% - 8px);box-shadow:8px 8px 0 var(--angus)}#why{font-size:18px}#share{gap:8px;margin-top:8px}#share button{gap:6px;font-size:14px}.row button{flex:1 1 auto;padding-inline:8px;font-size:14px}}
-@media(max-width:380px){#share button{flex-direction:column;padding:10px 0;gap:6px;font-size:13px}}
+@media(max-width:600px){#panel{padding:14px 16px}#sheet{grid-template-columns:minmax(0,1fr);width:100%;max-width:400px;gap:30px}#reading{padding:20px 20px 28px}#face{justify-self:center;width:calc(100% - 8px);box-shadow:8px 8px 0 var(--angus)}#why{font-size:18px}#share{gap:8px;margin-top:8px}#share button{font-size:14px}.row button{flex:1 1 auto;padding-inline:8px;font-size:14px}}
+@media(max-width:380px){#share button{font-size:13px}}
 @media(orientation:portrait){#title{top:44px}}
 </style></head>
 <body class="intro">
@@ -395,10 +394,10 @@ const webSaver={async save({filename,data}){const f=new File([data],filename,{ty
  const a=document.createElement('a'),u=URL.createObjectURL(data);a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1e4)}};
 let saver=window.claude?null:webSaver,shot=null;window.claude?.use?.('downloads').then(d=>{saver=d;if(d&&$('save')){$('save').hidden=false;$('hint').hidden=true}}).catch(()=>{});
 /* what is behind her on the card: [sun, its shade], picked so each coat stands out */
-const SUN={angus:['#f3dcb8','#d98c56'],highland:['#FAF9F5','#e9dcc0'],holstein:['#d98c56','#B35E37'],hereford:['#8DB9E3','#a9cbea']};
+const HOT='#d9703f',SUN={angus:['#ffe3ad','#e2985f'],highland:['#FAF9F5','#e9dcc0'],holstein:['#d98c56','#B35E37'],hereford:['#8DB9E3','#a9cbea']};
 /* her picture on the card: the face-on pixel cow from the cow quiz's opening screen (games-src/cow-quiz/page-template.html). Feet at 0,0, about 46 tall. */
 const cardCow=(()=>{const INK='#2b1f22',OR=O,NE=N,CR=C,TN='#d9c2b0',UW=74,UH=60,OX=37,OY=56,done=new Map(),
-LOOK={angus:{c:INK,d:'#150e10',f:INK,n:NE,line:NE,eye:CR},hereford:{c:OR,d:'#7c3d22',f:CR,n:TN,line:0,eye:INK},highland:{c:OR,d:'#7c3d22',f:OR,n:TN,line:0,eye:INK},holstein:{c:CR,d:NE,f:INK,n:TN,line:0,eye:CR}};
+LOOK={angus:{c:INK,d:'#150e10',f:INK,n:M,line:NE,eye:CR},hereford:{c:OR,d:'#7c3d22',f:CR,n:TN,line:0,eye:INK},highland:{c:OR,d:'#7c3d22',f:OR,n:TN,line:0,eye:INK},holstein:{c:CR,d:NE,f:INK,n:TN,line:0,eye:CR}};
 function cardCow(kind,s,leg=0,blink=false,ear=0,part='all'){
  const key=[kind,s.toFixed(2),leg,blink,ear,part].join();if(done.has(key))return done.get(key);
  const k=LOOK[kind],w=Math.ceil(UW*s),h=Math.ceil(UH*s),c=mk(w,h),x=c.getContext('2d'),t=mk(w,h),y=t.getContext('2d',{willReadFrequently:true}),out=x.createImageData(w,h),od=out.data;
@@ -439,25 +438,28 @@ function cardCow(kind,s,leg=0,blink=false,ear=0,part='all'){
  if(k.line){const o=mk(w,h),q=o.getContext('2d');for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]])q.drawImage(c,a,b);q.globalCompositeOperation='source-in';q.fillStyle=NE;q.fillRect(0,0,w,h);q.globalCompositeOperation='source-over';q.drawImage(c,0,0);x.clearRect(0,0,w,h);x.drawImage(o,0,0)}
  done.set(key,c);return c}
 return cardCow})();
-/* The cow card people keep: 360 x 450 pixel art, scaled three times to 1080 x 1350, with crisp type on top. */
-async function picture(b){
+/* The cow card people keep. n is how many real pixels each art pixel gets, always a whole number so nothing blurs, and w is the finished width.
+   Saved pictures are 2160 x 2700. On the page it is drawn again at the screen's own size, trimming the art's sides a little when needed. */
+async function picture(b,n=12,w=180*n){
  try{await Promise.all(['600 60px','500 32px'].map(f=>document.fonts.load(f+' \"Roboto Mono\"')))}catch{}
- const w=360,h=450,c=mk(w,h),x=c.getContext('2d');box(x,G,0,0,w,h);
  /* half-size art doubled, so her pixels are as chunky as the herd's: the sun coming up, the pasture, then her */
  const v=mk(180,206),q=v.getContext('2d'),sun=SUN[b.c],R=66,cx=90,cy=128,gy=181;
  for(let j=46;j<gy;j++)for(let i=6;i<174;i++){const e=Math.hypot(i-cx,j-cy);if(e<R)box(q,bay(i,j)<(j-cy)/R*.9-.25?sun[1]:sun[0],i,j,1,1);else if(e<R+22&&!(i&1)&&!(j&1)&&bay(i>>1,j>>1)<.9*(1-(e-R)/22))box(q,N,i,j,1,1)}
  box(q,C,6,gy,168,1);seed=5;for(let y=gy+5;y<205;y+=6)for(let a=6+rnd()*14;a<170;){const n=8+rnd()*22;box(q,N,a,y,Math.min(n,173-a),1);a+=n+6+rnd()*18}
  seed=61;for(let i=0;i<5;i++){stem(q,i%2?M:C,10+i*3.4,gy+1,26-i*3+rnd()*6,4+i*2);stem(q,i%2?M:C,170-i*3.4,gy+1,30-i*4+rnd()*6,-4-i*2)}
  const s=2.75,cw=cardCow(b.c,s);for(let j=-3;j<=3;j++){const r=17*s*Math.sqrt(1-(j/4)**2);box(q,'#2b1f22',cx-r,195+j,r*2,1)}
- q.drawImage(cw,Math.round(cx-37*s),Math.round(195-56*s));earTag(q,Math.round(cx+11.6*s),Math.round(195-37.4*s),17,TAGY,'#2b1f22',game.odd);x.drawImage(v,0,0,360,412);
- box(x,G,12,412,w-24,26);box(x,O,12,411,w-24,1);box(x,O,24,22,w-48,66);box(x,G,25,23,w-50,64);frame(x,w,h,NIGHT);
- const o=mk(1080,1350),y=o.getContext('2d');y.imageSmoothingEnabled=false;y.drawImage(c,0,0,1080,1350);
- y.fillStyle=C;y.textAlign='center';let fs=64;do{y.font=`600 ${fs}px "Roboto Mono",monospace`;fs-=2}while(y.measureText(b.n).width>880);
+ q.drawImage(cw,Math.round(cx-37*s),Math.round(195-56*s));earTag(q,Math.round(cx+11.6*s),Math.round(195-37.4*s),17,TAGY,'#2b1f22',game.odd);
+ const h=225*n,o=mk(w,h),y=o.getContext('2d'),u=n/2,k=w/1080,t=n/6,bar=(c,a,b,d,e)=>box(y,c,a,b,d,e),e=Math.max(1,Math.round(u));bar(G,0,0,w,h);y.imageSmoothingEnabled=false;y.drawImage(v,Math.round((w-180*n)/2),0,180*n,206*n);
+ const m=Math.round(24*w/360);bar(G,0,411*u,w,h);bar(HOT,12*u,411*u,w-24*u,e);bar(HOT,m,22*u,w-2*m,66*u);bar(G,m+e,22*u+e,w-2*m-2*e,66*u-2*e);
+ /* the frame, on its own whole-number grid */
+ const fu=Math.max(1,Math.floor(u)),fw=Math.ceil(w/fu),fh=Math.ceil(h/fu),f=mk(fw,fh),fx=f.getContext('2d');frame(fx,fw,fh,NIGHT);fx.clearRect(7,11,fw-14,fh-22);fx.clearRect(11,7,fw-22,fh-14);y.drawImage(f,0,0,fw*fu,fh*fu);
+ const font=(a,b)=>{y.font=`${a} ${b*k}px "Roboto Mono",monospace`};
+ y.fillStyle=C;y.textAlign='center';let fs=66;do{fs-=2;font(600,fs)}while(y.measureText(b.n).width>880*k);const big=fs;
  /* one line if it fits, otherwise two of about the same length */
- let L=[SHORT[b.c]];y.font='500 32px "Roboto Mono",monospace';if(y.measureText(L[0]).width>860){const q=L[0].split(' '),two=q.slice(1).map((_,i)=>[q.slice(0,i+1).join(' '),q.slice(i+1).join(' ')]),wide=l=>Math.max(...l.map(t=>y.measureText(t).width));L=two.sort((a,b)=>wide(a)-wide(b))[0]}
- L.forEach((l,i)=>y.fillText(l,540,(L.length>1?188:214)+i*42));
- y.font=`600 ${fs+2}px "Roboto Mono",monospace`;y.fillText(b.n,540,L.length>1?138:156);
- y.font='500 28px "Roboto Mono",monospace';y.textAlign='left';y.fillText('Night watch',72,1284);y.textAlign='right';y.fillText(HANDLE?TAGUS:'by Lattis',1008,1284);
+ let L=[SHORT[b.c]];font(500,32);if(y.measureText(L[0]).width>860*k){const q=L[0].split(' '),two=q.slice(1).map((_,i)=>[q.slice(0,i+1).join(' '),q.slice(i+1).join(' ')]),wide=l=>Math.max(...l.map(t=>y.measureText(t).width));L=two.sort((a,b)=>wide(a)-wide(b))[0]}
+ L.forEach((l,i)=>y.fillText(l,w/2,(L.length>1?188:214)*t+i*42*t));
+ font(600,big);y.fillText(b.n,w/2,(L.length>1?138:156)*t);
+ font(500,28);y.textAlign='left';y.fillText('Night watch',72*k,1284*t);y.textAlign='right';y.fillText(HANDLE?TAGUS:'by Lattis',1008*k,1284*t);
  return o}
 /* Which cow you are comes from how you kept watch, never from chance.
    help: times you asked Vista to count or find for you. secs: how long the count took. misses: wrong cows tapped. choice: call the vet or keep watching. */
@@ -471,7 +473,6 @@ function whyLine(){const {help,misses,choice,odd}=game;return 'You '+(help<=1?'c
 /* The post, already written. X opens with it filled in. LinkedIn and Instagram don't let a website fill in the text, so it is copied for them to paste. */
 const LINK='https://lattis.farm/games/night-watch/',MINE={angus:'I’m an Angus. Steady, quiet, hard to read from across a field.',highland:'I’m a Highland. Bad weather suits me. I have the hair for it.',holstein:'I’m a Holstein. No one else has my pattern.',hereford:'I’m a Hereford. An easy keeper with an honest face.'};
 const post=(c,to)=>'I stayed up all night with nine cows. Turns out '+MINE[c]+'\n\nWhich cow are you?'+(to=='x'?'':to=='instagram'?'\nPlay at lattis.farm/games/night-watch\n\n@'+HANDLE:'\n'+LINK);
-const ICON={x:'M0 0h1v1h-1zM8 0h1v1h-1zM1 1h1v1h-1zM7 1h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM1 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM8 8h1v1h-1z',instagram:'M1 0h7v1h-7zM0 1h1v1h-1zM8 1h1v1h-1zM0 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM3 3h3v1h-3zM8 3h1v1h-1zM0 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM3 5h3v1h-3zM8 5h1v1h-1zM0 6h1v1h-1zM8 6h1v1h-1zM0 7h1v1h-1zM8 7h1v1h-1zM1 8h7v1h-7z',linkedin:'M0 0h1v1h-1zM0 2h1v1h-1zM3 2h1v1h-1zM5 2h2v1h-2zM0 3h1v1h-1zM3 3h2v1h-2zM7 3h1v1h-1zM0 4h1v1h-1zM3 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM3 6h1v1h-1zM7 6h1v1h-1zM0 7h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM7 8h1v1h-1z'};
 const touch=()=>matchMedia('(pointer:coarse)').matches;
 async function share(to,c){const text=post(c,to),note=$('note'),file=shot&&new File([shot],'night-watch-'+c+'.png',{type:'image/png'});
  const copied=to=='x'?null:navigator.clipboard?.writeText(text).then(()=>true,()=>false);
@@ -480,15 +481,17 @@ async function share(to,c){const text=post(c,to),note=$('note'),file=shot&&new F
  open(to=='x'?'https://x.com/intent/post?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(LINK):to=='linkedin'?'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(LINK):'https://www.instagram.com/','_blank','noopener');
  const pic=saved?'add the picture we just saved.':'add your saved picture.';
  if(to=='x')note.textContent='Your post is filled in. Just '+pic;else if(await copied)note.textContent='Your post is copied. Paste it and '+pic;else note.textContent=text}
+/* put the card on the page at exactly the screen's own pixels */
+async function showCard(b){const e=$('face'),d=devicePixelRatio||1;e.style.width=e.style.height='';const room=Math.floor(e.clientWidth*d);let n=Math.max(1,Math.round(room/180));if(room/n<160)n--;const o=await picture(b,n,Math.min(room,180*n));if(game.stage!='card')return;e.style.width=o.width/d+'px';e.style.height=o.height/d+'px';e.src=o.toDataURL('image/png')}
 async function card(){const b=BREEDS.find(b=>b.c==breedFor(game)),w=$('words');
  w.replaceChildren();const add=(t,x,id,p=w)=>{const e=document.createElement(t);e.textContent=x;if(id)e.id=id;p.append(e);return e},btn=(id,t,f,p)=>{const e=add('button',t,id,p);e.className='px';e.onclick=f;return e};
  add('h2',b.n).className='sr';add('p',whyLine(),'why');
  const sv=btn('save','Save the picture',async()=>{if(!saver||!shot)return;try{await saver.save({filename:'night-watch-'+b.c+'.png',data:shot});sv.textContent='Saved'}catch(e){if(e?.code!='declined'&&e?.code!='rate_limited'){sv.hidden=true;hint.hidden=false}}});sv.className='px main';sv.hidden=!saver;
  const hint=add('p','Press and hold the picture to save it, or right-click on a computer.','hint');hint.hidden=!!saver;
- const r=add('div','','share');for(const [k,n] of [['x','X'],['instagram','Instagram'],['linkedin','LinkedIn']]){const e=btn('to-'+k,'',()=>share(k,b.c),r);e.innerHTML=`<svg width="18" height="18" viewBox="0 0 9 9" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="${ICON[k]}"/></svg>${n}`;e.setAttribute('aria-label','Share on '+n)}
- add('p','','note').setAttribute('role','status');btn('again','Watch another night',()=>{herd=[];go('intro')});
+ const r=add('div','','share');for(const [k,n] of [['x','X'],['instagram','Instagram'],['linkedin','LinkedIn']]){const e=btn('to-'+k,n,()=>share(k,b.c),r);e.setAttribute('aria-label','Share on '+n)}
+ add('p','','note').setAttribute('role','status');btn('again','Play again',()=>{herd=[];go('intro')});
  shot=null;scrollTo(0,0);
- const o=await picture(b);$('face').src=o.toDataURL('image/png');$('face').alt=b.n+'. '+SHORT[b.c]+' A pixel cow in front of the rising sun.';o.toBlob(v=>{shot=v},'image/png');
+ await showCard(b);const o=await picture(b);$('face').alt=b.n+'. '+SHORT[b.c]+' A pixel cow in front of the rising sun.';o.toBlob(v=>{shot=v},'image/png');
  tone(392,0,.1);tone(494,.1,.1);tone(587,.2,.22)}
 
 /* ---------- input ---------- */
@@ -500,7 +503,7 @@ cv.addEventListener('pointercancel',()=>{down=null});
 function choose(x,y,r){const c=[...herd].map(c=>[Math.hypot(c.x-x,c.y-10*c.s-y),c]).sort((a,b)=>a[0]-b[0])[0];if(c&&c[0]<r)pick(c[1])}
 addEventListener('keydown',e=>{if(e.target.closest?.('button,a'))return;if(e.key.startsWith('Arrow')){keys.add(e.key);e.preventDefault()}if(e.key==' '&&game.stage=='find'){e.preventDefault();choose(light.x,light.y,40)}});
 addEventListener('keyup',e=>keys.delete(e.key));addEventListener('blur',()=>keys.clear());
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{build();},120)});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{build();if(game.stage=='card')showCard(BREEDS.find(b=>b.c==breedFor(game)))},120)});
 let last=0;function loop(t){const now=t/1000,dt=Math.min(.05,now-last);last=now;step(dt,now);draw(now);requestAnimationFrame(loop)}
 /* pixel mouse pointers: an arrow, and a hand over anything you can press. # is the dark edge, o the fill, y a yellow cuff */
 {const make=(rows,x,y,back)=>{const c=mk(rows[0].length*2,rows.length*2),q=c.getContext('2d');rows.forEach((l,j)=>[...l].forEach((k,i)=>{if(k!='.')box(q,k=='#'?'#2b1f22':k=='y'?TAGY:C,i*2,j*2,2,2)}));return `url(${c.toDataURL()}) ${x} ${y},${back}`};
